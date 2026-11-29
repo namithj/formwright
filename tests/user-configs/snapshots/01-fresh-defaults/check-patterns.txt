@@ -1,4 +1,4 @@
-== Registered pattern blockforms/callback-request ==
+== Registered pattern formwright/callback-request ==
 form 1: in the index as live: no
 status: 403
 cache-control: no-store, no-cache, must-revalidate, max-age=0
@@ -6,7 +6,7 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
     "status": "closed"
 }
 
-== Registered pattern blockforms/contact ==
+== Registered pattern formwright/contact ==
 form 1: in the index as live: no
 status: 403
 cache-control: no-store, no-cache, must-revalidate, max-age=0
@@ -14,7 +14,7 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
     "status": "closed"
 }
 
-== Registered pattern blockforms/event-rsvp ==
+== Registered pattern formwright/event-rsvp ==
 form 1: in the index as live: no
 status: 403
 cache-control: no-store, no-cache, must-revalidate, max-age=0
@@ -22,7 +22,7 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
     "status": "closed"
 }
 
-== Registered pattern blockforms/feedback ==
+== Registered pattern formwright/feedback ==
 form 1: in the index as live: no
 status: 403
 cache-control: no-store, no-cache, must-revalidate, max-age=0
@@ -30,7 +30,7 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
     "status": "closed"
 }
 
-== Registered pattern blockforms/newsletter-signup ==
+== Registered pattern formwright/newsletter-signup ==
 form 1: in the index as live: no
 status: 403
 cache-control: no-store, no-cache, must-revalidate, max-age=0
@@ -38,7 +38,7 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
     "status": "closed"
 }
 
-== Registered pattern blockforms/quote-request ==
+== Registered pattern formwright/quote-request ==
 form 1: in the index as live: no
 status: 403
 cache-control: no-store, no-cache, must-revalidate, max-age=0

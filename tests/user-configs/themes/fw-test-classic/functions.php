@@ -2,19 +2,19 @@
 /**
  * Fixture classic theme: registers the one sidebar the configs place widgets in.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
 /**
- * Register the sidebar "bf-sidebar".
+ * Register the sidebar "fw-sidebar".
  *
  * @return void
  */
-function bf_test_classic_register_sidebar() {
+function fw_test_classic_register_sidebar() {
 	register_sidebar(
 		[
-			'id'            => 'bf-sidebar',
-			'name'          => 'BF Sidebar',
+			'id'            => 'fw-sidebar',
+			'name'          => 'FW Sidebar',
 			'before_widget' => '<section id="%1$s" class="widget %2$s">',
 			'after_widget'  => '</section>',
 			'before_title'  => '<h2 class="widget-title">',
@@ -22,4 +22,4 @@ function bf_test_classic_register_sidebar() {
 		]
 	);
 }
-add_action( 'widgets_init', 'bf_test_classic_register_sidebar' );
+add_action( 'widgets_init', 'fw_test_classic_register_sidebar' );

@@ -2,10 +2,10 @@
 /**
  * Render-time source stack.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

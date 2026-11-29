@@ -7,7 +7,7 @@
  * six patterns.
  *
  * The exact serialized markup of a freshly inserted form is printed between
- * BF_DEFAULT_FORM_BEGIN and BF_DEFAULT_FORM_END and written to BF_DEFAULT_FORM_OUT when that
+ * FW_DEFAULT_FORM_BEGIN and FW_DEFAULT_FORM_END and written to FW_DEFAULT_FORM_OUT when that
  * variable is set (it becomes fixture form-default for config 01).
  */
 const fs = require( 'fs' );
@@ -16,13 +16,13 @@ const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
 const UUID_V4 =
 	/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
-const FORM = 'blockforms/form';
+const FORM = 'formwright/form';
 const DEFAULT_CHILDREN = [
-	'blockforms/field-text',
-	'blockforms/field-email',
-	'blockforms/field-textarea',
-	'blockforms/submit',
-	'blockforms/confirmation',
+	'formwright/field-text',
+	'formwright/field-email',
+	'formwright/field-textarea',
+	'formwright/submit',
+	'formwright/confirmation',
 ];
 
 /**
@@ -105,7 +105,7 @@ async function newPostWithForm( { admin, editor, page } ) {
 	return form;
 }
 
-test.describe( 'BlockForms editor', () => {
+test.describe( 'Formwright editor', () => {
 	let problems;
 
 	test.beforeEach( ( { page } ) => {
@@ -128,7 +128,7 @@ test.describe( 'BlockForms editor', () => {
 		const requests = [];
 		page.on( 'request', ( request ) => {
 			if (
-				/block-renderer|blockforms-blocks\/v1|blockforms\/v1/.test(
+				/block-renderer|formwright-blocks\/v1|formwright\/v1/.test(
 					request.url()
 				)
 			) {
@@ -170,22 +170,22 @@ test.describe( 'BlockForms editor', () => {
 		const markup = await editorApi( page ).content();
 		// eslint-disable-next-line no-console
 		console.log(
-			`BF_DEFAULT_FORM_BEGIN\n${ markup }\nSF_DEFAULT_FORM_END`
+			`FW_DEFAULT_FORM_BEGIN\n${ markup }\nSF_DEFAULT_FORM_END`
 		);
 		fs.writeFileSync( testInfo.outputPath( 'form-default.html' ), markup );
-		if ( process.env.BF_DEFAULT_FORM_OUT ) {
-			fs.writeFileSync( process.env.BF_DEFAULT_FORM_OUT, markup );
+		if ( process.env.FW_DEFAULT_FORM_OUT ) {
+			fs.writeFileSync( process.env.FW_DEFAULT_FORM_OUT, markup );
 		}
 		expect( markup ).toContain(
-			`<!-- wp:blockforms/form {"formId":"${ form.attributes.formId }"} -->`
+			`<!-- wp:formwright/form {"formId":"${ form.attributes.formId }"} -->`
 		);
-		expect( markup.endsWith( '<!-- /wp:blockforms/form -->' ) ).toBe(
+		expect( markup.endsWith( '<!-- /wp:formwright/form -->' ) ).toBe(
 			true
 		);
-		expect( markup ).toContain( '<!-- wp:blockforms/submit /-->' );
+		expect( markup ).toContain( '<!-- wp:formwright/submit /-->' );
 
 		// Real, disabled inputs in the canvas, and not one request for the preview.
-		const canvasForm = editor.canvas.locator( '.blockforms-form' ).first();
+		const canvasForm = editor.canvas.locator( '.formwright-form' ).first();
 		await expect( canvasForm.locator( 'input[disabled]' ) ).toHaveCount(
 			2
 		);
@@ -203,7 +203,7 @@ test.describe( 'BlockForms editor', () => {
 				.getCategories()
 				.map( ( category ) => category.slug )
 		);
-		expect( categories ).toContain( 'blockforms' );
+		expect( categories ).toContain( 'formwright' );
 	} );
 
 	test( 'a new field derives its name from the label and repairs a bad one', async ( {
@@ -214,7 +214,7 @@ test.describe( 'BlockForms editor', () => {
 		const form = await newPostWithForm( { admin, editor, page } );
 		const api = editorApi( page );
 		const fieldId = await api.insertInto(
-			'blockforms/field-text',
+			'formwright/field-text',
 			form.clientId,
 			3
 		);
@@ -255,7 +255,7 @@ test.describe( 'BlockForms editor', () => {
 				const tree = await api.tree();
 				return tree[ 0 ].innerBlocks
 					.filter(
-						( block ) => block.name === 'blockforms/field-text'
+						( block ) => block.name === 'formwright/field-text'
 					)
 					.map( ( block ) => block.attributes.name );
 			} )
@@ -356,7 +356,7 @@ test.describe( 'BlockForms editor', () => {
 				} )
 			).content.raw;
 		const before = await readRaw();
-		expect( before ).toContain( '<!-- wp:blockforms/form ' );
+		expect( before ).toContain( '<!-- wp:formwright/form ' );
 
 		await admin.visitAdminPage(
 			'post.php',
@@ -404,7 +404,7 @@ test.describe( 'BlockForms editor', () => {
 		await editor.saveDraft();
 		const api = editorApi( page );
 		const confirmation = editor.canvas.locator(
-			'[data-type="blockforms/confirmation"]'
+			'[data-type="formwright/confirmation"]'
 		);
 		const contentBefore = await api.content();
 
@@ -492,13 +492,13 @@ test.describe( 'BlockForms editor', () => {
 			path: '/wp/v2/block-patterns/categories',
 		} );
 		const ours = patterns.filter( ( pattern ) =>
-			( pattern.categories || [] ).includes( 'blockforms' )
+			( pattern.categories || [] ).includes( 'formwright' )
 		);
 		expect( ours.map( ( pattern ) => pattern.title ).sort() ).toEqual(
 			[ ...titles ].sort()
 		);
 		expect(
-			categories.find( ( category ) => 'blockforms' === category.name )
+			categories.find( ( category ) => 'formwright' === category.name )
 				.label
 		).toBe( 'Forms' );
 		for ( const pattern of ours ) {
@@ -552,8 +552,8 @@ test.describe( 'BlockForms editor', () => {
 		expect( new Set( ids ).size ).toBe( 6 );
 		for ( const form of forms ) {
 			const names = form.innerBlocks.map( ( block ) => block.name );
-			expect( names ).toContain( 'blockforms/submit' );
-			expect( names ).toContain( 'blockforms/confirmation' );
+			expect( names ).toContain( 'formwright/submit' );
+			expect( names ).toContain( 'formwright/confirmation' );
 		}
 	} );
 } );

@@ -35,33 +35,33 @@ export function isStale( issued, nowMs ) {
 }
 
 /**
- * Build the JSON payload from the form's entries. `bf[x]` becomes bf.x, `bf[x][]` becomes a list, and the
- * `_bf_*` controls are copied; `_bf_t` is replaced by the time measured in the browser (`js.{ms}`).
+ * Build the JSON payload from the form's entries. `fw[x]` becomes fw.x, `fw[x][]` becomes a list, and the
+ * `_fw_*` controls are copied; `_fw_t` is replaced by the time measured in the browser (`js.{ms}`).
  *
  * @param {Iterable<[string, *]>} entries   FormData entries.
  * @param {number}                elapsedMs Milliseconds since the view module hydrated the form.
  * @return {Object} Payload.
  */
 export function buildPayload( entries, elapsedMs ) {
-	const payload = { bf: {} };
+	const payload = { fw: {} };
 	for ( const [ key, value ] of entries ) {
 		if ( typeof value !== 'string' ) {
 			continue;
 		}
-		const m = /^bf\[([^\]]+)\](\[\])?$/.exec( key );
+		const m = /^fw\[([^\]]+)\](\[\])?$/.exec( key );
 		if ( m ) {
 			if ( m[ 2 ] ) {
-				payload.bf[ m[ 1 ] ] = ( payload.bf[ m[ 1 ] ] || [] ).concat(
+				payload.fw[ m[ 1 ] ] = ( payload.fw[ m[ 1 ] ] || [] ).concat(
 					value
 				);
 			} else {
-				payload.bf[ m[ 1 ] ] = value;
+				payload.fw[ m[ 1 ] ] = value;
 			}
-		} else if ( /^_bf_/.test( key ) ) {
+		} else if ( /^_fw_/.test( key ) ) {
 			payload[ key ] = value;
 		}
 	}
-	payload._bf_t = 'js.' + Math.max( 0, Math.round( elapsedMs ) );
+	payload._fw_t = 'js.' + Math.max( 0, Math.round( elapsedMs ) );
 	return payload;
 }
 

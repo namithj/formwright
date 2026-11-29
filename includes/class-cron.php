@@ -2,10 +2,10 @@
 /**
  * Scheduled tasks.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,7 +23,7 @@ class Cron {
 	/**
 	 * Event name.
 	 */
-	const DAILY = 'blockforms_daily';
+	const DAILY = 'formwright_daily';
 
 	/**
 	 * Hook the event and its lazy scheduling.

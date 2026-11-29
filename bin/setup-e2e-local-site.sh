@@ -7,14 +7,14 @@
 # Environment (all optional):
 #   WP_VERSION   latest (default), 6.8, ...         the WordPress to download
 #   WP_BASE_URL  http://localhost:8889 (default)    where the site will be served
-#   DB_HOST DB_USER DB_PASSWORD DB_NAME             defaults: db, root, root, blockforms_e2e (dropped and created)
+#   DB_HOST DB_USER DB_PASSWORD DB_NAME             defaults: db, root, root, formwright_e2e (dropped and created)
 #
-# It downloads WordPress into <dir>, writes a wp-config.php with the clock constant (BLOCKFORMS_TEST_NOW), installs core, and
-# links in this plugin, the three fixture themes and the clock mu-plugin (tests/e2e/mu/bf-test-clock.php). Then:
+# It downloads WordPress into <dir>, writes a wp-config.php with the clock constant (FORMWRIGHT_TEST_NOW), installs core, and
+# links in this plugin, the three fixture themes and the clock mu-plugin (tests/e2e/mu/fw-test-clock.php). Then:
 #
 #   cd <dir> && wp server --host=localhost --port=8889 &            # serve it
-#   BF_E2E_WP_PATH=<dir> npm run test:e2e:configs                  # S12 and S13 for every config
-#   BF_E2E_NOW_FILE=$PWD/tests/e2e/.state/now WP_BASE_URL=http://localhost:8889 npx playwright test   # the other specs
+#   FW_E2E_WP_PATH=<dir> npm run test:e2e:configs                  # S12 and S13 for every config
+#   FW_E2E_NOW_FILE=$PWD/tests/e2e/.state/now WP_BASE_URL=http://localhost:8889 npx playwright test   # the other specs
 #
 # The database is dropped and created: give it a name nothing else uses.
 
@@ -27,7 +27,7 @@ BASE_URL="${WP_BASE_URL:-http://localhost:8889}"
 DB_HOST="${DB_HOST:-db}"
 DB_USER="${DB_USER:-root}"
 DB_PASSWORD="${DB_PASSWORD:-root}"
-DB_NAME="${DB_NAME:-blockforms_e2e}"
+DB_NAME="${DB_NAME:-formwright_e2e}"
 
 mysql -h"${DB_HOST}" -u"${DB_USER}" -p"${DB_PASSWORD}" -e "DROP DATABASE IF EXISTS \`${DB_NAME}\`; CREATE DATABASE \`${DB_NAME}\` CHARACTER SET utf8mb4"
 rm -rf "${DIR}"
@@ -42,16 +42,16 @@ wp config create --dbname="${DB_NAME}" --dbuser="${DB_USER}" --dbpass="${DB_PASS
 define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'BLOCKFORMS_TEST_NOW', 1795082400 );
+define( 'FORMWRIGHT_TEST_NOW', 1795082400 );
 define( 'WP_ENVIRONMENT_TYPE', 'local' );
 PHP
-wp core install --url="${BASE_URL}" --title="BlockForms tests" --admin_user=admin --admin_password=password --admin_email=admin@example.org --skip-email
+wp core install --url="${BASE_URL}" --title="Formwright tests" --admin_user=admin --admin_password=password --admin_email=admin@example.org --skip-email
 mkdir -p wp-content/mu-plugins
-ln -sfn "${PLUGIN}" wp-content/plugins/blockforms
-for theme in bf-test-block bf-test-classic bf-test-block-files; do
+ln -sfn "${PLUGIN}" wp-content/plugins/formwright
+for theme in fw-test-block fw-test-classic fw-test-block-files; do
 	ln -sfn "${PLUGIN}/tests/user-configs/themes/${theme}" "wp-content/themes/${theme}"
 done
-ln -sfn "${PLUGIN}/tests/e2e/mu/bf-test-clock.php" wp-content/mu-plugins/bf-test-clock.php
-wp plugin activate blockforms
+ln -sfn "${PLUGIN}/tests/e2e/mu/fw-test-clock.php" wp-content/mu-plugins/fw-test-clock.php
+wp plugin activate formwright
 wp rewrite structure '/%postname%/' --hard
 echo "Site ready in ${DIR}. Serve it with: cd ${DIR} && wp server --host=localhost --port=$(printf '%s' "${BASE_URL}" | sed -E 's#.*:([0-9]+).*#\1#')"

@@ -1,11 +1,11 @@
 <?php
 /**
- * Tests for BlockForms\Clock.
+ * Tests for Formwright\Clock.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-use BlockForms\Clock;
+use Formwright\Clock;
 
 /**
  * Class ClockTest

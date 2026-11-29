@@ -1,121 +1,121 @@
 == site ==
 home = http://example.org
 siteurl = http://example.org
-stylesheet = bf-test-block
-template = bf-test-block
+stylesheet = fw-test-block
+template = fw-test-block
 timezone_string = Europe/London
 permalink_structure = /%postname%/
 WPLANG =
 
 == options ==
-blockforms_advanced_debug_log = true
-blockforms_db_version = 1
-blockforms_email_accent_color = blue
-blockforms_email_notification_to = owner@broken-site.example
-blockforms_general_load_styles = sometimes
-blockforms_general_retention_days = thirty
-blockforms_general_store_entries = yes
-blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
-blockforms_privacy_exporter = 5
-blockforms_spam_honeypot = no
-blockforms_spam_min_seconds = -5
-blockforms_spam_rate_limit_per_minute = 2
-blockforms_spam_spam_action = delete
+formwright_advanced_debug_log = true
+formwright_db_version = 1
+formwright_email_accent_color = blue
+formwright_email_notification_to = owner@broken-site.example
+formwright_general_load_styles = sometimes
+formwright_general_retention_days = thirty
+formwright_general_store_entries = yes
+formwright_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
+formwright_privacy_exporter = 5
+formwright_spam_honeypot = no
+formwright_spam_min_seconds = -5
+formwright_spam_rate_limit_per_minute = 2
+formwright_spam_spam_action = delete
 
 == posts ==
 -- control (page/publish, slug control, title Control)
-<!-- wp:blockforms/form {"formId":"5f180001-0000-4000-8000-000000000001","title":"Control form"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f180001-0000-4000-8000-000000000001","title":"Control form"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/submit {"label":"Send"} /-->
+<!-- wp:formwright/submit {"label":"Send"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Thanks.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 -- nameless (page/publish, slug nameless, title Nameless)
-<!-- wp:blockforms/form {"title":"Form without an id"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"title":"Form without an id"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/submit {"label":"Send"} /-->
+<!-- wp:formwright/submit {"label":"Send"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Thanks.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 -- orig (page/publish, slug original, title Original)
-<!-- wp:blockforms/form {"formId":"5f180003-0000-4000-8000-000000000003","title":"Shared id"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f180003-0000-4000-8000-000000000003","title":"Shared id"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Message","name":"message","required":true} /-->
+<!-- wp:formwright/field-textarea {"label":"Message","name":"message","required":true} /-->
 
-<!-- wp:blockforms/submit {"label":"Send"} /-->
+<!-- wp:formwright/submit {"label":"Send"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Thanks.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 -- copy (page/publish, slug original-copy, title Original (copy))
-<!-- wp:blockforms/form {"formId":"5f180003-0000-4000-8000-000000000003","title":"Shared id"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f180003-0000-4000-8000-000000000003","title":"Shared id"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Message","name":"message","required":true} /-->
+<!-- wp:formwright/field-textarea {"label":"Message","name":"message","required":true} /-->
 
-<!-- wp:blockforms/submit {"label":"Send"} /-->
+<!-- wp:formwright/submit {"label":"Send"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Thanks.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 -- dupes (page/publish, slug duplicate-names, title Duplicate names)
-<!-- wp:blockforms/form {"formId":"5f180004-0000-4000-8000-000000000004","title":"Duplicate field names"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f180004-0000-4000-8000-000000000004","title":"Duplicate field names"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Confirm email","name":"email","required":true} /-->
+<!-- wp:formwright/field-email {"label":"Confirm email","name":"email","required":true} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Message","name":"message","required":true} /-->
+<!-- wp:formwright/field-textarea {"label":"Message","name":"message","required":true} /-->
 
-<!-- wp:blockforms/submit {"label":"Send"} /-->
+<!-- wp:formwright/submit {"label":"Send"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Thanks.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 -- future (page/publish, slug from-the-future, title From the future)
-<!-- wp:blockforms/form {"formId":"5f180005-0000-4000-8000-000000000005","title":"Written by a newer release","futureFlag":{"mode":"x","deep":[1,2]}} -->
-<!-- wp:blockforms/step {"title":"Step one","index":1} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"futureAttr":"kept"} /-->
-<!-- /wp:blockforms/step -->
+<!-- wp:formwright/form {"formId":"5f180005-0000-4000-8000-000000000005","title":"Written by a newer release","futureFlag":{"mode":"x","deep":[1,2]}} -->
+<!-- wp:formwright/step {"title":"Step one","index":1} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"futureAttr":"kept"} /-->
+<!-- /wp:formwright/step -->
 
-<!-- wp:blockforms/field-rating {"label":"How did we do?","name":"rating","max":5} /-->
+<!-- wp:formwright/field-rating {"label":"How did we do?","name":"rating","max":5} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/submit {"label":"Send"} /-->
+<!-- wp:formwright/submit {"label":"Send"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Thanks.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->

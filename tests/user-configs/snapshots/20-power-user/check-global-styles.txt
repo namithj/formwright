@@ -1,13 +1,13 @@
-== Styles for blockforms/* blocks in the merged global styles (raw) ==
+== Styles for formwright/* blocks in the merged global styles (raw) ==
 {
-    "blockforms/field-text": {
+    "formwright/field-text": {
         "spacing": {
             "margin": {
                 "bottom": "0.75rem"
             }
         }
     },
-    "blockforms/form": {
+    "formwright/form": {
         "color": {
             "background": "#f6f7f7"
         },
@@ -21,7 +21,7 @@
             "radius": "6px"
         }
     },
-    "blockforms/submit": {
+    "formwright/submit": {
         "color": {
             "background": "#1d4ed8",
             "text": "#ffffff"

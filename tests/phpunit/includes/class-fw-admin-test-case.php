@@ -1,25 +1,25 @@
-<?php // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Test helper: the class name follows BF_Submission_Test_Case.
+<?php // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- Test helper: the class name follows FW_Submission_Test_Case.
 /**
  * Base class for the admin tests (Entries and Settings REST, privacy, retention).
  *
  * Builds on the submission case: a published page with the default form (name, email, message), entries
  * written through Entries_Repository with the form's real snapshot, and REST calls made in-process.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-require_once __DIR__ . '/class-bf-submission-test-case.php';
+require_once __DIR__ . '/class-fw-submission-test-case.php';
 
-use BlockForms\Clock;
-use BlockForms\Entries_Repository;
-use BlockForms\Entry_Presenter;
-use BlockForms\Schema_Store;
-use BlockForms\Submission_Context;
+use Formwright\Clock;
+use Formwright\Entries_Repository;
+use Formwright\Entry_Presenter;
+use Formwright\Schema_Store;
+use Formwright\Submission_Context;
 
 /**
- * Class BF_Admin_Test_Case
+ * Class FW_Admin_Test_Case
  */
-abstract class BF_Admin_Test_Case extends BF_Submission_Test_Case {
+abstract class FW_Admin_Test_Case extends FW_Submission_Test_Case {
 
 	/**
 	 * Start with a form and no user.
@@ -54,15 +54,15 @@ abstract class BF_Admin_Test_Case extends BF_Submission_Test_Case {
 	}
 
 	/**
-	 * Call a BlockForms REST route in-process.
+	 * Call a Formwright REST route in-process.
 	 *
 	 * @param string               $method HTTP method.
-	 * @param string               $route  Route below blockforms/v1, starting with a slash.
+	 * @param string               $route  Route below formwright/v1, starting with a slash.
 	 * @param array<string, mixed> $params Query (GET) or JSON body (others).
 	 * @return WP_REST_Response
 	 */
 	protected function call( $method, $route, array $params = [] ) {
-		$request = new WP_REST_Request( $method, '/blockforms/v1' . $route );
+		$request = new WP_REST_Request( $method, '/formwright/v1' . $route );
 		if ( 'GET' === $method ) {
 			$request->set_query_params( $params );
 		} else {
@@ -96,14 +96,14 @@ abstract class BF_Admin_Test_Case extends BF_Submission_Test_Case {
 	}
 
 	/**
-	 * Map the BlockForms capabilities to primitive capabilities for the rest of the test.
+	 * Map the Formwright capabilities to primitive capabilities for the rest of the test.
 	 *
-	 * @param array<string, string> $map BlockForms capability => primitive capability.
+	 * @param array<string, string> $map Formwright capability => primitive capability.
 	 * @return void
 	 */
 	protected function map_caps( array $map ) {
 		add_filter(
-			'blockforms_capability_map',
+			'formwright_capability_map',
 			static function ( $default ) use ( $map ) {
 				return array_merge( $default, $map );
 			}

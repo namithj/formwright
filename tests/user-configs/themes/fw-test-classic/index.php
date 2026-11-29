@@ -2,7 +2,7 @@
 /**
  * Fixture classic theme: one template for everything.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
 ?>
@@ -22,7 +22,7 @@ while ( have_posts() ) {
 }
 ?>
 </main>
-<?php dynamic_sidebar( 'bf-sidebar' ); ?>
+<?php dynamic_sidebar( 'fw-sidebar' ); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

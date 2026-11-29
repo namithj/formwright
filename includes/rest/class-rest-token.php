@@ -2,10 +2,10 @@
 /**
  * REST route: token.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Rest_Token
  *
- * GET blockforms/v1/token?formId=&source= . A page cached for days refreshes its render token and its signed
+ * GET formwright/v1/token?formId=&source= . A page cached for days refreshes its render token and its signed
  * render time from here (ADR-002). Public, throttled, behind the Gate: a pair that is not a live location
  * (or whose source is not open) answers 403 closed with no token and no schema hash. The answer is never
  * cached.

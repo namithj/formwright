@@ -1,11 +1,11 @@
 <?php
 /**
- * Tests for BlockForms\Uuid.
+ * Tests for Formwright\Uuid.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-use BlockForms\Uuid;
+use Formwright\Uuid;
 
 /**
  * Class UuidTest
@@ -29,7 +29,7 @@ class UuidTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * The default namespace is the BlockForms one (C-2.7).
+	 * The default namespace is the Formwright one (C-2.7).
 	 *
 	 * @return void
 	 */

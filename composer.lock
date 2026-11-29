@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d69806052ba02ad0dac3d9a5309305e0",
+    "content-hash": "f05be408926ac9861114b76238697e80",
     "packages": [
         {
             "name": "pedalcms/cassette-cmf",

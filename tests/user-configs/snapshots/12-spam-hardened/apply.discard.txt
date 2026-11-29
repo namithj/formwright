@@ -1,27 +1,27 @@
 == site ==
 home = http://example.org
 siteurl = http://example.org
-stylesheet = bf-test-block
-template = bf-test-block
+stylesheet = fw-test-block
+template = fw-test-block
 timezone_string = Europe/London
 permalink_structure = /%postname%/
 WPLANG =
 
 == options ==
-blockforms_db_version = 1
-blockforms_email_notification_to = abuse-desk@example.org
-blockforms_general_store_ip = 1
-blockforms_general_store_user_agent = 1
-blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
-blockforms_spam_blocked_words = casino
+formwright_db_version = 1
+formwright_email_notification_to = abuse-desk@example.org
+formwright_general_store_ip = 1
+formwright_general_store_user_agent = 1
+formwright_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
+formwright_spam_blocked_words = casino
 viagra
 free money
 seo services
-blockforms_spam_honeypot = 1
-blockforms_spam_js_token = 1
-blockforms_spam_min_seconds = 8
-blockforms_spam_rate_limit_per_minute = 2
-blockforms_spam_spam_action = discard
+formwright_spam_honeypot = 1
+formwright_spam_js_token = 1
+formwright_spam_min_seconds = 8
+formwright_spam_rate_limit_per_minute = 2
+formwright_spam_spam_action = discard
 
 == posts ==
 -- contact (page/publish, slug contact, title Contact)
@@ -29,32 +29,32 @@ blockforms_spam_spam_action = discard
 <h2 class="wp-block-heading">Contact us</h2>
 <!-- /wp:heading -->
 
-<!-- wp:blockforms/form {"formId":"5f120001-0000-4000-8000-000000000001","title":"Contact (protected)"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f120001-0000-4000-8000-000000000001","title":"Contact (protected)"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Message","name":"message","required":true} /-->
+<!-- wp:formwright/field-textarea {"label":"Message","name":"message","required":true} /-->
 
-<!-- wp:blockforms/submit {"label":"Send"} /-->
+<!-- wp:formwright/submit {"label":"Send"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Thank you. We read every message.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 -- quick (page/publish, slug quick, title Quick question)
-<!-- wp:blockforms/form {"formId":"5f120002-0000-4000-8000-000000000002","title":"Quick question (protection off)","spamProtection":"off"} -->
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true} /-->
+<!-- wp:formwright/form {"formId":"5f120002-0000-4000-8000-000000000002","title":"Quick question (protection off)","spamProtection":"off"} -->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true} /-->
 
-<!-- wp:blockforms/field-text {"label":"Question","name":"question","required":true} /-->
+<!-- wp:formwright/field-text {"label":"Question","name":"question","required":true} /-->
 
-<!-- wp:blockforms/submit {"label":"Ask"} /-->
+<!-- wp:formwright/submit {"label":"Ask"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Thanks, we will answer by email.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->

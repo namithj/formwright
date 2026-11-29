@@ -9,21 +9,21 @@
  * default core either, but this group also writes posts, users and themes, so
  * it checks again.)
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-define( 'BLOCKFORMS_USER_CONFIGS_BOOTSTRAP', true );
+define( 'FORMWRIGHT_USER_CONFIGS_BOOTSTRAP', true );
 
-$bf_test_abspath = getenv( 'WP_TESTS_ABSPATH' );
-if ( false === $bf_test_abspath || '' === $bf_test_abspath ) {
+$fw_test_abspath = getenv( 'WP_TESTS_ABSPATH' );
+if ( false === $fw_test_abspath || '' === $fw_test_abspath ) {
 	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- WordPress is not loaded yet.
 	fwrite( STDERR, "Refusing to run: WP_TESTS_ABSPATH is not set.\nThe user-config group must run against a throwaway WordPress core, never the real site.\nUse bin/test-user-configs.sh (composer test:configs), or point WP_TESTS_ABSPATH at a core installed with bin/install-wp-core.sh.\n" );
 	exit( 1 );
 }
 
-$bf_test_real_abspath = realpath( $bf_test_abspath );
-$bf_test_plugin_dir   = realpath( dirname( __DIR__, 2 ) );
-if ( false === $bf_test_real_abspath || 0 === strpos( $bf_test_plugin_dir . '/', $bf_test_real_abspath . '/' ) ) {
+$fw_test_real_abspath = realpath( $fw_test_abspath );
+$fw_test_plugin_dir   = realpath( dirname( __DIR__, 2 ) );
+if ( false === $fw_test_real_abspath || 0 === strpos( $fw_test_plugin_dir . '/', $fw_test_real_abspath . '/' ) ) {
 	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- WordPress is not loaded yet.
 	fwrite( STDERR, "Refusing to run: WP_TESTS_ABSPATH contains this plugin, so it looks like a real site.\n" );
 	exit( 1 );

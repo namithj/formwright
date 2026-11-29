@@ -8,16 +8,16 @@
  * not use JavaScript (ajax false) so they are posted to the REST route by a headless client or as a plain form post, a redirect
  * confirmation, a form with spam protection off, and notifications with a merge tag a hook adds. The plugin's own styles are
  * off (load_styles false), the debug log is on, and an mu-plugin (mu/20-all-hooks.php) uses every documented v1 hook. The site
- * owner's global styles (the user layer of theme.json, a wp_global_styles post) restyle three BlockForms blocks. The variant
+ * owner's global styles (the user layer of theme.json, a wp_global_styles post) restyle three Formwright blocks. The variant
  * "headless-no-js-token" is the same site with spam.js_token off: a REST client that has no browser can post with the signed time of
  * the page instead of the JS time (C-3.1).
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-$bf_c20_fields = static function ( array $extra = [], $message_required = false ) {
+$fw_c20_fields = static function ( array $extra = [], $message_required = false ) {
 	$fields = [
-		BF_FIELD(
+		FW_FIELD(
 			'text',
 			[
 				'label'        => 'Name',
@@ -26,7 +26,7 @@ $bf_c20_fields = static function ( array $extra = [], $message_required = false 
 				'autocomplete' => 'name',
 			]
 		),
-		BF_FIELD(
+		FW_FIELD(
 			'email',
 			[
 				'label'        => 'Email',
@@ -39,7 +39,7 @@ $bf_c20_fields = static function ( array $extra = [], $message_required = false 
 	foreach ( $extra as $field ) {
 		$fields[] = $field;
 	}
-	$fields[] = BF_FIELD(
+	$fields[] = FW_FIELD(
 		'textarea',
 		$message_required
 			? [
@@ -55,8 +55,8 @@ $bf_c20_fields = static function ( array $extra = [], $message_required = false 
 	return $fields;
 };
 
-$bf_c20_form = static function ( $n, array $attrs, array $fields, $thanks = 'Received.' ) {
-	return BF_FORM(
+$fw_c20_form = static function ( $n, array $attrs, array $fields, $thanks = 'Received.' ) {
+	return FW_FORM(
 		array_merge(
 			[ 'formId' => sprintf( '5f2000%02d-0000-4000-8000-0000000000%02d', $n, $n ) ],
 			$attrs
@@ -67,9 +67,9 @@ $bf_c20_form = static function ( $n, array $attrs, array $fields, $thanks = 'Rec
 	);
 };
 
-$bf_c20_pages = [
+$fw_c20_pages = [
 	'contact'  => [
-		$bf_c20_form(
+		$fw_c20_form(
 			1,
 			[
 				'title'         => 'Hero contact',
@@ -89,9 +89,9 @@ $bf_c20_pages = [
 				'anchor'        => 'contact-hero',
 				'className'     => 'power-form power-form--hero',
 			],
-			$bf_c20_fields(
+			$fw_c20_fields(
 				[
-					BF_FIELD(
+					FW_FIELD(
 						'text',
 						[
 							'label' => 'Promo code',
@@ -101,7 +101,7 @@ $bf_c20_pages = [
 				]
 			)
 		),
-		$bf_c20_form(
+		$fw_c20_form(
 			2,
 			[
 				'title'             => 'Newsletter (no JavaScript)',
@@ -109,11 +109,11 @@ $bf_c20_pages = [
 				'ajax'              => false,
 				'anchor'            => 'newsletter',
 			],
-			$bf_c20_fields()
+			$fw_c20_fields()
 		),
 	],
 	'faq'      => [
-		$bf_c20_form(
+		$fw_c20_form(
 			3,
 			[
 				'title'             => 'Quiet form',
@@ -121,39 +121,39 @@ $bf_c20_pages = [
 				'requiredIndicator' => 'none',
 				'className'         => 'power-form power-form--quiet',
 			],
-			$bf_c20_fields()
+			$fw_c20_fields()
 		),
-		$bf_c20_form(
+		$fw_c20_form(
 			4,
 			[
 				'title'        => 'Anonymous poll (no JavaScript)',
 				'storeEntries' => 'no',
 				'ajax'         => false,
 			],
-			$bf_c20_fields()
+			$fw_c20_fields()
 		),
 	],
 	'services' => [
-		$bf_c20_form(
+		$fw_c20_form(
 			5,
 			[
 				'title'            => 'Redirect form',
 				'confirmationType' => 'redirect',
 				'redirectPageId'   => 900007, // The thank-you page: the 7th post of this config, so ID 900007 (IDs are pinned).
 			],
-			$bf_c20_fields()
+			$fw_c20_fields()
 		),
-		$bf_c20_form(
+		$fw_c20_form(
 			6,
 			[
 				'title'          => 'Spam protection off',
 				'spamProtection' => 'off',
 			],
-			$bf_c20_fields()
+			$fw_c20_fields()
 		),
 	],
 	'pricing'  => [
-		$bf_c20_form(
+		$fw_c20_form(
 			7,
 			[
 				'title'                  => 'Two notifications',
@@ -181,9 +181,9 @@ $bf_c20_pages = [
 					],
 				],
 			],
-			$bf_c20_fields()
+			$fw_c20_fields()
 		),
-		$bf_c20_form(
+		$fw_c20_form(
 			8,
 			[
 				'title'        => 'Stored although the site does not store',
@@ -191,19 +191,19 @@ $bf_c20_pages = [
 				'ajax'         => false,
 				'anchor'       => 'always-stored',
 			],
-			$bf_c20_fields()
+			$fw_c20_fields()
 		),
 	],
 	'events'   => [
-		$bf_c20_form(
+		$fw_c20_form(
 			9,
 			[
 				'title'     => 'Visit booking',
 				'className' => 'power-form',
 			],
-			$bf_c20_fields(
+			$fw_c20_fields(
 				[
-					BF_FIELD(
+					FW_FIELD(
 						'date',
 						[
 							'label' => 'Visit on',
@@ -214,14 +214,14 @@ $bf_c20_pages = [
 				]
 			)
 		),
-		$bf_c20_form(
+		$fw_c20_form(
 			10,
 			[
 				'title' => 'Plan chooser',
 			],
-			$bf_c20_fields(
+			$fw_c20_fields(
 				[
-					BF_FIELD(
+					FW_FIELD(
 						'radio',
 						[
 							'label'   => 'Plan',
@@ -244,14 +244,14 @@ $bf_c20_pages = [
 		),
 	],
 	'updates'  => [
-		$bf_c20_form(
+		$fw_c20_form(
 			11,
 			[
 				'title' => 'Where did you read this?',
 			],
-			$bf_c20_fields(
+			$fw_c20_fields(
 				[
-					BF_FIELD(
+					FW_FIELD(
 						'hidden',
 						[
 							'label' => 'Page',
@@ -262,16 +262,16 @@ $bf_c20_pages = [
 				]
 			)
 		),
-		$bf_c20_form(
+		$fw_c20_form(
 			12,
 			[
 				'title'     => 'Topics',
 				'anchor'    => 'topics',
 				'className' => 'power-form power-form--topics',
 			],
-			$bf_c20_fields(
+			$fw_c20_fields(
 				[
-					BF_FIELD(
+					FW_FIELD(
 						'select',
 						[
 							'label'    => 'Topics',
@@ -299,71 +299,71 @@ $bf_c20_pages = [
 	],
 ];
 
-$bf_c20_posts = [];
-$bf_c20_day   = 0;
-foreach ( $bf_c20_pages as $bf_c20_slug => $bf_c20_forms ) {
-	++$bf_c20_day;
-	$bf_c20_posts[] = [
-		'key'       => $bf_c20_slug,
+$fw_c20_posts = [];
+$fw_c20_day   = 0;
+foreach ( $fw_c20_pages as $fw_c20_slug => $fw_c20_forms ) {
+	++$fw_c20_day;
+	$fw_c20_posts[] = [
+		'key'       => $fw_c20_slug,
 		'post_type' => 'page',
 		'status'    => 'publish',
-		'title'     => ucfirst( $bf_c20_slug ),
-		'slug'      => $bf_c20_slug,
-		'date'      => sprintf( '2026-10-%02d 09:00:00', $bf_c20_day ),
-		'content'   => BF_HEADING( ucfirst( $bf_c20_slug ) ) . "\n\n" . implode( "\n\n", $bf_c20_forms ),
+		'title'     => ucfirst( $fw_c20_slug ),
+		'slug'      => $fw_c20_slug,
+		'date'      => sprintf( '2026-10-%02d 09:00:00', $fw_c20_day ),
+		'content'   => FW_HEADING( ucfirst( $fw_c20_slug ) ) . "\n\n" . implode( "\n\n", $fw_c20_forms ),
 	];
 }
-$bf_c20_posts[] = [
+$fw_c20_posts[] = [
 	'key'       => 'thanks',
 	'post_type' => 'page',
 	'status'    => 'publish',
 	'title'     => 'Thanks',
 	'slug'      => 'thanks',
 	'date'      => '2026-10-10 09:00:00',
-	'content'   => BF_PARAGRAPH( 'Thank you, we have your message.' ),
+	'content'   => FW_PARAGRAPH( 'Thank you, we have your message.' ),
 ];
-$bf_c20_posts[] = [
+$fw_c20_posts[] = [
 	'key'       => 'global-styles',
 	'post_type' => 'wp_global_styles',
 	'status'    => 'publish',
 	'title'     => 'Custom Styles',
-	'slug'      => 'wp-global-styles-bf-test-block',
+	'slug'      => 'wp-global-styles-fw-test-block',
 	'date'      => '2026-10-11 09:00:00',
-	'terms'     => [ 'wp_theme' => [ 'bf-test-block' ] ],
-	'content'   => '{"version":3,"isGlobalStylesUserThemeJSON":true,"styles":{"blocks":{"blockforms/form":{"color":{"background":"#f6f7f7"},"spacing":{"padding":{"top":"1rem","bottom":"1rem"}},"border":{"radius":"6px"}},"blockforms/submit":{"color":{"background":"#1d4ed8","text":"#ffffff"}},"blockforms/field-text":{"spacing":{"margin":{"bottom":"0.75rem"}}}}}}',
+	'terms'     => [ 'wp_theme' => [ 'fw-test-block' ] ],
+	'content'   => '{"version":3,"isGlobalStylesUserThemeJSON":true,"styles":{"blocks":{"formwright/form":{"color":{"background":"#f6f7f7"},"spacing":{"padding":{"top":"1rem","bottom":"1rem"}},"border":{"radius":"6px"}},"formwright/submit":{"color":{"background":"#1d4ed8","text":"#ffffff"}},"formwright/field-text":{"spacing":{"margin":{"bottom":"0.75rem"}}}}}}',
 ];
 
-$bf_c20_submissions = [];
-foreach ( $bf_c20_pages as $bf_c20_slug => $bf_c20_forms ) {
-	foreach ( array_keys( $bf_c20_forms ) as $bf_c20_i ) {
-		$bf_c20_key                        = $bf_c20_slug . '#' . ( $bf_c20_i + 1 );
-		$bf_c20_submissions[ $bf_c20_key ] = [
+$fw_c20_submissions = [];
+foreach ( $fw_c20_pages as $fw_c20_slug => $fw_c20_forms ) {
+	foreach ( array_keys( $fw_c20_forms ) as $fw_c20_i ) {
+		$fw_c20_key                        = $fw_c20_slug . '#' . ( $fw_c20_i + 1 );
+		$fw_c20_submissions[ $fw_c20_key ] = [
 			'valid'   => [ 'c20-basic' ],
 			'invalid' => [ 'c20-basic-bad' ],
 		];
 	}
 }
-$bf_c20_submissions['contact#1']['valid']   = [ 'c20-code' ];
-$bf_c20_submissions['contact#1']['invalid'] = [ 'c20-basic-bad', 'c20-code-rejected' ];
-$bf_c20_submissions['contact#1']['spam']    = [ 'c20-hook-spam' ];
-$bf_c20_submissions['events#1']['valid']    = [ 'c20-visit' ];
-$bf_c20_submissions['events#2']['valid']    = [ 'c20-plan' ];
-$bf_c20_submissions['updates#2']['valid']   = [ 'c20-topics' ];
+$fw_c20_submissions['contact#1']['valid']   = [ 'c20-code' ];
+$fw_c20_submissions['contact#1']['invalid'] = [ 'c20-basic-bad', 'c20-code-rejected' ];
+$fw_c20_submissions['contact#1']['spam']    = [ 'c20-hook-spam' ];
+$fw_c20_submissions['events#1']['valid']    = [ 'c20-visit' ];
+$fw_c20_submissions['events#2']['valid']    = [ 'c20-plan' ];
+$fw_c20_submissions['updates#2']['valid']   = [ 'c20-topics' ];
 
 // The settings options as cassette-cmf stores them: one option per key, checkboxes "1"/"0", numbers as integers.
-$bf_c20_settings = [
-	'blockforms_general_store_ip'                => '1',
-	'blockforms_general_store_user_agent'        => '1',
-	'blockforms_general_load_styles'             => '0',
-	'blockforms_general_default_success_message' => 'Received.',
-	'blockforms_email_from_name'                 => 'Power Site',
-	'blockforms_email_from_email'                => 'forms@power-site.example',
-	'blockforms_email_notification_to'           => 'dev@power-site.example, ops@power-site.example',
-	'blockforms_email_accent_color'              => '#1d4ed8',
-	'blockforms_email_footer_text'               => '<p>Sent by the power site.</p>',
-	'blockforms_spam_min_seconds'                => 2,
-	'blockforms_spam_rate_limit_per_minute'      => 20,
-	'blockforms_advanced_debug_log'              => '1',
+$fw_c20_settings = [
+	'formwright_general_store_ip'                => '1',
+	'formwright_general_store_user_agent'        => '1',
+	'formwright_general_load_styles'             => '0',
+	'formwright_general_default_success_message' => 'Received.',
+	'formwright_email_from_name'                 => 'Power Site',
+	'formwright_email_from_email'                => 'forms@power-site.example',
+	'formwright_email_notification_to'           => 'dev@power-site.example, ops@power-site.example',
+	'formwright_email_accent_color'              => '#1d4ed8',
+	'formwright_email_footer_text'               => '<p>Sent by the power site.</p>',
+	'formwright_spam_min_seconds'                => 2,
+	'formwright_spam_rate_limit_per_minute'      => 20,
+	'formwright_advanced_debug_log'              => '1',
 ];
 
 return [
@@ -372,16 +372,16 @@ return [
 	'guards'        => [ 'C-3.1', 'C-7.1', 'C-8.1', 'C-8.3' ],
 	'site'          => [
 		'locale'     => 'en_US',
-		'theme'      => 'bf-test-block',
+		'theme'      => 'fw-test-block',
 		'multisite'  => false,
 		'timezone'   => 'Europe/London',
 		'permalinks' => '/%postname%/',
 	],
 	'options'       => array_merge(
-		$bf_c20_settings,
+		$fw_c20_settings,
 		[
-			'blockforms_db_version' => 1,
-			'blockforms_installed'  => [
+			'formwright_db_version' => 1,
+			'formwright_installed'  => [
 				'version' => '1.0.0',
 				'time'    => 1795082400,
 			],
@@ -389,13 +389,13 @@ return [
 	),
 	'variants'      => [
 		'headless-no-js-token' => [
-			'blockforms_spam_js_token' => '0',
+			'formwright_spam_js_token' => '0',
 		],
 	],
-	'posts'         => $bf_c20_posts,
+	'posts'         => $fw_c20_posts,
 	'users'         => [ 'admin' ],
 	'mu_plugins'    => [ '20-all-hooks.php' ],
-	'submissions'   => $bf_c20_submissions,
+	'submissions'   => $fw_c20_submissions,
 	'privacy_email' => 'ada@example.com',
 	'checks'        => [ 'global_styles', 'hooks', 'resave' ],
 	'skip'          => [

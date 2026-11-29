@@ -1,15 +1,15 @@
 == S9 registered ==
-exporter: BlockForms entries
-eraser: BlockForms entries
+exporter: Formwright entries
+eraser: Formwright entries
 
 == S9 export for person0042@example.com ==
 [
     {
         "data": [
             {
-                "group_id": "blockforms-entries",
-                "group_label": "BlockForms entries",
-                "item_id": "blockforms-entry-42",
+                "group_id": "formwright-entries",
+                "group_label": "Formwright entries",
+                "item_id": "formwright-entry-42",
                 "data": [
                     {
                         "name": "Form",
@@ -52,7 +52,7 @@ eraser: BlockForms entries
         "items_removed": true,
         "items_retained": false,
         "messages": [
-            "Removed 1 BlockForms entry."
+            "Removed 1 Formwright entry."
         ],
         "done": true
     }

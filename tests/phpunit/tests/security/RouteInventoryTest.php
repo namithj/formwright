@@ -1,14 +1,14 @@
 <?php
 /**
- * Route inventory: every blockforms/v1 route is either on the public allow-list or guarded by Access::can().
+ * Route inventory: every formwright/v1 route is either on the public allow-list or guarded by Access::can().
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-require_once dirname( __DIR__, 2 ) . '/includes/class-bf-admin-test-case.php';
+require_once dirname( __DIR__, 2 ) . '/includes/class-fw-admin-test-case.php';
 
-use BlockForms\Access;
-use BlockForms\Rest_Public;
+use Formwright\Access;
+use Formwright\Rest_Public;
 
 /**
  * Class RouteInventoryTest
@@ -16,7 +16,7 @@ use BlockForms\Rest_Public;
  * @group security
  * @group admin
  */
-class RouteInventoryTest extends BF_Admin_Test_Case {
+class RouteInventoryTest extends FW_Admin_Test_Case {
 
 	/**
 	 * The route entries of the namespace: [ route, method(s), handler ].
@@ -43,12 +43,12 @@ class RouteInventoryTest extends BF_Admin_Test_Case {
 		sort( $routes );
 		$this->assertSame(
 			[
-				'/blockforms/v1',
-				'/blockforms/v1/entries',
-				'/blockforms/v1/entries/(?P<id>\d+)',
-				'/blockforms/v1/forms',
-				'/blockforms/v1/submit',
-				'/blockforms/v1/token',
+				'/formwright/v1',
+				'/formwright/v1/entries',
+				'/formwright/v1/entries/(?P<id>\d+)',
+				'/formwright/v1/forms',
+				'/formwright/v1/submit',
+				'/formwright/v1/token',
 			],
 			$routes
 		);
@@ -66,7 +66,7 @@ class RouteInventoryTest extends BF_Admin_Test_Case {
 			},
 			Rest_Public::ROUTES
 		);
-		$public[] = '/blockforms/v1'; // The namespace index core adds.
+		$public[] = '/formwright/v1'; // The namespace index core adds.
 
 		$checked = 0;
 		foreach ( $this->inventory() as $entry ) {
@@ -101,12 +101,12 @@ class RouteInventoryTest extends BF_Admin_Test_Case {
 	 * @return void
 	 */
 	public function test_permission_callbacks_use_access_can() {
-		$this->map_caps( [ 'blockforms_delete_entries' => 'edit_posts' ] );
+		$this->map_caps( [ 'formwright_delete_entries' => 'edit_posts' ] );
 		$this->be_role( 'contributor' );
-		$this->assertTrue( Access::can( 'blockforms_delete_entries' ) );
-		$this->assertTrue( \BlockForms\Rest_Entries::can_delete() );
-		$this->assertWPError( \BlockForms\Rest_Entries::can_view() );
-		$this->assertWPError( \BlockForms\Rest_Entries::can_edit() );
+		$this->assertTrue( Access::can( 'formwright_delete_entries' ) );
+		$this->assertTrue( \Formwright\Rest_Entries::can_delete() );
+		$this->assertWPError( \Formwright\Rest_Entries::can_view() );
+		$this->assertWPError( \Formwright\Rest_Entries::can_edit() );
 	}
 
 	/**
@@ -146,6 +146,6 @@ class RouteInventoryTest extends BF_Admin_Test_Case {
 			}
 		}
 		sort( $public );
-		$this->assertSame( [ '/blockforms/v1/submit', '/blockforms/v1/token' ], $public );
+		$this->assertSame( [ '/formwright/v1/submit', '/formwright/v1/token' ], $public );
 	}
 }

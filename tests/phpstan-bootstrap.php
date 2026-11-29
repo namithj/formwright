@@ -1,11 +1,11 @@
 <?php
 /**
- * Constants defined by blockforms.php, for static analysis only.
+ * Constants defined by formwright.php, for static analysis only.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-define( 'BLOCKFORMS_VERSION', '0.0.0' );
-define( 'BLOCKFORMS_FILE', __DIR__ . '/../blockforms.php' );
-define( 'BLOCKFORMS_MIN_PHP', '7.4' );
-define( 'BLOCKFORMS_MIN_WP', '6.8' );
+define( 'FORMWRIGHT_VERSION', '0.0.0' );
+define( 'FORMWRIGHT_FILE', __DIR__ . '/../formwright.php' );
+define( 'FORMWRIGHT_MIN_PHP', '7.4' );
+define( 'FORMWRIGHT_MIN_WP', '6.8' );

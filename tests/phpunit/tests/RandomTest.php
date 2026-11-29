@@ -1,11 +1,11 @@
 <?php
 /**
- * Tests for BlockForms\Random.
+ * Tests for Formwright\Random.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-use BlockForms\Random;
+use Formwright\Random;
 
 /**
  * Class RandomTest

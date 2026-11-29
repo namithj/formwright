@@ -1,14 +1,14 @@
 <?php
 /**
- * Tests for BlockForms\Time_Trap.
+ * Tests for Formwright\Time_Trap.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-require_once dirname( __DIR__ ) . '/includes/class-bf-storage-test-case.php';
+require_once dirname( __DIR__ ) . '/includes/class-fw-storage-test-case.php';
 
-use BlockForms\Clock;
-use BlockForms\Time_Trap;
+use Formwright\Clock;
+use Formwright\Time_Trap;
 
 /**
  * Class TimeTrapTest
@@ -16,7 +16,7 @@ use BlockForms\Time_Trap;
  * @group submission
  * @group security
  */
-class TimeTrapTest extends BF_Storage_Test_Case {
+class TimeTrapTest extends FW_Storage_Test_Case {
 
 	const FORM   = '11111111-1111-4111-8111-111111111111';
 	const SOURCE = 'post:42';

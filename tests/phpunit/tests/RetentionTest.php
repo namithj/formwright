@@ -2,16 +2,16 @@
 /**
  * Tests for the entry retention task.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-require_once dirname( __DIR__ ) . '/includes/class-bf-admin-test-case.php';
+require_once dirname( __DIR__ ) . '/includes/class-fw-admin-test-case.php';
 
-use BlockForms\Clock;
-use BlockForms\Cron;
-use BlockForms\Database;
-use BlockForms\Entries_Repository;
-use BlockForms\Retention;
+use Formwright\Clock;
+use Formwright\Cron;
+use Formwright\Database;
+use Formwright\Entries_Repository;
+use Formwright\Retention;
 
 /**
  * Class RetentionTest
@@ -19,7 +19,7 @@ use BlockForms\Retention;
  * @group admin
  * @group privacy
  */
-class RetentionTest extends BF_Admin_Test_Case {
+class RetentionTest extends FW_Admin_Test_Case {
 
 	const NOW = 1900000000;
 

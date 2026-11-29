@@ -2,10 +2,10 @@
 /**
  * Capabilities and the one access check.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Access
  *
- * BlockForms capabilities are meta capabilities (C-8.4): they exist only as a
+ * Formwright capabilities are meta capabilities (C-8.4): they exist only as a
  * mapping to a primitive capability, `manage_options` unless the site changes
  * it. No role or user is ever modified in the database, so uninstalling leaves
  * nothing behind. Every surface (REST, export, files, resend, admin screens)
@@ -23,19 +23,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Access {
 
 	/**
-	 * The capabilities BlockForms defines.
+	 * The capabilities Formwright defines.
 	 */
 	const CAPS = [
-		'blockforms_manage_settings',
-		'blockforms_view_entries',
-		'blockforms_edit_entries',
-		'blockforms_delete_entries',
-		'blockforms_export_entries',
-		'blockforms_manage_integrations',
+		'formwright_manage_settings',
+		'formwright_view_entries',
+		'formwright_edit_entries',
+		'formwright_delete_entries',
+		'formwright_export_entries',
+		'formwright_manage_integrations',
 	];
 
 	/**
-	 * Primitive capability every BlockForms capability maps to by default.
+	 * Primitive capability every Formwright capability maps to by default.
 	 */
 	const DEFAULT_PRIMITIVE = 'manage_options';
 
@@ -49,7 +49,7 @@ class Access {
 	}
 
 	/**
-	 * The capability map: BlockForms capability => primitive capability.
+	 * The capability map: Formwright capability => primitive capability.
 	 *
 	 * @return array<string, string>
 	 */
@@ -57,25 +57,25 @@ class Access {
 		$default = array_fill_keys( self::CAPS, self::DEFAULT_PRIMITIVE );
 
 		/**
-		 * Filters which primitive capability each BlockForms capability maps to.
+		 * Filters which primitive capability each Formwright capability maps to.
 		 *
 		 * Use it to let a custom role, for example "support", view entries without
 		 * granting it `manage_options`. Return the array you received with the
 		 * values you want changed. A value must be a primitive capability name
 		 * (a non-empty string of letters, digits, underscores, hyphens or
-		 * colons) and not one of BlockForms' own capabilities. Anything else, and
-		 * any capability you add that BlockForms does not define, is ignored and
+		 * colons) and not one of Formwright' own capabilities. Anything else, and
+		 * any capability you add that Formwright does not define, is ignored and
 		 * the default `manage_options` is used instead. Roles are never modified.
 		 *
 		 * This is a public hook (C-8.3) and is never removed.
 		 *
 		 * @since 1.0.0
 		 *
-		 * @param array<string, string> $map BlockForms capability => primitive capability. Keys: blockforms_manage_settings,
-		 *                                   blockforms_view_entries, blockforms_edit_entries, blockforms_delete_entries,
-		 *                                   blockforms_export_entries, blockforms_manage_integrations.
+		 * @param array<string, string> $map Formwright capability => primitive capability. Keys: formwright_manage_settings,
+		 *                                   formwright_view_entries, formwright_edit_entries, formwright_delete_entries,
+		 *                                   formwright_export_entries, formwright_manage_integrations.
 		 */
-		$filtered = apply_filters( 'blockforms_capability_map', $default );
+		$filtered = apply_filters( 'formwright_capability_map', $default );
 		if ( ! is_array( $filtered ) ) {
 			return $default;
 		}
@@ -91,7 +91,7 @@ class Access {
 	}
 
 	/**
-	 * `map_meta_cap` callback: turn a BlockForms capability into its primitive capability.
+	 * `map_meta_cap` callback: turn a Formwright capability into its primitive capability.
 	 *
 	 * @param string[] $caps Primitive capabilities WordPress has worked out so far.
 	 * @param string   $cap  The capability being checked.
@@ -106,7 +106,7 @@ class Access {
 	}
 
 	/**
-	 * Whether a user holds a BlockForms capability. The single access check.
+	 * Whether a user holds a Formwright capability. The single access check.
 	 *
 	 * @param string   $cap     One of self::CAPS. Anything else is refused.
 	 * @param int|null $user_id User ID, or null for the current user.

@@ -2,10 +2,10 @@
 /**
  * Entries as the admin screens and the REST API show them.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

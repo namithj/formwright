@@ -1,16 +1,16 @@
 == site ==
 home = http://example.org
 siteurl = http://example.org
-stylesheet = bf-test-block-files
-template = bf-test-block-files
+stylesheet = fw-test-block-files
+template = fw-test-block-files
 timezone_string = Europe/London
 permalink_structure = /%postname%/
 WPLANG =
 
 == options ==
-blockforms_db_version = 1
-blockforms_email_notification_to = editor@fse-site.example
-blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
+formwright_db_version = 1
+formwright_email_notification_to = editor@fse-site.example
+formwright_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
 
 == posts ==
 -- footer-part (wp_template_part/publish, slug footer, title Footer)
@@ -19,17 +19,17 @@ blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
 <p>Stay in touch.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:blockforms/form {"formId":"5f140001-0000-4000-8000-000000000001","title":"Footer newsletter"} -->
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/form {"formId":"5f140001-0000-4000-8000-000000000001","title":"Footer newsletter"} -->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/submit {"label":"Subscribe"} /-->
+<!-- wp:formwright/submit {"label":"Subscribe"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>You are subscribed.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form --></footer>
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form --></footer>
 <!-- /wp:group -->
 -- single-template (wp_template/publish, slug single, title Single Post)
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
@@ -39,19 +39,19 @@ blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
 
 <!-- wp:post-content /-->
 
-<!-- wp:blockforms/form {"formId":"5f140002-0000-4000-8000-000000000002","title":"Reader feedback"} -->
-<!-- wp:blockforms/field-text {"label":"Your name","name":"name","required":true} /-->
+<!-- wp:formwright/form {"formId":"5f140002-0000-4000-8000-000000000002","title":"Reader feedback"} -->
+<!-- wp:formwright/field-text {"label":"Your name","name":"name","required":true} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Feedback","name":"feedback","required":true} /-->
+<!-- wp:formwright/field-textarea {"label":"Feedback","name":"feedback","required":true} /-->
 
-<!-- wp:blockforms/submit {"label":"Send feedback"} /-->
+<!-- wp:formwright/submit {"label":"Send feedback"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Thank you for your feedback.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form --></main>
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form --></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
@@ -60,19 +60,19 @@ blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
 <p>We are a small restaurant.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:blockforms/form {"formId":"5f140003-0000-4000-8000-000000000003","title":"Ask us"} -->
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true} /-->
+<!-- wp:formwright/form {"formId":"5f140003-0000-4000-8000-000000000003","title":"Ask us"} -->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Question","name":"question","required":true} /-->
+<!-- wp:formwright/field-textarea {"label":"Question","name":"question","required":true} /-->
 
-<!-- wp:blockforms/submit {"label":"Ask"} /-->
+<!-- wp:formwright/submit {"label":"Ask"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>We will answer soon.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 -- hello (post/publish, slug hello-world, title Hello world)
 <!-- wp:paragraph -->
 <p>A post without a form of its own; its single template carries one.</p>

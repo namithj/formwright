@@ -2,12 +2,12 @@
 /**
  * Email settings field.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
-use BlockForms\Vendor\PedalCMS\CassetteCMF\Field\Fields\Text_Field;
+use Formwright\Vendor\PedalCMS\CassetteCMF\Field\Fields\Text_Field;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -27,7 +27,7 @@ class Settings_Email_Field extends Text_Field {
 	/**
 	 * Field type the page registers this class under.
 	 */
-	const TYPE = 'blockforms_email';
+	const TYPE = 'formwright_email';
 
 	/**
 	 * The type the settings app sees.
@@ -57,8 +57,8 @@ class Settings_Email_Field extends Text_Field {
 			if ( '' === $address || sanitize_email( $address ) !== $address ) {
 				$result['valid']    = false;
 				$result['errors'][] = $single
-					? __( 'Enter a valid email address, or leave it empty.', 'blockforms' )
-					: __( 'Enter valid email addresses separated by commas.', 'blockforms' );
+					? __( 'Enter a valid email address, or leave it empty.', 'formwright' )
+					: __( 'Enter valid email addresses separated by commas.', 'formwright' );
 				break;
 			}
 		}

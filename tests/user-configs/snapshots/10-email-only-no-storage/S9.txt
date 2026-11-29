@@ -1,15 +1,15 @@
 == S9 registered ==
-exporter: BlockForms entries
-eraser: BlockForms entries
+exporter: Formwright entries
+eraser: Formwright entries
 
 == S9 export for ada@example.com ==
 [
     {
         "data": [
             {
-                "group_id": "blockforms-entries",
-                "group_label": "BlockForms entries",
-                "item_id": "blockforms-entry-{E1}",
+                "group_id": "formwright-entries",
+                "group_label": "Formwright entries",
+                "item_id": "formwright-entry-{E1}",
                 "data": [
                     {
                         "name": "Form",
@@ -34,9 +34,9 @@ eraser: BlockForms entries
                 ]
             },
             {
-                "group_id": "blockforms-entries",
-                "group_label": "BlockForms entries",
-                "item_id": "blockforms-entry-{E2}",
+                "group_id": "formwright-entries",
+                "group_label": "Formwright entries",
+                "item_id": "formwright-entry-{E2}",
                 "data": [
                     {
                         "name": "Form",
@@ -79,7 +79,7 @@ eraser: BlockForms entries
         "items_removed": true,
         "items_retained": false,
         "messages": [
-            "Removed 2 BlockForms entries."
+            "Removed 2 Formwright entries."
         ],
         "done": true
     }

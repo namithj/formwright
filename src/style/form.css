@@ -1,53 +1,53 @@
 /*
- * BlockForms front-end stylesheet (budget: 4 KB gzipped).
+ * Formwright front-end stylesheet (budget: 4 KB gzipped).
  *
  * A reset-free baseline: fonts and colours are inherited from the theme and
  * borders use currentColor. Class names are an API (data contract C-7.1).
  * Logical properties keep the layout right in RTL; the build adds a -rtl.css
  * twin for the few physical rules.
  */
-.blockforms-form {
-	--bf-gap: var(--wp--style--block-gap, 1rem);
-	--bf-error: #b32d2e;
+.formwright-form {
+	--fw-gap: var(--wp--style--block-gap, 1rem);
+	--fw-error: #b32d2e;
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--bf-gap);
+	gap: var(--fw-gap);
 	align-items: flex-start;
 	box-sizing: border-box;
 }
 
-.blockforms-form > * {
+.formwright-form > * {
 	box-sizing: border-box;
 	width: 100%;
 	margin: 0;
 }
 
-.blockforms-form *,
-.blockforms-form *::before,
-.blockforms-form *::after {
+.formwright-form *,
+.formwright-form *::before,
+.formwright-form *::after {
 	box-sizing: border-box;
 }
 
-.blockforms-field {
+.formwright-field {
 	display: block;
 	min-width: 0;
 }
 
-.blockforms-field--hidden {
+.formwright-field--hidden {
 	display: none;
 }
 
-.blockforms-label,
-legend.blockforms-label {
+.formwright-label,
+legend.formwright-label {
 	display: block;
 	margin-block-end: 0.35em;
 	padding: 0;
 	font-weight: 600;
 }
 
-.blockforms-input,
-.blockforms-textarea,
-.blockforms-select {
+.formwright-input,
+.formwright-textarea,
+.formwright-select {
 	display: block;
 	width: 100%;
 	min-height: 2.5rem;
@@ -61,45 +61,45 @@ legend.blockforms-label {
 	transition: border-color 0.15s ease-in-out;
 }
 
-.blockforms-select[multiple] {
+.formwright-select[multiple] {
 	min-height: 6rem;
 }
 
-.blockforms-form :is(input, textarea, select, button, a):focus-visible {
+.formwright-form :is(input, textarea, select, button, a):focus-visible {
 	outline: 2px solid currentcolor;
 	outline-offset: 2px;
 }
 
-.blockforms-form [aria-invalid="true"] {
-	border-color: var(--bf-error);
+.formwright-form [aria-invalid="true"] {
+	border-color: var(--fw-error);
 }
 
-fieldset.blockforms-field {
+fieldset.formwright-field {
 	margin: 0;
 	padding: 0;
 	border: 0;
 }
 
-.blockforms-choices {
+.formwright-choices {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5em;
 }
 
-.blockforms-choices--inline {
+.formwright-choices--inline {
 	flex-direction: row;
 	flex-wrap: wrap;
 	gap: 0.5em 1.5em;
 }
 
-.blockforms-choice {
+.formwright-choice {
 	display: flex;
 	align-items: center;
 	gap: 0.5em;
 	min-height: 1.5rem;
 }
 
-.blockforms-choice input {
+.formwright-choice input {
 	flex: none;
 	width: 1.5rem;
 	height: 1.5rem;
@@ -108,65 +108,65 @@ fieldset.blockforms-field {
 	margin: 0;
 }
 
-.blockforms-help {
+.formwright-help {
 	margin: 0.35em 0 0;
 	font-size: 0.875em;
 	opacity: 0.8;
 }
 
-.blockforms-error {
+.formwright-error {
 	margin: 0.35em 0 0;
-	color: var(--bf-error);
+	color: var(--fw-error);
 	font-size: 0.875em;
 }
 
-.blockforms-error[hidden],
-.blockforms-errors-summary[hidden] {
+.formwright-error[hidden],
+.formwright-errors-summary[hidden] {
 	display: none;
 }
 
-.blockforms-errors-summary,
-.blockforms-notice {
+.formwright-errors-summary,
+.formwright-notice {
 	padding: 0.75em 1em;
-	border: 2px solid var(--bf-error);
+	border: 2px solid var(--fw-error);
 }
 
-.blockforms-errors-summary ul {
+.formwright-errors-summary ul {
 	margin: 0.5em 0 0;
 	padding-inline-start: 1.25em;
 }
 
-.blockforms-errors-summary a {
+.formwright-errors-summary a {
 	color: inherit;
 }
 
-.blockforms-notice--info {
+.formwright-notice--info {
 	border-color: currentcolor;
 }
 
-.blockforms-required {
+.formwright-required {
 	margin-inline-start: 0.2em;
 }
 
-.blockforms-submit__button {
+.formwright-submit__button {
 	min-width: 24px;
 	min-height: 24px;
 	cursor: pointer;
 	font: inherit;
 }
 
-.blockforms-submit__button[aria-disabled="true"] {
+.formwright-submit__button[aria-disabled="true"] {
 	cursor: progress;
 	opacity: 0.7;
 }
 
-.blockforms-confirmation {
+.formwright-confirmation {
 	padding: 0.75em 1em;
 	border-inline-start: 4px solid currentcolor;
 }
 
-.blockforms-sr-only,
-.blockforms-hp {
+.formwright-sr-only,
+.formwright-hp {
 	position: absolute !important;
 	width: 1px;
 	height: 1px;
@@ -181,49 +181,49 @@ fieldset.blockforms-field {
 /* Label beside the control. */
 @media (min-width: 600px) {
 
-	.blockforms-form--labels-inline .blockforms-field:not(fieldset) {
+	.formwright-form--labels-inline .formwright-field:not(fieldset) {
 		display: grid;
 		grid-template-columns: minmax(7rem, 30%) 1fr;
 		column-gap: 1em;
 		align-items: start;
 	}
 
-	.blockforms-form--labels-inline .blockforms-field:not(fieldset) > :is(.blockforms-help, .blockforms-error) {
+	.formwright-form--labels-inline .formwright-field:not(fieldset) > :is(.formwright-help, .formwright-error) {
 		grid-column: 2;
 	}
 }
 
 /* Widths (C-2.4): the gap comes out of each share, so a row is 100%. */
-.blockforms-w-75 {
-	width: calc(75% - var(--bf-gap, 1rem) * 0.25);
+.formwright-w-75 {
+	width: calc(75% - var(--fw-gap, 1rem) * 0.25);
 }
 
-.blockforms-w-66 {
-	width: calc(66.66% - var(--bf-gap, 1rem) * 0.34);
+.formwright-w-66 {
+	width: calc(66.66% - var(--fw-gap, 1rem) * 0.34);
 }
 
-.blockforms-w-50 {
-	width: calc(50% - var(--bf-gap, 1rem) * 0.5);
+.formwright-w-50 {
+	width: calc(50% - var(--fw-gap, 1rem) * 0.5);
 }
 
-.blockforms-w-33 {
-	width: calc(33.33% - var(--bf-gap, 1rem) * 0.67);
+.formwright-w-33 {
+	width: calc(33.33% - var(--fw-gap, 1rem) * 0.67);
 }
 
-.blockforms-w-25 {
-	width: calc(25% - var(--bf-gap, 1rem) * 0.75);
+.formwright-w-25 {
+	width: calc(25% - var(--fw-gap, 1rem) * 0.75);
 }
 
 @media (max-width: 599px) {
 
-	.blockforms-form .blockforms-field {
+	.formwright-form .formwright-field {
 		width: 100%;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.blockforms-form * {
+	.formwright-form * {
 		transition: none !important;
 		animation: none !important;
 	}

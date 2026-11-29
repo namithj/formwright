@@ -1,31 +1,31 @@
 == site ==
 home = http://example.org
 siteurl = http://example.org
-stylesheet = bf-test-block
-template = bf-test-block
+stylesheet = fw-test-block
+template = fw-test-block
 timezone_string = Europe/London
 permalink_structure = /%postname%/
 WPLANG =
 
 == options ==
-blockforms_db_version = 1
-blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
+formwright_db_version = 1
+formwright_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
 
 == posts ==
 -- newsletter-pattern (wp_block/publish, slug newsletter-signup, title Newsletter signup)
-<!-- wp:blockforms/form {"formId":"5f030001-0000-4000-8000-000000000001","title":"Newsletter"} -->
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"placeholder":"you@example.com","autocomplete":"email"} /-->
+<!-- wp:formwright/form {"formId":"5f030001-0000-4000-8000-000000000001","title":"Newsletter"} -->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"placeholder":"you@example.com","autocomplete":"email"} /-->
 
-<!-- wp:blockforms/field-consent {"label":"Consent","name":"consent","text":"Send me the monthly newsletter."} /-->
+<!-- wp:formwright/field-consent {"label":"Consent","name":"consent","text":"Send me the monthly newsletter."} /-->
 
-<!-- wp:blockforms/submit {"label":"Subscribe"} /-->
+<!-- wp:formwright/submit {"label":"Subscribe"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>You are subscribed. Thank you!</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 -- landing (page/publish, slug landing, title Landing)
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Welcome</h2>
@@ -33,37 +33,37 @@ blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
 
 <!-- wp:block {"ref":900001} /-->
 
-<!-- wp:blockforms/form {"formId":"5f030002-0000-4000-8000-000000000002","title":"Request a callback"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f030002-0000-4000-8000-000000000002","title":"Request a callback"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-tel {"label":"Phone","name":"phone","required":true,"autocomplete":"tel"} /-->
+<!-- wp:formwright/field-tel {"label":"Phone","name":"phone","required":true,"autocomplete":"tel"} /-->
 
-<!-- wp:blockforms/field-select {"label":"Best time to call","name":"time","placeholderOption":"Choose a time","options":[{"value":"morning","label":"Morning"},{"value":"afternoon","label":"Afternoon"},{"value":"evening","label":"Evening"}]} /-->
+<!-- wp:formwright/field-select {"label":"Best time to call","name":"time","placeholderOption":"Choose a time","options":[{"value":"morning","label":"Morning"},{"value":"afternoon","label":"Afternoon"},{"value":"evening","label":"Evening"}]} /-->
 
-<!-- wp:blockforms/submit {"label":"Call me"} /-->
+<!-- wp:formwright/submit {"label":"Call me"} /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>We will call you back soon.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 
-<!-- wp:blockforms/form {"formId":"5f030003-0000-4000-8000-000000000003","title":"Contact"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f030003-0000-4000-8000-000000000003","title":"Contact"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Message","name":"message","required":true} /-->
+<!-- wp:formwright/field-textarea {"label":"Message","name":"message","required":true} /-->
 
-<!-- wp:blockforms/submit /-->
+<!-- wp:formwright/submit /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Thanks for your message.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 
 <!-- wp:paragraph -->
 <p>Prefer the newsletter again?</p>

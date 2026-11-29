@@ -2,10 +2,10 @@
 /**
  * The pre-step of every public route.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -102,22 +102,22 @@ class Gate {
 	}
 
 	/**
-	 * Number of values in a posted `bf` array, nested lists included.
+	 * Number of values in a posted `fw` array, nested lists included.
 	 *
-	 * @param mixed $bf The posted `bf` value.
+	 * @param mixed $fw The posted `fw` value.
 	 * @return int
 	 */
-	public static function count_fields( $bf ) {
-		if ( ! is_array( $bf ) ) {
+	public static function count_fields( $fw ) {
+		if ( ! is_array( $fw ) ) {
 			return 0;
 		}
 		$count = 0;
 		array_walk_recursive(
-			$bf,
+			$fw,
 			static function () use ( &$count ) {
 				++$count;
 			}
 		);
-		return max( $count, count( $bf ) );
+		return max( $count, count( $fw ) );
 	}
 }

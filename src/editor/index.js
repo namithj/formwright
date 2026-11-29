@@ -1,5 +1,5 @@
 /**
- * BlockForms editor script.
+ * Formwright editor script.
  *
  * Adds three things to the blocks that the block builder registers (the
  * builder's own editor bundle is not touched):
@@ -21,9 +21,9 @@ import { __ } from '@wordpress/i18n';
 import { STORE_NAME, registerEditorStore } from './store';
 import { repairName } from './field-name';
 
-const FORM_BLOCK = 'blockforms/form';
-const FIELD_PREFIX = 'blockforms/field-';
-const PREVIEW_CLASS = 'blockforms-is-previewing-confirmation';
+const FORM_BLOCK = 'formwright/form';
+const FIELD_PREFIX = 'formwright/field-';
+const PREVIEW_CLASS = 'formwright-is-previewing-confirmation';
 
 // Post types that have no publish status a visitor cares about.
 const STATUSLESS_TYPES = [
@@ -55,7 +55,7 @@ function PreviewConfirmationToggle( { clientId } ) {
 				isPressed={ isOn }
 				onClick={ () => toggleConfirmationPreview( clientId ) }
 			>
-				{ __( 'Preview confirmation', 'blockforms' ) }
+				{ __( 'Preview confirmation', 'formwright' ) }
 			</ToolbarButton>
 		</BlockControls>
 	);
@@ -90,7 +90,7 @@ function UnpublishedNotice() {
 				<Notice status="warning" isDismissible={ false }>
 					{ __(
 						"Previews of unpublished content can't receive submissions.",
-						'blockforms'
+						'formwright'
 					) }
 				</Notice>
 			</PanelBody>
@@ -128,7 +128,7 @@ function FieldNameRepair( { attributes, setAttributes, isSelected } ) {
 
 addFilter(
 	'editor.BlockEdit',
-	'blockforms/block-edit',
+	'formwright/block-edit',
 	createHigherOrderComponent(
 		( BlockEdit ) => ( props ) => {
 			if ( FORM_BLOCK === props.name ) {
@@ -157,13 +157,13 @@ addFilter(
 			}
 			return <BlockEdit { ...props } />;
 		},
-		'withBlockFormsControls'
+		'withFormwrightControls'
 	)
 );
 
 addFilter(
 	'editor.BlockListBlock',
-	'blockforms/block-list-block',
+	'formwright/block-list-block',
 	createHigherOrderComponent(
 		( BlockListBlock ) => ( props ) => {
 			const isOn = useSelect(
@@ -186,6 +186,6 @@ addFilter(
 				/>
 			);
 		},
-		'withBlockFormsPreviewClass'
+		'withFormwrightPreviewClass'
 	)
 );

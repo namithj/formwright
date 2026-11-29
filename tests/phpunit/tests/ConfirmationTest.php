@@ -1,21 +1,21 @@
 <?php
 /**
- * Tests for BlockForms\Confirmation.
+ * Tests for Formwright\Confirmation.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-require_once dirname( __DIR__ ) . '/includes/class-bf-submission-test-case.php';
+require_once dirname( __DIR__ ) . '/includes/class-fw-submission-test-case.php';
 
-use BlockForms\Confirmation;
-use BlockForms\Submission_Context;
+use Formwright\Confirmation;
+use Formwright\Submission_Context;
 
 /**
  * Class ConfirmationTest
  *
  * @group submission
  */
-class ConfirmationTest extends BF_Submission_Test_Case {
+class ConfirmationTest extends FW_Submission_Test_Case {
 
 	/**
 	 * A context for the current form.

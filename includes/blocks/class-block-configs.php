@@ -2,10 +2,10 @@
 /**
  * Block configurations for the block builder.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Block_Configs
  *
- * The one place where the BlockForms blocks are described to the block builder:
+ * The one place where the Formwright blocks are described to the block builder:
  * the form, the twelve field blocks, the submit button and the confirmation, the
  * "Forms" block category and the six patterns.
  *
@@ -34,7 +34,7 @@ class Block_Configs {
 	/**
 	 * Slug of the block category and of the pattern category.
 	 */
-	const CATEGORY = 'blockforms';
+	const CATEGORY = 'formwright';
 
 	/**
 	 * Dashicon per block.
@@ -73,14 +73,14 @@ class Block_Configs {
 			'block_categories'   => [
 				[
 					'slug'  => self::CATEGORY,
-					'title' => __( 'Forms', 'blockforms' ),
+					'title' => __( 'Forms', 'formwright' ),
 					'icon'  => 'feedback',
 				],
 			],
 			'pattern_categories' => [
 				[
 					'slug'  => self::CATEGORY,
-					'label' => __( 'Forms', 'blockforms' ),
+					'label' => __( 'Forms', 'formwright' ),
 				],
 			],
 			'patterns'           => Pattern_Configs::all(),
@@ -130,16 +130,16 @@ class Block_Configs {
 		return [
 			'id'           => Field_Types::FORM_BLOCK,
 			'args'         => [
-				'title'            => __( 'Form', 'blockforms' ),
+				'title'            => __( 'Form', 'formwright' ),
 				'category'         => self::CATEGORY,
-				'description'      => __( 'A contact form with fields, a submit button and a confirmation message.', 'blockforms' ),
+				'description'      => __( 'A contact form with fields, a submit button and a confirmation message.', 'formwright' ),
 				'icon'             => self::ICONS['form'],
-				'keywords'         => [ __( 'contact', 'blockforms' ), __( 'email', 'blockforms' ), __( 'form', 'blockforms' ) ],
-				'textdomain'       => 'blockforms',
+				'keywords'         => [ __( 'contact', 'formwright' ), __( 'email', 'formwright' ), __( 'form', 'formwright' ) ],
+				'textdomain'       => 'formwright',
 				'providesContext'  => [
-					'blockforms/formId'            => 'formId',
-					'blockforms/labelPosition'     => 'labelPosition',
-					'blockforms/requiredIndicator' => 'requiredIndicator',
+					'formwright/formId'            => 'formId',
+					'formwright/labelPosition'     => 'labelPosition',
+					'formwright/requiredIndicator' => 'requiredIndicator',
 				],
 				'supports'         => [
 					'anchor'        => true,
@@ -177,35 +177,35 @@ class Block_Configs {
 				[
 					'name'         => 'panel_form',
 					'type'         => 'panel',
-					'title'        => __( 'Form', 'blockforms' ),
+					'title'        => __( 'Form', 'formwright' ),
 					'initial_open' => true,
 					'fields'       => [
 						[
 							'name'        => 'title',
 							'type'        => 'text',
-							'label'       => __( 'Form title', 'blockforms' ),
-							'description' => __( 'Shown in entries and emails. It is not displayed on the page.', 'blockforms' ),
+							'label'       => __( 'Form title', 'formwright' ),
+							'description' => __( 'Shown in entries and emails. It is not displayed on the page.', 'formwright' ),
 						],
 						[
 							'name'    => 'confirmationType',
 							'type'    => 'select',
-							'label'   => __( 'After submitting', 'blockforms' ),
+							'label'   => __( 'After submitting', 'formwright' ),
 							'default' => $attributes['confirmationType']['default'],
 							'options' => [
 								[
 									'value' => 'message',
-									'label' => __( 'Show the confirmation message', 'blockforms' ),
+									'label' => __( 'Show the confirmation message', 'formwright' ),
 								],
 								[
 									'value' => 'redirect',
-									'label' => __( 'Go to a page or address', 'blockforms' ),
+									'label' => __( 'Go to a page or address', 'formwright' ),
 								],
 							],
 						],
 						[
 							'name'        => 'redirectPageId',
 							'type'        => 'post_select',
-							'label'       => __( 'Page to go to', 'blockforms' ),
+							'label'       => __( 'Page to go to', 'formwright' ),
 							'post_type'   => 'page',
 							'default'     => 0,
 							'conditional' => self::when_all( [ self::rule( 'confirmationType', '==', 'redirect' ) ] ),
@@ -213,46 +213,46 @@ class Block_Configs {
 						[
 							'name'        => 'redirectUrl',
 							'type'        => 'url',
-							'label'       => __( 'Or an address (http or https)', 'blockforms' ),
+							'label'       => __( 'Or an address (http or https)', 'formwright' ),
 							'conditional' => self::when_all( [ self::rule( 'confirmationType', '==', 'redirect' ) ] ),
 						],
 						[
 							'name'    => 'labelPosition',
 							'type'    => 'select',
-							'label'   => __( 'Label position', 'blockforms' ),
+							'label'   => __( 'Label position', 'formwright' ),
 							'default' => $attributes['labelPosition']['default'],
 							'options' => [
 								[
 									'value' => 'top',
-									'label' => __( 'Above the field', 'blockforms' ),
+									'label' => __( 'Above the field', 'formwright' ),
 								],
 								[
 									'value' => 'inline',
-									'label' => __( 'Beside the field', 'blockforms' ),
+									'label' => __( 'Beside the field', 'formwright' ),
 								],
 								[
 									'value' => 'hidden',
-									'label' => __( 'Hidden (still read by screen readers)', 'blockforms' ),
+									'label' => __( 'Hidden (still read by screen readers)', 'formwright' ),
 								],
 							],
 						],
 						[
 							'name'    => 'requiredIndicator',
 							'type'    => 'select',
-							'label'   => __( 'Required indicator', 'blockforms' ),
+							'label'   => __( 'Required indicator', 'formwright' ),
 							'default' => $attributes['requiredIndicator']['default'],
 							'options' => [
 								[
 									'value' => 'asterisk',
-									'label' => __( 'Asterisk (*)', 'blockforms' ),
+									'label' => __( 'Asterisk (*)', 'formwright' ),
 								],
 								[
 									'value' => 'text',
-									'label' => __( 'The word "(required)"', 'blockforms' ),
+									'label' => __( 'The word "(required)"', 'formwright' ),
 								],
 								[
 									'value' => 'none',
-									'label' => __( 'None', 'blockforms' ),
+									'label' => __( 'None', 'formwright' ),
 								],
 							],
 						],
@@ -261,20 +261,20 @@ class Block_Configs {
 				[
 					'name'         => 'panel_notifications',
 					'type'         => 'panel',
-					'title'        => __( 'Notifications', 'blockforms' ),
+					'title'        => __( 'Notifications', 'formwright' ),
 					'initial_open' => true,
 					'fields'       => [
 						[
 							'name'        => 'useDefaultNotification',
 							'type'        => 'toggle',
-							'label'       => __( 'Email the site default recipient', 'blockforms' ),
-							'description' => __( 'The recipient set under Forms, Settings, Email.', 'blockforms' ),
+							'label'       => __( 'Email the site default recipient', 'formwright' ),
+							'description' => __( 'The recipient set under Forms, Settings, Email.', 'formwright' ),
 							'default'     => true,
 						],
 						[
 							'name'    => 'notifications',
 							'type'    => 'repeater',
-							'label'   => __( 'More notifications', 'blockforms' ),
+							'label'   => __( 'More notifications', 'formwright' ),
 							'default' => [],
 							'fields'  => self::notification_fields(),
 						],
@@ -283,50 +283,50 @@ class Block_Configs {
 				[
 					'name'         => 'panel_advanced',
 					'type'         => 'panel',
-					'title'        => __( 'Submission', 'blockforms' ),
+					'title'        => __( 'Submission', 'formwright' ),
 					'initial_open' => false,
 					'fields'       => [
 						[
 							'name'        => 'storeEntries',
 							'type'        => 'select',
-							'label'       => __( 'Store entries', 'blockforms' ),
-							'description' => __( 'With "Never", submissions are only emailed and cannot be recovered later.', 'blockforms' ),
+							'label'       => __( 'Store entries', 'formwright' ),
+							'description' => __( 'With "Never", submissions are only emailed and cannot be recovered later.', 'formwright' ),
 							'default'     => $attributes['storeEntries']['default'],
 							'options'     => [
 								[
 									'value' => 'default',
-									'label' => __( 'Use the site setting', 'blockforms' ),
+									'label' => __( 'Use the site setting', 'formwright' ),
 								],
 								[
 									'value' => 'yes',
-									'label' => __( 'Always', 'blockforms' ),
+									'label' => __( 'Always', 'formwright' ),
 								],
 								[
 									'value' => 'no',
-									'label' => __( 'Never', 'blockforms' ),
+									'label' => __( 'Never', 'formwright' ),
 								],
 							],
 						],
 						[
 							'name'    => 'spamProtection',
 							'type'    => 'select',
-							'label'   => __( 'Spam protection', 'blockforms' ),
+							'label'   => __( 'Spam protection', 'formwright' ),
 							'default' => $attributes['spamProtection']['default'],
 							'options' => [
 								[
 									'value' => 'default',
-									'label' => __( 'On', 'blockforms' ),
+									'label' => __( 'On', 'formwright' ),
 								],
 								[
 									'value' => 'off',
-									'label' => __( 'Off', 'blockforms' ),
+									'label' => __( 'Off', 'formwright' ),
 								],
 							],
 						],
 						[
 							'name'    => 'ajax',
 							'type'    => 'toggle',
-							'label'   => __( 'Send without reloading the page', 'blockforms' ),
+							'label'   => __( 'Send without reloading the page', 'formwright' ),
 							'default' => true,
 						],
 					],
@@ -344,7 +344,7 @@ class Block_Configs {
 				'mode'   => 'markup',
 				'markup' => [
 					'tag'   => 'div',
-					'class' => 'blockforms-form blockforms-form--labels-{{ attributes.labelPosition }}',
+					'class' => 'formwright-form formwright-form--labels-{{ attributes.labelPosition }}',
 					'slot'  => 'inner_blocks',
 				],
 			],
@@ -369,7 +369,7 @@ class Block_Configs {
 				Field_Types::block_name( 'text' ),
 				[
 					'name'         => 'name',
-					'label'        => __( 'Name', 'blockforms' ),
+					'label'        => __( 'Name', 'formwright' ),
 					'autocomplete' => 'name',
 				],
 			],
@@ -377,7 +377,7 @@ class Block_Configs {
 				Field_Types::block_name( 'email' ),
 				[
 					'name'         => 'email',
-					'label'        => __( 'Email', 'blockforms' ),
+					'label'        => __( 'Email', 'formwright' ),
 					'required'     => true,
 					'autocomplete' => 'email',
 				],
@@ -386,7 +386,7 @@ class Block_Configs {
 				Field_Types::block_name( 'textarea' ),
 				[
 					'name'     => 'message',
-					'label'    => __( 'Message', 'blockforms' ),
+					'label'    => __( 'Message', 'formwright' ),
 					'required' => true,
 				],
 			],
@@ -397,7 +397,7 @@ class Block_Configs {
 				[
 					[
 						'core/paragraph',
-						[ 'content' => __( "Thanks! We'll be in touch.", 'blockforms' ) ],
+						[ 'content' => __( "Thanks! We'll be in touch.", 'formwright' ) ],
 					],
 				],
 			],
@@ -414,53 +414,53 @@ class Block_Configs {
 			[
 				'name'    => 'enabled',
 				'type'    => 'toggle',
-				'label'   => __( 'Send this notification', 'blockforms' ),
+				'label'   => __( 'Send this notification', 'formwright' ),
 				'default' => true,
 			],
 			[
 				'name'        => 'to',
 				'type'        => 'text',
-				'label'       => __( 'To', 'blockforms' ),
-				'description' => __( 'One or more email addresses, separated by commas.', 'blockforms' ),
+				'label'       => __( 'To', 'formwright' ),
+				'description' => __( 'One or more email addresses, separated by commas.', 'formwright' ),
 			],
 			[
 				'name'  => 'cc',
 				'type'  => 'text',
-				'label' => __( 'Cc', 'blockforms' ),
+				'label' => __( 'Cc', 'formwright' ),
 			],
 			[
 				'name'  => 'bcc',
 				'type'  => 'text',
-				'label' => __( 'Bcc', 'blockforms' ),
+				'label' => __( 'Bcc', 'formwright' ),
 			],
 			[
 				'name'  => 'subject',
 				'type'  => 'text',
-				'label' => __( 'Subject', 'blockforms' ),
+				'label' => __( 'Subject', 'formwright' ),
 			],
 			[
 				'name'  => 'replyTo',
 				'type'  => 'text',
-				'label' => __( 'Reply to', 'blockforms' ),
+				'label' => __( 'Reply to', 'formwright' ),
 			],
 			[
 				'name'  => 'body',
 				'type'  => 'textarea',
-				'label' => __( 'Message', 'blockforms' ),
+				'label' => __( 'Message', 'formwright' ),
 			],
 			[
 				'name'    => 'format',
 				'type'    => 'select',
-				'label'   => __( 'Format', 'blockforms' ),
+				'label'   => __( 'Format', 'formwright' ),
 				'default' => 'html',
 				'options' => [
 					[
 						'value' => 'html',
-						'label' => __( 'HTML', 'blockforms' ),
+						'label' => __( 'HTML', 'formwright' ),
 					],
 					[
 						'value' => 'plain',
-						'label' => __( 'Plain text', 'blockforms' ),
+						'label' => __( 'Plain text', 'formwright' ),
 					],
 				],
 			],
@@ -480,12 +480,12 @@ class Block_Configs {
 		return [
 			'id'      => Field_Types::SUBMIT_BLOCK,
 			'args'    => [
-				'title'       => __( 'Submit button', 'blockforms' ),
+				'title'       => __( 'Submit button', 'formwright' ),
 				'category'    => self::CATEGORY,
-				'description' => __( 'The button that sends the form.', 'blockforms' ),
+				'description' => __( 'The button that sends the form.', 'formwright' ),
 				'icon'        => self::ICONS['submit'],
-				'keywords'    => [ __( 'button', 'blockforms' ), __( 'send', 'blockforms' ) ],
-				'textdomain'  => 'blockforms',
+				'keywords'    => [ __( 'button', 'formwright' ), __( 'send', 'formwright' ) ],
+				'textdomain'  => 'formwright',
 				'ancestor'    => [ Field_Types::FORM_BLOCK ],
 				'supports'    => self::field_supports( true ),
 			],
@@ -493,7 +493,7 @@ class Block_Configs {
 				[
 					'name'    => 'label',
 					'type'    => 'text',
-					'label'   => __( 'Button text', 'blockforms' ),
+					'label'   => __( 'Button text', 'formwright' ),
 					'default' => Field_Types::submit_attributes()['label']['default'],
 				],
 			],
@@ -505,16 +505,16 @@ class Block_Configs {
 				'mode'   => 'markup',
 				'markup' => [
 					'tag'      => 'div',
-					'class'    => 'blockforms-submit',
+					'class'    => 'formwright-submit',
 					'children' => [
 						[
 							'tag'   => 'button',
-							'class' => 'blockforms-submit__button wp-element-button',
+							'class' => 'formwright-submit__button wp-element-button',
 							'attrs' => [
 								'type'     => 'button',
 								'disabled' => 'disabled',
 							],
-							'text'  => '{{ attributes.label | default:' . __( 'Submit', 'blockforms' ) . ' }}',
+							'text'  => '{{ attributes.label | default:' . __( 'Submit', 'formwright' ) . ' }}',
 						],
 					],
 				],
@@ -535,11 +535,11 @@ class Block_Configs {
 		return [
 			'id'           => Field_Types::CONFIRMATION_BLOCK,
 			'args'         => [
-				'title'       => __( 'Confirmation', 'blockforms' ),
+				'title'       => __( 'Confirmation', 'formwright' ),
 				'category'    => self::CATEGORY,
-				'description' => __( 'What the visitor sees after sending the form. Use the toolbar button of the form to preview it.', 'blockforms' ),
+				'description' => __( 'What the visitor sees after sending the form. Use the toolbar button of the form to preview it.', 'formwright' ),
 				'icon'        => self::ICONS['confirmation'],
-				'textdomain'  => 'blockforms',
+				'textdomain'  => 'formwright',
 				'parent'      => [ Field_Types::FORM_BLOCK ],
 				'supports'    => [
 					'className' => true,
@@ -561,12 +561,12 @@ class Block_Configs {
 				'mode'   => 'markup',
 				'markup' => [
 					'tag'      => 'div',
-					'class'    => 'blockforms-confirmation',
+					'class'    => 'formwright-confirmation',
 					'children' => [
 						[
 							'tag'   => 'p',
-							'class' => 'blockforms-confirmation__label',
-							'text'  => __( 'Confirmation message', 'blockforms' ),
+							'class' => 'formwright-confirmation__label',
+							'text'  => __( 'Confirmation message', 'formwright' ),
 						],
 						[
 							'tag'  => 'div',
@@ -646,24 +646,24 @@ class Block_Configs {
 				'name'    => 'formId',
 				'type'    => 'text',
 				'source'  => 'context',
-				'context' => 'blockforms/formId',
+				'context' => 'formwright/formId',
 			],
 			[
 				'name'    => 'formLabelPosition',
 				'type'    => 'text',
 				'source'  => 'context',
-				'context' => 'blockforms/labelPosition',
+				'context' => 'formwright/labelPosition',
 			],
 			[
 				'name'    => 'formRequiredIndicator',
 				'type'    => 'text',
 				'source'  => 'context',
-				'context' => 'blockforms/requiredIndicator',
+				'context' => 'formwright/requiredIndicator',
 			],
 			[
 				'name'         => 'panel_field',
 				'type'         => 'panel',
-				'title'        => __( 'Field', 'blockforms' ),
+				'title'        => __( 'Field', 'formwright' ),
 				'initial_open' => true,
 				'fields'       => $panels['field'],
 			],
@@ -672,7 +672,7 @@ class Block_Configs {
 			$fields[] = [
 				'name'         => 'panel_options',
 				'type'         => 'panel',
-				'title'        => __( 'Options', 'blockforms' ),
+				'title'        => __( 'Options', 'formwright' ),
 				'initial_open' => true,
 				'fields'       => $panels['options'],
 			];
@@ -681,7 +681,7 @@ class Block_Configs {
 			$fields[] = [
 				'name'         => 'panel_advanced',
 				'type'         => 'panel',
-				'title'        => __( 'More options', 'blockforms' ),
+				'title'        => __( 'More options', 'formwright' ),
 				'initial_open' => false,
 				'fields'       => $panels['advanced'],
 			];
@@ -702,8 +702,8 @@ class Block_Configs {
 				'category'    => self::CATEGORY,
 				'description' => $titles[ $type ]['description'],
 				'icon'        => self::ICONS[ $type ],
-				'keywords'    => [ __( 'form', 'blockforms' ), __( 'field', 'blockforms' ), $titles[ $type ]['title'] ],
-				'textdomain'  => 'blockforms',
+				'keywords'    => [ __( 'form', 'formwright' ), __( 'field', 'formwright' ), $titles[ $type ]['title'] ],
+				'textdomain'  => 'formwright',
 				'ancestor'    => [ Field_Types::FORM_BLOCK ],
 				'supports'    => self::field_supports(),
 			],
@@ -728,52 +728,52 @@ class Block_Configs {
 	private static function field_titles() {
 		return [
 			'text'       => [
-				'title'       => __( 'Text field', 'blockforms' ),
-				'description' => __( 'A single line of text.', 'blockforms' ),
+				'title'       => __( 'Text field', 'formwright' ),
+				'description' => __( 'A single line of text.', 'formwright' ),
 			],
 			'email'      => [
-				'title'       => __( 'Email field', 'blockforms' ),
-				'description' => __( 'An email address.', 'blockforms' ),
+				'title'       => __( 'Email field', 'formwright' ),
+				'description' => __( 'An email address.', 'formwright' ),
 			],
 			'textarea'   => [
-				'title'       => __( 'Message field', 'blockforms' ),
-				'description' => __( 'Several lines of text.', 'blockforms' ),
+				'title'       => __( 'Message field', 'formwright' ),
+				'description' => __( 'Several lines of text.', 'formwright' ),
 			],
 			'number'     => [
-				'title'       => __( 'Number field', 'blockforms' ),
-				'description' => __( 'A number, with optional limits.', 'blockforms' ),
+				'title'       => __( 'Number field', 'formwright' ),
+				'description' => __( 'A number, with optional limits.', 'formwright' ),
 			],
 			'url'        => [
-				'title'       => __( 'Website field', 'blockforms' ),
-				'description' => __( 'A web address.', 'blockforms' ),
+				'title'       => __( 'Website field', 'formwright' ),
+				'description' => __( 'A web address.', 'formwright' ),
 			],
 			'tel'        => [
-				'title'       => __( 'Phone field', 'blockforms' ),
-				'description' => __( 'A telephone number.', 'blockforms' ),
+				'title'       => __( 'Phone field', 'formwright' ),
+				'description' => __( 'A telephone number.', 'formwright' ),
 			],
 			'date'       => [
-				'title'       => __( 'Date field', 'blockforms' ),
-				'description' => __( 'A date.', 'blockforms' ),
+				'title'       => __( 'Date field', 'formwright' ),
+				'description' => __( 'A date.', 'formwright' ),
 			],
 			'select'     => [
-				'title'       => __( 'Dropdown field', 'blockforms' ),
-				'description' => __( 'Choose from a list.', 'blockforms' ),
+				'title'       => __( 'Dropdown field', 'formwright' ),
+				'description' => __( 'Choose from a list.', 'formwright' ),
 			],
 			'radio'      => [
-				'title'       => __( 'Radio buttons field', 'blockforms' ),
-				'description' => __( 'Choose one of a few options.', 'blockforms' ),
+				'title'       => __( 'Radio buttons field', 'formwright' ),
+				'description' => __( 'Choose one of a few options.', 'formwright' ),
 			],
 			'checkboxes' => [
-				'title'       => __( 'Checkboxes field', 'blockforms' ),
-				'description' => __( 'Choose any number of options.', 'blockforms' ),
+				'title'       => __( 'Checkboxes field', 'formwright' ),
+				'description' => __( 'Choose any number of options.', 'formwright' ),
 			],
 			'consent'    => [
-				'title'       => __( 'Consent checkbox', 'blockforms' ),
-				'description' => __( 'A box the visitor ticks to agree to something.', 'blockforms' ),
+				'title'       => __( 'Consent checkbox', 'formwright' ),
+				'description' => __( 'A box the visitor ticks to agree to something.', 'formwright' ),
 			],
 			'hidden'     => [
-				'title'       => __( 'Hidden field', 'blockforms' ),
-				'description' => __( 'A value sent with the form that visitors do not see.', 'blockforms' ),
+				'title'       => __( 'Hidden field', 'formwright' ),
+				'description' => __( 'A value sent with the form that visitors do not see.', 'formwright' ),
 			],
 		];
 	}
@@ -882,43 +882,43 @@ class Block_Configs {
 			'label'             => [
 				'name'  => 'label',
 				'type'  => 'text',
-				'label' => 'hidden' === $type ? __( 'Label (for you)', 'blockforms' ) : __( 'Label', 'blockforms' ),
+				'label' => 'hidden' === $type ? __( 'Label (for you)', 'formwright' ) : __( 'Label', 'formwright' ),
 			],
 			'name'              => [
 				'name'        => 'name',
 				'type'        => 'text',
-				'label'       => __( 'Field name', 'blockforms' ),
-				'description' => __( 'Identifies the value in entries and emails. Made from the label; letters, numbers, dashes and underscores.', 'blockforms' ),
+				'label'       => __( 'Field name', 'formwright' ),
+				'description' => __( 'Identifies the value in entries and emails. Made from the label; letters, numbers, dashes and underscores.', 'formwright' ),
 				'derive_from' => 'label',
 				'format'      => 'slug',
 				'unique'      => [
 					'scope' => 'ancestor',
 					'block' => Field_Types::FORM_BLOCK,
-					'key'   => 'blockforms-name',
+					'key'   => 'formwright-name',
 				],
 			],
 			'required'          => [
 				'name'    => 'required',
 				'type'    => 'toggle',
-				'label'   => __( 'Required', 'blockforms' ),
+				'label'   => __( 'Required', 'formwright' ),
 				'default' => $default( 'required' ),
 			],
 			'help'              => [
 				'name'  => 'help',
 				'type'  => 'text',
-				'label' => __( 'Help text', 'blockforms' ),
+				'label' => __( 'Help text', 'formwright' ),
 			],
 			'placeholder'       => [
 				'name'  => 'placeholder',
 				'type'  => 'text',
-				'label' => __( 'Placeholder', 'blockforms' ),
+				'label' => __( 'Placeholder', 'formwright' ),
 			],
 			'defaultValue'      => self::default_value_control( $type, $multi_default ),
 			'minLength'         => [
 				'name'        => 'minLength',
 				'type'        => 'number',
-				'label'       => __( 'Shortest answer (characters)', 'blockforms' ),
-				'description' => __( '0 means no minimum.', 'blockforms' ),
+				'label'       => __( 'Shortest answer (characters)', 'formwright' ),
+				'description' => __( '0 means no minimum.', 'formwright' ),
 				'value_type'  => 'integer',
 				'default'     => 0,
 				'min'         => 0,
@@ -926,8 +926,8 @@ class Block_Configs {
 			'maxLength'         => [
 				'name'        => 'maxLength',
 				'type'        => 'number',
-				'label'       => __( 'Longest answer (characters)', 'blockforms' ),
-				'description' => __( '0 means no maximum.', 'blockforms' ),
+				'label'       => __( 'Longest answer (characters)', 'formwright' ),
+				'description' => __( '0 means no maximum.', 'formwright' ),
 				'value_type'  => 'integer',
 				'default'     => 0,
 				'min'         => 0,
@@ -935,22 +935,22 @@ class Block_Configs {
 			'min'               => [
 				'name'  => 'min',
 				'type'  => 'date' === $type ? 'date' : 'text',
-				'label' => 'date' === $type ? __( 'Earliest date', 'blockforms' ) : __( 'Smallest number', 'blockforms' ),
+				'label' => 'date' === $type ? __( 'Earliest date', 'formwright' ) : __( 'Smallest number', 'formwright' ),
 			],
 			'max'               => [
 				'name'  => 'max',
 				'type'  => 'date' === $type ? 'date' : 'text',
-				'label' => 'date' === $type ? __( 'Latest date', 'blockforms' ) : __( 'Largest number', 'blockforms' ),
+				'label' => 'date' === $type ? __( 'Latest date', 'formwright' ) : __( 'Largest number', 'formwright' ),
 			],
 			'step'              => [
 				'name'  => 'step',
 				'type'  => 'text',
-				'label' => __( 'Step', 'blockforms' ),
+				'label' => __( 'Step', 'formwright' ),
 			],
 			'rows'              => [
 				'name'       => 'rows',
 				'type'       => 'number',
-				'label'      => __( 'Visible lines', 'blockforms' ),
+				'label'      => __( 'Visible lines', 'formwright' ),
 				'value_type' => 'integer',
 				'default'    => $default( 'rows' ),
 				'min'        => 1,
@@ -958,66 +958,66 @@ class Block_Configs {
 			'width'             => [
 				'name'    => 'width',
 				'type'    => 'select',
-				'label'   => __( 'Width', 'blockforms' ),
+				'label'   => __( 'Width', 'formwright' ),
 				'default' => $default( 'width' ),
 				'options' => $widths,
 			],
 			'autocomplete'      => [
 				'name'        => 'autocomplete',
 				'type'        => 'text',
-				'label'       => __( 'Autocomplete', 'blockforms' ),
-				'description' => __( 'A browser hint such as "name", "email" or "tel".', 'blockforms' ),
+				'label'       => __( 'Autocomplete', 'formwright' ),
+				'description' => __( 'A browser hint such as "name", "email" or "tel".', 'formwright' ),
 			],
 			'pattern'           => [
 				'name'        => 'pattern',
 				'type'        => 'text',
-				'label'       => __( 'Pattern', 'blockforms' ),
-				'description' => __( 'A regular expression the answer must match.', 'blockforms' ),
+				'label'       => __( 'Pattern', 'formwright' ),
+				'description' => __( 'A regular expression the answer must match.', 'formwright' ),
 			],
 			'patternMessage'    => [
 				'name'  => 'patternMessage',
 				'type'  => 'text',
-				'label' => __( 'Message when the pattern does not match', 'blockforms' ),
+				'label' => __( 'Message when the pattern does not match', 'formwright' ),
 			],
 			'options'           => [
 				'name'    => 'options',
 				'type'    => 'options_list',
-				'label'   => __( 'Options', 'blockforms' ),
+				'label'   => __( 'Options', 'formwright' ),
 				'default' => [],
 			],
 			'multiple'          => [
 				'name'    => 'multiple',
 				'type'    => 'toggle',
-				'label'   => __( 'Allow several answers', 'blockforms' ),
+				'label'   => __( 'Allow several answers', 'formwright' ),
 				'default' => false,
 			],
 			'placeholderOption' => [
 				'name'        => 'placeholderOption',
 				'type'        => 'text',
-				'label'       => __( 'First option text', 'blockforms' ),
-				'description' => __( 'An empty first option such as "Choose one". Leave empty for none.', 'blockforms' ),
+				'label'       => __( 'First option text', 'formwright' ),
+				'description' => __( 'An empty first option such as "Choose one". Leave empty for none.', 'formwright' ),
 			],
 			'layout'            => [
 				'name'    => 'layout',
 				'type'    => 'select',
-				'label'   => __( 'Layout', 'blockforms' ),
+				'label'   => __( 'Layout', 'formwright' ),
 				'default' => $default( 'layout' ),
 				'options' => [
 					[
 						'value' => 'stack',
-						'label' => __( 'One under the other', 'blockforms' ),
+						'label' => __( 'One under the other', 'formwright' ),
 					],
 					[
 						'value' => 'inline',
-						'label' => __( 'Side by side', 'blockforms' ),
+						'label' => __( 'Side by side', 'formwright' ),
 					],
 				],
 			],
 			'minChoices'        => [
 				'name'        => 'minChoices',
 				'type'        => 'number',
-				'label'       => __( 'Fewest choices', 'blockforms' ),
-				'description' => __( '0 means no minimum.', 'blockforms' ),
+				'label'       => __( 'Fewest choices', 'formwright' ),
+				'description' => __( '0 means no minimum.', 'formwright' ),
 				'value_type'  => 'integer',
 				'default'     => 0,
 				'min'         => 0,
@@ -1025,8 +1025,8 @@ class Block_Configs {
 			'maxChoices'        => [
 				'name'        => 'maxChoices',
 				'type'        => 'number',
-				'label'       => __( 'Most choices', 'blockforms' ),
-				'description' => __( '0 means no maximum.', 'blockforms' ),
+				'label'       => __( 'Most choices', 'formwright' ),
+				'description' => __( '0 means no maximum.', 'formwright' ),
 				'value_type'  => 'integer',
 				'default'     => 0,
 				'min'         => 0,
@@ -1034,14 +1034,14 @@ class Block_Configs {
 			'text'              => [
 				'name'        => 'text',
 				'type'        => 'textarea',
-				'label'       => __( 'Consent text', 'blockforms' ),
-				'description' => __( 'Shown next to the box. Links are allowed.', 'blockforms' ),
+				'label'       => __( 'Consent text', 'formwright' ),
+				'description' => __( 'Shown next to the box. Links are allowed.', 'formwright' ),
 			],
 			'value'             => [
 				'name'        => 'value',
 				'type'        => 'text',
-				'label'       => __( 'Value', 'blockforms' ),
-				'description' => __( 'Text, or {post:id}, {post:title}, {post:url}, {user:id}. Visitors cannot change it.', 'blockforms' ),
+				'label'       => __( 'Value', 'formwright' ),
+				'description' => __( 'Text, or {post:id}, {post:title}, {post:url}, {user:id}. Visitors cannot change it.', 'formwright' ),
 			],
 		];
 	}
@@ -1057,18 +1057,18 @@ class Block_Configs {
 		$control = [
 			'name'  => 'defaultValue',
 			'type'  => 'text',
-			'label' => __( 'Default value', 'blockforms' ),
+			'label' => __( 'Default value', 'formwright' ),
 		];
 
 		if ( $one_per_line ) {
 			$control['type']        = 'textarea';
-			$control['description'] = __( 'The option values to tick, one per line.', 'blockforms' );
+			$control['description'] = __( 'The option values to tick, one per line.', 'formwright' );
 		} elseif ( 'textarea' === $type ) {
 			$control['type'] = 'textarea';
 		} elseif ( 'date' === $type ) {
 			$control['type'] = 'date';
 		} elseif ( in_array( $type, [ 'select', 'radio' ], true ) ) {
-			$control['description'] = __( 'The value of the option to pick first. With several answers allowed: one value per line.', 'blockforms' );
+			$control['description'] = __( 'The value of the option to pick first. With several answers allowed: one value per line.', 'formwright' );
 		}
 		return $control;
 	}

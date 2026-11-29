@@ -1,19 +1,19 @@
 == site ==
 home = http://example.org
 siteurl = http://example.org
-stylesheet = bf-test-block
-template = bf-test-block
+stylesheet = fw-test-block
+template = fw-test-block
 timezone_string = Europe/London
 permalink_structure = /%postname%/
 WPLANG =
 
 == options ==
-blockforms_db_version = 1
-blockforms_email_from_email = shop@oldschool.example
-blockforms_email_from_name = Old School Shop
-blockforms_email_html_template = 0
-blockforms_email_notification_to = owner@oldschool.example
-blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
+formwright_db_version = 1
+formwright_email_from_email = shop@oldschool.example
+formwright_email_from_name = Old School Shop
+formwright_email_html_template = 0
+formwright_email_notification_to = owner@oldschool.example
+formwright_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
 
 == posts ==
 -- shop (page/publish, slug shop, title Shop)
@@ -21,18 +21,18 @@ blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
 <p>Write to the shop.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:blockforms/form {"formId":"5f070001-0000-4000-8000-000000000001","title":"Shop enquiry","notifications":[{"enabled":true,"to":"shop@oldschool.example","cc":"","bcc":"","subject":"Enquiry from {field:name}","replyTo":"{field:email}","body":"Name: {field:name}\nEmail: {field:email}\n\n{field:message}","format":"plain"}]} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f070001-0000-4000-8000-000000000001","title":"Shop enquiry","notifications":[{"enabled":true,"to":"shop@oldschool.example","cc":"","bcc":"","subject":"Enquiry from {field:name}","replyTo":"{field:email}","body":"Name: {field:name}\nEmail: {field:email}\n\n{field:message}","format":"plain"}]} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Message","name":"message","required":true} /-->
+<!-- wp:formwright/field-textarea {"label":"Message","name":"message","required":true} /-->
 
-<!-- wp:blockforms/submit /-->
+<!-- wp:formwright/submit /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Message sent. Thank you.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->

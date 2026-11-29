@@ -8,29 +8,29 @@ import {
 } from '../../src/view/submit';
 
 describe( 'buildPayload', () => {
-	it( 'builds bf, lists and controls, and replaces _bf_t', () => {
+	it( 'builds fw, lists and controls, and replaces _fw_t', () => {
 		const payload = buildPayload(
 			[
-				[ 'bf[name]', 'Ann' ],
-				[ 'bf[tags][]', 'a' ],
-				[ 'bf[tags][]', 'b' ],
-				[ '_bf_form', 'F' ],
-				[ '_bf_t', '123.abc' ],
+				[ 'fw[name]', 'Ann' ],
+				[ 'fw[tags][]', 'a' ],
+				[ 'fw[tags][]', 'b' ],
+				[ '_fw_form', 'F' ],
+				[ '_fw_t', '123.abc' ],
 				[ '_wpnonce', 'n' ],
 				[ 'other', 'x' ],
-				[ 'bf[file]', { name: 'file' } ],
+				[ 'fw[file]', { name: 'file' } ],
 			],
 			1234.6
 		);
 		expect( payload ).toEqual( {
-			bf: { name: 'Ann', tags: [ 'a', 'b' ] },
-			_bf_form: 'F',
-			_bf_t: 'js.1235',
+			fw: { name: 'Ann', tags: [ 'a', 'b' ] },
+			_fw_form: 'F',
+			_fw_t: 'js.1235',
 		} );
 	} );
 
 	it( 'never sends a negative elapsed time', () => {
-		expect( buildPayload( [], -5 )._bf_t ).toBe( 'js.0' );
+		expect( buildPayload( [], -5 )._fw_t ).toBe( 'js.0' );
 	} );
 } );
 

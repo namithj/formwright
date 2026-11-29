@@ -2,10 +2,10 @@
 /**
  * The form being rendered.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -158,14 +158,14 @@ class Form_Context {
 	}
 
 	/**
-	 * Element ID (C-7.3): bf-{first 8 of the effective formId}-{name}-{instance}, plus an optional suffix.
+	 * Element ID (C-7.3): fw-{first 8 of the effective formId}-{name}-{instance}, plus an optional suffix.
 	 *
 	 * @param string $name   Field name.
 	 * @param string $suffix Optional suffix such as "help", "error" or an option number.
 	 * @return string
 	 */
 	public function element_id( $name, $suffix = '' ) {
-		$id = 'bf-' . substr( $this->form_id, 0, 8 ) . '-' . $name . '-' . $this->instance;
+		$id = 'fw-' . substr( $this->form_id, 0, 8 ) . '-' . $name . '-' . $this->instance;
 		return '' === $suffix ? $id : $id . '-' . $suffix;
 	}
 

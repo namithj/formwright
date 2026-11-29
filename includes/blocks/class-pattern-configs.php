@@ -2,10 +2,10 @@
 /**
  * The six form patterns.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -51,7 +51,7 @@ class Pattern_Configs {
 				'text',
 				[
 					'name'         => 'name',
-					'label'        => __( 'Name', 'blockforms' ),
+					'label'        => __( 'Name', 'formwright' ),
 					'required'     => true,
 					'width'        => '50',
 					'autocomplete' => 'name',
@@ -61,7 +61,7 @@ class Pattern_Configs {
 				'email',
 				[
 					'name'         => 'email',
-					'label'        => __( 'Email', 'blockforms' ),
+					'label'        => __( 'Email', 'formwright' ),
 					'required'     => true,
 					'width'        => '50',
 					'autocomplete' => 'email',
@@ -71,28 +71,28 @@ class Pattern_Configs {
 				'text',
 				[
 					'name'  => 'subject',
-					'label' => __( 'Subject', 'blockforms' ),
+					'label' => __( 'Subject', 'formwright' ),
 				]
 			)
 			. self::field(
 				'textarea',
 				[
 					'name'     => 'message',
-					'label'    => __( 'Message', 'blockforms' ),
+					'label'    => __( 'Message', 'formwright' ),
 					'required' => true,
 					'rows'     => 6,
 				]
 			)
-			. self::submit( __( 'Send message', 'blockforms' ) )
-			. self::confirmation( __( "Thanks! We'll be in touch.", 'blockforms' ) )
+			. self::submit( __( 'Send message', 'formwright' ) )
+			. self::confirmation( __( "Thanks! We'll be in touch.", 'formwright' ) )
 		);
 
 		return self::pattern(
 			'contact',
-			__( 'Contact form', 'blockforms' ),
-			__( 'Name, email, subject and message.', 'blockforms' ),
-			[ __( 'contact', 'blockforms' ), __( 'message', 'blockforms' ) ],
-			self::heading( __( 'Get in touch', 'blockforms' ) ) . $form
+			__( 'Contact form', 'formwright' ),
+			__( 'Name, email, subject and message.', 'formwright' ),
+			[ __( 'contact', 'formwright' ), __( 'message', 'formwright' ) ],
+			self::heading( __( 'Get in touch', 'formwright' ) ) . $form
 		);
 	}
 
@@ -107,7 +107,7 @@ class Pattern_Configs {
 				'text',
 				[
 					'name'         => 'name',
-					'label'        => __( 'Name', 'blockforms' ),
+					'label'        => __( 'Name', 'formwright' ),
 					'required'     => true,
 					'width'        => '50',
 					'autocomplete' => 'name',
@@ -117,7 +117,7 @@ class Pattern_Configs {
 				'email',
 				[
 					'name'         => 'email',
-					'label'        => __( 'Email', 'blockforms' ),
+					'label'        => __( 'Email', 'formwright' ),
 					'required'     => true,
 					'width'        => '50',
 					'autocomplete' => 'email',
@@ -127,7 +127,7 @@ class Pattern_Configs {
 				'tel',
 				[
 					'name'         => 'phone',
-					'label'        => __( 'Phone', 'blockforms' ),
+					'label'        => __( 'Phone', 'formwright' ),
 					'width'        => '50',
 					'autocomplete' => 'tel',
 				]
@@ -136,7 +136,7 @@ class Pattern_Configs {
 				'text',
 				[
 					'name'         => 'company',
-					'label'        => __( 'Company', 'blockforms' ),
+					'label'        => __( 'Company', 'formwright' ),
 					'width'        => '50',
 					'autocomplete' => 'organization',
 				]
@@ -145,40 +145,40 @@ class Pattern_Configs {
 				'select',
 				[
 					'name'              => 'service',
-					'label'             => __( 'What do you need?', 'blockforms' ),
+					'label'             => __( 'What do you need?', 'formwright' ),
 					'required'          => true,
-					'placeholderOption' => __( 'Choose one', 'blockforms' ),
-					'options'           => self::options( [ __( 'Design', 'blockforms' ), __( 'Development', 'blockforms' ), __( 'Consulting', 'blockforms' ), __( 'Something else', 'blockforms' ) ] ),
+					'placeholderOption' => __( 'Choose one', 'formwright' ),
+					'options'           => self::options( [ __( 'Design', 'formwright' ), __( 'Development', 'formwright' ), __( 'Consulting', 'formwright' ), __( 'Something else', 'formwright' ) ] ),
 				]
 			)
 			. self::field(
 				'radio',
 				[
 					'name'    => 'timeline',
-					'label'   => __( 'When do you need it?', 'blockforms' ),
+					'label'   => __( 'When do you need it?', 'formwright' ),
 					'layout'  => 'inline',
-					'options' => self::options( [ __( 'As soon as possible', 'blockforms' ), __( 'Within a month', 'blockforms' ), __( 'No rush', 'blockforms' ) ] ),
+					'options' => self::options( [ __( 'As soon as possible', 'formwright' ), __( 'Within a month', 'formwright' ), __( 'No rush', 'formwright' ) ] ),
 				]
 			)
 			. self::field(
 				'textarea',
 				[
 					'name'     => 'details',
-					'label'    => __( 'Project details', 'blockforms' ),
+					'label'    => __( 'Project details', 'formwright' ),
 					'required' => true,
 					'rows'     => 6,
 				]
 			)
-			. self::submit( __( 'Request a quote', 'blockforms' ) )
-			. self::confirmation( __( 'Thanks! We will send you a quote soon.', 'blockforms' ) )
+			. self::submit( __( 'Request a quote', 'formwright' ) )
+			. self::confirmation( __( 'Thanks! We will send you a quote soon.', 'formwright' ) )
 		);
 
 		return self::pattern(
 			'quote-request',
-			__( 'Quote request', 'blockforms' ),
-			__( 'Contact details, what you need, when, and the details.', 'blockforms' ),
-			[ __( 'quote', 'blockforms' ), __( 'estimate', 'blockforms' ) ],
-			self::heading( __( 'Request a quote', 'blockforms' ) ) . $form
+			__( 'Quote request', 'formwright' ),
+			__( 'Contact details, what you need, when, and the details.', 'formwright' ),
+			[ __( 'quote', 'formwright' ), __( 'estimate', 'formwright' ) ],
+			self::heading( __( 'Request a quote', 'formwright' ) ) . $form
 		);
 	}
 
@@ -193,7 +193,7 @@ class Pattern_Configs {
 				'text',
 				[
 					'name'         => 'name',
-					'label'        => __( 'Name', 'blockforms' ),
+					'label'        => __( 'Name', 'formwright' ),
 					'required'     => true,
 					'autocomplete' => 'name',
 				]
@@ -202,7 +202,7 @@ class Pattern_Configs {
 				'tel',
 				[
 					'name'         => 'phone',
-					'label'        => __( 'Phone number', 'blockforms' ),
+					'label'        => __( 'Phone number', 'formwright' ),
 					'required'     => true,
 					'autocomplete' => 'tel',
 				]
@@ -211,16 +211,16 @@ class Pattern_Configs {
 				'select',
 				[
 					'name'              => 'best_time',
-					'label'             => __( 'Best time to call', 'blockforms' ),
-					'placeholderOption' => __( 'Any time', 'blockforms' ),
-					'options'           => self::options( [ __( 'Morning', 'blockforms' ), __( 'Afternoon', 'blockforms' ), __( 'Evening', 'blockforms' ) ] ),
+					'label'             => __( 'Best time to call', 'formwright' ),
+					'placeholderOption' => __( 'Any time', 'formwright' ),
+					'options'           => self::options( [ __( 'Morning', 'formwright' ), __( 'Afternoon', 'formwright' ), __( 'Evening', 'formwright' ) ] ),
 				]
 			)
 			. self::field(
 				'textarea',
 				[
 					'name'  => 'topic',
-					'label' => __( 'What is it about?', 'blockforms' ),
+					'label' => __( 'What is it about?', 'formwright' ),
 					'rows'  => 3,
 				]
 			)
@@ -228,19 +228,19 @@ class Pattern_Configs {
 				'consent',
 				[
 					'name' => 'consent',
-					'text' => __( 'I agree to be called back on this number.', 'blockforms' ),
+					'text' => __( 'I agree to be called back on this number.', 'formwright' ),
 				]
 			)
-			. self::submit( __( 'Call me back', 'blockforms' ) )
-			. self::confirmation( __( 'Thanks! We will call you back soon.', 'blockforms' ) )
+			. self::submit( __( 'Call me back', 'formwright' ) )
+			. self::confirmation( __( 'Thanks! We will call you back soon.', 'formwright' ) )
 		);
 
 		return self::pattern(
 			'callback-request',
-			__( 'Callback request', 'blockforms' ),
-			__( 'A name, a phone number and the best time to call.', 'blockforms' ),
-			[ __( 'callback', 'blockforms' ), __( 'phone', 'blockforms' ) ],
-			self::heading( __( 'Request a callback', 'blockforms' ) ) . $form
+			__( 'Callback request', 'formwright' ),
+			__( 'A name, a phone number and the best time to call.', 'formwright' ),
+			[ __( 'callback', 'formwright' ), __( 'phone', 'formwright' ) ],
+			self::heading( __( 'Request a callback', 'formwright' ) ) . $form
 		);
 	}
 
@@ -255,9 +255,9 @@ class Pattern_Configs {
 				'email',
 				[
 					'name'         => 'email',
-					'label'        => __( 'Email address', 'blockforms' ),
+					'label'        => __( 'Email address', 'formwright' ),
 					'required'     => true,
-					'placeholder'  => __( 'Your email address', 'blockforms' ),
+					'placeholder'  => __( 'Your email address', 'formwright' ),
 					'autocomplete' => 'email',
 				]
 			)
@@ -265,20 +265,20 @@ class Pattern_Configs {
 				'consent',
 				[
 					'name' => 'consent',
-					'text' => __( 'I agree to receive the newsletter.', 'blockforms' ),
+					'text' => __( 'I agree to receive the newsletter.', 'formwright' ),
 				]
 			)
-			. self::submit( __( 'Subscribe', 'blockforms' ) )
-			. self::confirmation( __( 'Thanks for subscribing!', 'blockforms' ) ),
+			. self::submit( __( 'Subscribe', 'formwright' ) )
+			. self::confirmation( __( 'Thanks for subscribing!', 'formwright' ) ),
 			[ 'labelPosition' => 'hidden' ]
 		);
 
 		return self::pattern(
 			'newsletter-signup',
-			__( 'Newsletter signup', 'blockforms' ),
-			__( 'An email address, consent and a subscribe button.', 'blockforms' ),
-			[ __( 'newsletter', 'blockforms' ), __( 'subscribe', 'blockforms' ) ],
-			self::heading( __( 'Stay in the loop', 'blockforms' ) ) . $form
+			__( 'Newsletter signup', 'formwright' ),
+			__( 'An email address, consent and a subscribe button.', 'formwright' ),
+			[ __( 'newsletter', 'formwright' ), __( 'subscribe', 'formwright' ) ],
+			self::heading( __( 'Stay in the loop', 'formwright' ) ) . $form
 		);
 	}
 
@@ -293,7 +293,7 @@ class Pattern_Configs {
 				'text',
 				[
 					'name'         => 'name',
-					'label'        => __( 'Name', 'blockforms' ),
+					'label'        => __( 'Name', 'formwright' ),
 					'required'     => true,
 					'width'        => '50',
 					'autocomplete' => 'name',
@@ -303,7 +303,7 @@ class Pattern_Configs {
 				'email',
 				[
 					'name'         => 'email',
-					'label'        => __( 'Email', 'blockforms' ),
+					'label'        => __( 'Email', 'formwright' ),
 					'required'     => true,
 					'width'        => '50',
 					'autocomplete' => 'email',
@@ -313,17 +313,17 @@ class Pattern_Configs {
 				'radio',
 				[
 					'name'     => 'attending',
-					'label'    => __( 'Will you be there?', 'blockforms' ),
+					'label'    => __( 'Will you be there?', 'formwright' ),
 					'required' => true,
 					'layout'   => 'inline',
-					'options'  => self::options( [ __( 'Yes', 'blockforms' ), __( 'No', 'blockforms' ), __( 'Maybe', 'blockforms' ) ] ),
+					'options'  => self::options( [ __( 'Yes', 'formwright' ), __( 'No', 'formwright' ), __( 'Maybe', 'formwright' ) ] ),
 				]
 			)
 			. self::field(
 				'number',
 				[
 					'name'         => 'guests',
-					'label'        => __( 'Number of guests', 'blockforms' ),
+					'label'        => __( 'Number of guests', 'formwright' ),
 					'width'        => '50',
 					'min'          => '0',
 					'max'          => '10',
@@ -335,20 +335,20 @@ class Pattern_Configs {
 				'textarea',
 				[
 					'name'  => 'dietary',
-					'label' => __( 'Dietary needs', 'blockforms' ),
+					'label' => __( 'Dietary needs', 'formwright' ),
 					'rows'  => 3,
 				]
 			)
-			. self::submit( __( 'Send RSVP', 'blockforms' ) )
-			. self::confirmation( __( 'Thanks for letting us know!', 'blockforms' ) )
+			. self::submit( __( 'Send RSVP', 'formwright' ) )
+			. self::confirmation( __( 'Thanks for letting us know!', 'formwright' ) )
 		);
 
 		return self::pattern(
 			'event-rsvp',
-			__( 'Event RSVP', 'blockforms' ),
-			__( 'Who is coming, how many, and any dietary needs.', 'blockforms' ),
-			[ __( 'event', 'blockforms' ), __( 'rsvp', 'blockforms' ) ],
-			self::heading( __( 'RSVP', 'blockforms' ) ) . $form
+			__( 'Event RSVP', 'formwright' ),
+			__( 'Who is coming, how many, and any dietary needs.', 'formwright' ),
+			[ __( 'event', 'formwright' ), __( 'rsvp', 'formwright' ) ],
+			self::heading( __( 'RSVP', 'formwright' ) ) . $form
 		);
 	}
 
@@ -363,17 +363,17 @@ class Pattern_Configs {
 				'radio',
 				[
 					'name'     => 'rating',
-					'label'    => __( 'How would you rate your experience?', 'blockforms' ),
+					'label'    => __( 'How would you rate your experience?', 'formwright' ),
 					'required' => true,
 					'layout'   => 'inline',
-					'options'  => self::options( [ __( 'Excellent', 'blockforms' ), __( 'Good', 'blockforms' ), __( 'Fair', 'blockforms' ), __( 'Poor', 'blockforms' ) ] ),
+					'options'  => self::options( [ __( 'Excellent', 'formwright' ), __( 'Good', 'formwright' ), __( 'Fair', 'formwright' ), __( 'Poor', 'formwright' ) ] ),
 				]
 			)
 			. self::field(
 				'textarea',
 				[
 					'name'  => 'comments',
-					'label' => __( 'Tell us more', 'blockforms' ),
+					'label' => __( 'Tell us more', 'formwright' ),
 					'rows'  => 5,
 				]
 			)
@@ -381,21 +381,21 @@ class Pattern_Configs {
 				'email',
 				[
 					'name'         => 'email',
-					'label'        => __( 'Email (optional)', 'blockforms' ),
-					'help'         => __( 'Only if you would like a reply.', 'blockforms' ),
+					'label'        => __( 'Email (optional)', 'formwright' ),
+					'help'         => __( 'Only if you would like a reply.', 'formwright' ),
 					'autocomplete' => 'email',
 				]
 			)
-			. self::submit( __( 'Send feedback', 'blockforms' ) )
-			. self::confirmation( __( 'Thank you for your feedback!', 'blockforms' ) )
+			. self::submit( __( 'Send feedback', 'formwright' ) )
+			. self::confirmation( __( 'Thank you for your feedback!', 'formwright' ) )
 		);
 
 		return self::pattern(
 			'feedback',
-			__( 'Feedback form', 'blockforms' ),
-			__( 'A rating, comments and an optional email.', 'blockforms' ),
-			[ __( 'feedback', 'blockforms' ), __( 'survey', 'blockforms' ) ],
-			self::heading( __( 'Share your feedback', 'blockforms' ) ) . $form
+			__( 'Feedback form', 'formwright' ),
+			__( 'A rating, comments and an optional email.', 'formwright' ),
+			[ __( 'feedback', 'formwright' ), __( 'survey', 'formwright' ) ],
+			self::heading( __( 'Share your feedback', 'formwright' ) ) . $form
 		);
 	}
 
@@ -406,7 +406,7 @@ class Pattern_Configs {
 	/**
 	 * A pattern in the builder's format.
 	 *
-	 * @param string   $slug        Slug below "blockforms/".
+	 * @param string   $slug        Slug below "formwright/".
 	 * @param string   $title       Title.
 	 * @param string   $description Description.
 	 * @param string[] $keywords    Search keywords.
@@ -415,7 +415,7 @@ class Pattern_Configs {
 	 */
 	private static function pattern( $slug, $title, $description, array $keywords, $content ) {
 		return [
-			'slug'        => 'blockforms/' . $slug,
+			'slug'        => 'formwright/' . $slug,
 			'title'       => $title,
 			'description' => $description,
 			'categories'  => [ Block_Configs::CATEGORY ],
@@ -432,7 +432,7 @@ class Pattern_Configs {
 	 * @return string
 	 */
 	private static function form( $inner, array $attrs = [] ) {
-		return '<!-- wp:blockforms/form' . self::attrs( $attrs ) . ' -->' . $inner . '<!-- /wp:blockforms/form -->';
+		return '<!-- wp:formwright/form' . self::attrs( $attrs ) . ' -->' . $inner . '<!-- /wp:formwright/form -->';
 	}
 
 	/**
@@ -443,7 +443,7 @@ class Pattern_Configs {
 	 * @return string
 	 */
 	private static function field( $type, array $attrs ) {
-		return '<!-- wp:blockforms/field-' . $type . self::attrs( $attrs ) . ' /-->';
+		return '<!-- wp:formwright/field-' . $type . self::attrs( $attrs ) . ' /-->';
 	}
 
 	/**
@@ -453,7 +453,7 @@ class Pattern_Configs {
 	 * @return string
 	 */
 	private static function submit( $label ) {
-		return '<!-- wp:blockforms/submit' . self::attrs( [ 'label' => $label ] ) . ' /-->';
+		return '<!-- wp:formwright/submit' . self::attrs( [ 'label' => $label ] ) . ' /-->';
 	}
 
 	/**
@@ -463,7 +463,7 @@ class Pattern_Configs {
 	 * @return string
 	 */
 	private static function confirmation( $text ) {
-		return '<!-- wp:blockforms/confirmation -->' . self::paragraph( $text ) . '<!-- /wp:blockforms/confirmation -->';
+		return '<!-- wp:formwright/confirmation -->' . self::paragraph( $text ) . '<!-- /wp:formwright/confirmation -->';
 	}
 
 	/**

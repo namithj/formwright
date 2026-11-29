@@ -1,7 +1,7 @@
 {
-	"name": "blockforms",
+	"name": "formwright",
 	"private": true,
-	"description": "Build and test tooling for the BlockForms WordPress plugin. Never published.",
+	"description": "Build and test tooling for the Formwright WordPress plugin. Never published.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
 		"build": "wp-scripts build --experimental-modules",

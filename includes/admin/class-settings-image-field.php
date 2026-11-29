@@ -2,12 +2,12 @@
 /**
  * Image settings field.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
-use BlockForms\Vendor\PedalCMS\CassetteCMF\Field\Fields\Upload_Field;
+use Formwright\Vendor\PedalCMS\CassetteCMF\Field\Fields\Upload_Field;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -24,7 +24,7 @@ class Settings_Image_Field extends Upload_Field {
 	/**
 	 * Field type the page registers this class under.
 	 */
-	const TYPE = 'blockforms_image';
+	const TYPE = 'formwright_image';
 
 	/**
 	 * The type the settings app sees.
@@ -64,7 +64,7 @@ class Settings_Image_Field extends Upload_Field {
 		];
 		if ( '' !== $input && ( ! is_int( $input ) || ! wp_attachment_is_image( $input ) ) ) {
 			$result['valid']    = false;
-			$result['errors'][] = __( 'Choose an image from the media library.', 'blockforms' );
+			$result['errors'][] = __( 'Choose an image from the media library.', 'formwright' );
 		}
 		return $result;
 	}

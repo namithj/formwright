@@ -4,20 +4,20 @@
  *
  * Raw stored data of a site, written exactly as 1.0.0 stores it. Frozen at the v1.0.0 tag.
  *
- * bf-test-classic (no theme.json, one sidebar "bf-sidebar"). A form lives in a block widget in that sidebar
+ * fw-test-classic (no theme.json, one sidebar "fw-sidebar"). A form lives in a block widget in that sidebar
  * (widget_block + sidebars_widgets), another sits in the sidebar of inactive widgets, one is inside core/columns on a page, and a post
  * holds a form that shows in full on the blog index and on its own page: both are the same source, post:ID.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-$bf_c15_sidebar_form = BF_FORM(
+$fw_c15_sidebar_form = FW_FORM(
 	[
 		'formId' => '5f150001-0000-4000-8000-000000000001',
 		'title'  => 'Sidebar signup',
 	],
 	[
-		BF_FIELD(
+		FW_FIELD(
 			'email',
 			[
 				'label'        => 'Email',
@@ -31,13 +31,13 @@ $bf_c15_sidebar_form = BF_FORM(
 	'Welcome aboard.'
 );
 
-$bf_c15_inactive_form = BF_FORM(
+$fw_c15_inactive_form = FW_FORM(
 	[
 		'formId' => '5f150002-0000-4000-8000-000000000002',
 		'title'  => 'Retired widget form',
 	],
 	[
-		BF_FIELD(
+		FW_FIELD(
 			'text',
 			[
 				'label'    => 'Name',
@@ -56,27 +56,27 @@ return [
 	'guards'        => [ 'ADR-001', 'C-2.6', 'C-3.11', 'C-7.3' ],
 	'site'          => [
 		'locale'        => 'en_US',
-		'theme'         => 'bf-test-classic',
+		'theme'         => 'fw-test-classic',
 		'multisite'     => false,
 		'timezone'      => 'America/New_York',
 		'permalinks'    => '/%postname%/',
 		'show_on_front' => 'posts',
 	],
 	'options'       => [
-		'blockforms_email_notification_to' => 'webmaster@classic-site.example',
-		'blockforms_db_version'            => 1,
-		'blockforms_installed'             => [
+		'formwright_email_notification_to' => 'webmaster@classic-site.example',
+		'formwright_db_version'            => 1,
+		'formwright_installed'             => [
 			'version' => '1.0.0',
 			'time'    => 1795082400,
 		],
 		'widget_block'                     => [
-			2              => [ 'content' => $bf_c15_sidebar_form ],
-			3              => [ 'content' => $bf_c15_inactive_form ],
+			2              => [ 'content' => $fw_c15_sidebar_form ],
+			3              => [ 'content' => $fw_c15_inactive_form ],
 			'_multiwidget' => 1,
 		],
 		'sidebars_widgets'                 => [
 			'wp_inactive_widgets' => [ 'block-3' ],
-			'bf-sidebar'          => [ 'block-2' ],
+			'fw-sidebar'          => [ 'block-2' ],
 			'array_version'       => 3,
 		],
 	],
@@ -88,19 +88,19 @@ return [
 			'title'     => 'Visit us',
 			'slug'      => 'visit',
 			'date'      => '2026-10-01 09:00:00',
-			'content'   => BF_BLOCK(
+			'content'   => FW_BLOCK(
 				'columns',
 				[],
-				'<div class="wp-block-columns">' . BF_BLOCK( 'column', [], '<div class="wp-block-column">' . BF_PARAGRAPH( 'Opening hours: every day, 9 to 5.' ) . '</div>' ) . BF_BLOCK(
+				'<div class="wp-block-columns">' . FW_BLOCK( 'column', [], '<div class="wp-block-column">' . FW_PARAGRAPH( 'Opening hours: every day, 9 to 5.' ) . '</div>' ) . FW_BLOCK(
 					'column',
 					[],
-					'<div class="wp-block-column">' . BF_FORM(
+					'<div class="wp-block-column">' . FW_FORM(
 						[
 							'formId' => '5f150003-0000-4000-8000-000000000003',
 							'title'  => 'Book a visit',
 						],
 						[
-							BF_FIELD(
+							FW_FIELD(
 								'text',
 								[
 									'label'        => 'Name',
@@ -109,7 +109,7 @@ return [
 									'autocomplete' => 'name',
 								]
 							),
-							BF_FIELD(
+							FW_FIELD(
 								'date',
 								[
 									'label' => 'Day',
@@ -131,13 +131,13 @@ return [
 			'title'     => 'Join the club',
 			'slug'      => 'join-the-club',
 			'date'      => '2026-10-10 09:00:00',
-			'content'   => BF_PARAGRAPH( 'Tell us who you are and we will keep you posted.' ) . "\n\n" . BF_FORM(
+			'content'   => FW_PARAGRAPH( 'Tell us who you are and we will keep you posted.' ) . "\n\n" . FW_FORM(
 				[
 					'formId' => '5f150004-0000-4000-8000-000000000004',
 					'title'  => 'Club membership',
 				],
 				[
-					BF_FIELD(
+					FW_FIELD(
 						'text',
 						[
 							'label'        => 'Name',
@@ -146,7 +146,7 @@ return [
 							'autocomplete' => 'name',
 						]
 					),
-					BF_FIELD(
+					FW_FIELD(
 						'email',
 						[
 							'label'    => 'Email',
@@ -166,16 +166,16 @@ return [
 			'title'     => 'Just news',
 			'slug'      => 'just-news',
 			'date'      => '2026-10-05 09:00:00',
-			'content'   => BF_PARAGRAPH( 'A post with no form.' ),
+			'content'   => FW_PARAGRAPH( 'A post with no form.' ),
 		],
 	],
 	'users'         => [ 'admin' ],
 	'mu_plugins'    => [ '15-classic-sidebar.php' ],
 	'renders'       => [
 		[
-			'name'    => 'sidebar bf-sidebar',
+			'name'    => 'sidebar fw-sidebar',
 			'type'    => 'widget_area',
-			'sidebar' => 'bf-sidebar',
+			'sidebar' => 'fw-sidebar',
 		],
 		[
 			'name' => 'blog index',

@@ -8,10 +8,10 @@
  * per form, a blocked-word list. Two forms: the contact form follows the site, the quick form has the form
  * override "spamProtection: off". The variant "discard" keeps the same site but throws spam away instead of storing it.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-$bf_c12_hash = 'REPLACE_HASH';
+$fw_c12_hash = 'REPLACE_HASH';
 
 return [
 	'slug'          => '12-spam-hardened',
@@ -19,30 +19,30 @@ return [
 	'guards'        => [ 'C-3.5', 'C-9.1' ],
 	'site'          => [
 		'locale'     => 'en_US',
-		'theme'      => 'bf-test-block',
+		'theme'      => 'fw-test-block',
 		'multisite'  => false,
 		'timezone'   => 'Europe/London',
 		'permalinks' => '/%postname%/',
 	],
 	'options'       => [
-		'blockforms_general_store_ip'           => '1',
-		'blockforms_general_store_user_agent'   => '1',
-		'blockforms_email_notification_to'      => 'abuse-desk@example.org',
-		'blockforms_spam_honeypot'              => '1',
-		'blockforms_spam_min_seconds'           => 8,
-		'blockforms_spam_js_token'              => '1',
-		'blockforms_spam_rate_limit_per_minute' => 2,
-		'blockforms_spam_blocked_words'         => "casino\nviagra\nfree money\nseo services",
-		'blockforms_spam_spam_action'           => 'store',
-		'blockforms_db_version'                 => 1,
-		'blockforms_installed'                  => [
+		'formwright_general_store_ip'           => '1',
+		'formwright_general_store_user_agent'   => '1',
+		'formwright_email_notification_to'      => 'abuse-desk@example.org',
+		'formwright_spam_honeypot'              => '1',
+		'formwright_spam_min_seconds'           => 8,
+		'formwright_spam_js_token'              => '1',
+		'formwright_spam_rate_limit_per_minute' => 2,
+		'formwright_spam_blocked_words'         => "casino\nviagra\nfree money\nseo services",
+		'formwright_spam_spam_action'           => 'store',
+		'formwright_db_version'                 => 1,
+		'formwright_installed'                  => [
 			'version' => '1.0.0',
 			'time'    => 1795082400,
 		],
 	],
 	'variants'      => [
 		'discard' => [
-			'blockforms_spam_spam_action' => 'discard',
+			'formwright_spam_spam_action' => 'discard',
 		],
 	],
 	'posts'         => [
@@ -53,13 +53,13 @@ return [
 			'title'     => 'Contact',
 			'slug'      => 'contact',
 			'date'      => '2026-10-01 09:00:00',
-			'content'   => BF_HEADING( 'Contact us' ) . "\n\n" . BF_FORM(
+			'content'   => FW_HEADING( 'Contact us' ) . "\n\n" . FW_FORM(
 				[
 					'formId' => '5f120001-0000-4000-8000-000000000001',
 					'title'  => 'Contact (protected)',
 				],
 				[
-					BF_FIELD(
+					FW_FIELD(
 						'text',
 						[
 							'label'        => 'Name',
@@ -68,7 +68,7 @@ return [
 							'autocomplete' => 'name',
 						]
 					),
-					BF_FIELD(
+					FW_FIELD(
 						'email',
 						[
 							'label'        => 'Email',
@@ -77,7 +77,7 @@ return [
 							'autocomplete' => 'email',
 						]
 					),
-					BF_FIELD(
+					FW_FIELD(
 						'textarea',
 						[
 							'label'    => 'Message',
@@ -97,14 +97,14 @@ return [
 			'title'     => 'Quick question',
 			'slug'      => 'quick',
 			'date'      => '2026-10-02 09:00:00',
-			'content'   => BF_FORM(
+			'content'   => FW_FORM(
 				[
 					'formId'         => '5f120002-0000-4000-8000-000000000002',
 					'title'          => 'Quick question (protection off)',
 					'spamProtection' => 'off',
 				],
 				[
-					BF_FIELD(
+					FW_FIELD(
 						'email',
 						[
 							'label'    => 'Email',
@@ -112,7 +112,7 @@ return [
 							'required' => true,
 						]
 					),
-					BF_FIELD(
+					FW_FIELD(
 						'text',
 						[
 							'label'    => 'Question',

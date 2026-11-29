@@ -6,20 +6,20 @@
  * tests/js/validation.test.js against the view module's rules. A case marked with a
  * "clientExpect" is a rule the browser does not check (option membership).
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-require_once dirname( __DIR__ ) . '/includes/class-bf-storage-test-case.php';
+require_once dirname( __DIR__ ) . '/includes/class-fw-storage-test-case.php';
 
-use BlockForms\Field_Types;
-use BlockForms\Validator;
+use Formwright\Field_Types;
+use Formwright\Validator;
 
 /**
  * Class ValidationParityTest
  *
  * @group frontend
  */
-class ValidationParityTest extends BF_Storage_Test_Case {
+class ValidationParityTest extends FW_Storage_Test_Case {
 
 	/**
 	 * The shared cases as a data provider.

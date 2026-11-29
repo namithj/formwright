@@ -2,11 +2,11 @@
 /**
  * Tests for the six form patterns.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-use BlockForms\Block_Configs;
-use BlockForms\Pattern_Configs;
+use Formwright\Block_Configs;
+use Formwright\Pattern_Configs;
 
 /**
  * Class PatternsTest
@@ -22,12 +22,12 @@ class PatternsTest extends WP_UnitTestCase {
 	 */
 	private function slugs() {
 		return [
-			'blockforms/contact',
-			'blockforms/quote-request',
-			'blockforms/callback-request',
-			'blockforms/newsletter-signup',
-			'blockforms/event-rsvp',
-			'blockforms/feedback',
+			'formwright/contact',
+			'formwright/quote-request',
+			'formwright/callback-request',
+			'formwright/newsletter-signup',
+			'formwright/event-rsvp',
+			'formwright/feedback',
 		];
 	}
 
@@ -59,7 +59,7 @@ class PatternsTest extends WP_UnitTestCase {
 		$this->assertSame( $this->slugs(), array_column( $patterns, 'slug' ) );
 
 		foreach ( $patterns as $pattern ) {
-			$this->assertSame( [ 'blockforms' ], $pattern['categories'], $pattern['slug'] );
+			$this->assertSame( [ 'formwright' ], $pattern['categories'], $pattern['slug'] );
 			$this->assertNotSame( '', $pattern['title'] );
 			$this->assertNotSame( '', $pattern['description'] );
 		}
@@ -75,10 +75,10 @@ class PatternsTest extends WP_UnitTestCase {
 		$registry = WP_Block_Patterns_Registry::get_instance();
 		foreach ( $this->slugs() as $slug ) {
 			$this->assertTrue( $registry->is_registered( $slug ), $slug . ' is registered.' );
-			$this->assertSame( [ 'blockforms' ], $registry->get_registered( $slug )['categories'] );
+			$this->assertSame( [ 'formwright' ], $registry->get_registered( $slug )['categories'] );
 		}
-		$this->assertTrue( WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( 'blockforms' ) );
-		$this->assertSame( 'Forms', WP_Block_Pattern_Categories_Registry::get_instance()->get_registered( 'blockforms' )['label'] );
+		$this->assertTrue( WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( 'formwright' ) );
+		$this->assertSame( 'Forms', WP_Block_Pattern_Categories_Registry::get_instance()->get_registered( 'formwright' )['label'] );
 	}
 
 	/**
@@ -87,7 +87,7 @@ class PatternsTest extends WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_pattern_content() {
-		$allowed = array_merge( Block_Configs::form_children(), [ 'blockforms/form' ] );
+		$allowed = array_merge( Block_Configs::form_children(), [ 'formwright/form' ] );
 
 		foreach ( Pattern_Configs::all() as $pattern ) {
 			$slug = $pattern['slug'];
@@ -97,7 +97,7 @@ class PatternsTest extends WP_UnitTestCase {
 			$forms  = array_filter(
 				$blocks,
 				static function ( $block ) {
-					return 'blockforms/form' === $block['blockName'];
+					return 'formwright/form' === $block['blockName'];
 				}
 			);
 			$this->assertCount( 1, $forms, $slug . ' has one form.' );
@@ -106,20 +106,20 @@ class PatternsTest extends WP_UnitTestCase {
 			foreach ( $blocks as $block ) {
 				$name = $block['blockName'];
 				$this->assertTrue( WP_Block_Type_Registry::get_instance()->is_registered( $name ), "$slug uses $name, which is registered." );
-				if ( 0 === strpos( $name, 'blockforms/field-' ) ) {
+				if ( 0 === strpos( $name, 'formwright/field-' ) ) {
 					$names[] = $block['attrs']['name'] ?? '';
 				}
-				if ( 0 !== strpos( $name, 'blockforms/' ) ) {
+				if ( 0 !== strpos( $name, 'formwright/' ) ) {
 					$this->assertContains( $name, array_merge( $allowed, [ 'core/heading' ] ), "$slug uses $name." );
 				}
 			}
 			$this->assertNotContains( '', $names, $slug . ': every field has a name.' );
 			$this->assertSame( $names, array_values( array_unique( $names ) ), $slug . ': field names are unique.' );
 			foreach ( $names as $field_name ) {
-				$this->assertTrue( \BlockForms\Field_Types::is_valid_name( $field_name ), $slug . ' ' . $field_name );
+				$this->assertTrue( \Formwright\Field_Types::is_valid_name( $field_name ), $slug . ' ' . $field_name );
 			}
-			$this->assertContains( 'blockforms/submit', array_column( $blocks, 'blockName' ), $slug );
-			$this->assertContains( 'blockforms/confirmation', array_column( $blocks, 'blockName' ), $slug );
+			$this->assertContains( 'formwright/submit', array_column( $blocks, 'blockName' ), $slug );
+			$this->assertContains( 'formwright/confirmation', array_column( $blocks, 'blockName' ), $slug );
 		}
 	}
 
@@ -149,7 +149,7 @@ class PatternsTest extends WP_UnitTestCase {
 	 */
 	private function give_form_id( array &$blocks ) {
 		foreach ( $blocks as &$block ) {
-			if ( 'blockforms/form' === $block['blockName'] ) {
+			if ( 'formwright/form' === $block['blockName'] ) {
 				$block['attrs']['formId'] = '33333333-3333-4333-8333-333333333333';
 			}
 			$this->give_form_id( $block['innerBlocks'] );

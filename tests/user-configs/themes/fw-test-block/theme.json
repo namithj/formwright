@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "fw-ink", "name": "FW Ink", "color": "#111111" },
+				{ "slug": "fw-paper", "name": "FW Paper", "color": "#fafafa" }
+			]
+		},
+		"spacing": {
+			"spacingSizes": [
+				{ "slug": "fw-small", "name": "FW Small", "size": "0.5rem" },
+				{ "slug": "fw-large", "name": "FW Large", "size": "2rem" }
+			]
+		}
+	}
+}

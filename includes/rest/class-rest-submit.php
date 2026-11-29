@@ -2,10 +2,10 @@
 /**
  * REST route: submit.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -14,10 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Rest_Submit
  *
- * POST blockforms/v1/submit (C-3.4). Public; guarded by the Gate (Rest_Public) and the pipeline (Submission).
+ * POST formwright/v1/submit (C-3.4). Public; guarded by the Gate (Rest_Public) and the pipeline (Submission).
  * Accepts JSON or a form-encoded body:
  *
- *   { _bf_form, _bf_source, _bf_token, _bf_hp, _bf_t, _bf_v, bf: { name: value | [values] } }
+ *   { _fw_form, _fw_source, _fw_token, _fw_hp, _fw_t, _fw_v, fw: { name: value | [values] } }
  *
  * Answers exactly the C-3.4 shapes. "entryId" is added only for an authenticated caller who may view entries;
  * a guest never gets it, and a spam submission is answered like a clean one. Logged-in visitors authenticate
@@ -60,13 +60,13 @@ class Rest_Submit {
 	public static function handle( \WP_REST_Request $request ) {
 		$params = $request->is_json_content_type() ? $request->get_json_params() : $request->get_body_params();
 		$params = is_array( $params ) ? $params : [];
-		$bf     = isset( $params['bf'] ) && is_array( $params['bf'] ) ? $params['bf'] : [];
+		$fw     = isset( $params['fw'] ) && is_array( $params['fw'] ) ? $params['fw'] : [];
 
-		$form_id = self::text( $params, '_bf_form' );
-		$source  = self::text( $params, '_bf_source' );
+		$form_id = self::text( $params, '_fw_form' );
+		$source  = self::text( $params, '_fw_source' );
 
 		$length  = max( (int) $request->get_header( 'content_length' ), strlen( (string) $request->get_body() ) );
-		$refused = Gate::check( $form_id, $source, Gate::count_fields( $bf ), $length, $request );
+		$refused = Gate::check( $form_id, $source, Gate::count_fields( $fw ), $length, $request );
 		if ( null !== $refused ) {
 			return Rest_Public::response( $refused );
 		}
@@ -76,17 +76,17 @@ class Rest_Submit {
 			[
 				'form_id'   => $form_id,
 				'source'    => $source,
-				'token'     => $params['_bf_token'] ?? null,
-				'hp'        => $params['_bf_hp'] ?? '',
-				't'         => $params['_bf_t'] ?? null,
-				'bf'        => $bf,
+				'token'     => $params['_fw_token'] ?? null,
+				'hp'        => $params['_fw_hp'] ?? '',
+				't'         => $params['_fw_t'] ?? null,
+				'fw'        => $fw,
 				'page_hint' => (string) $request->get_header( 'referer' ),
 			],
 			'rest',
 			$user
 		);
 
-		return Rest_Public::response( $result, null !== $user && Access::can( 'blockforms_view_entries' ) );
+		return Rest_Public::response( $result, null !== $user && Access::can( 'formwright_view_entries' ) );
 	}
 
 	/**

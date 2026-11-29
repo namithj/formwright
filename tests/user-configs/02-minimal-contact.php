@@ -4,7 +4,7 @@
  *
  * Raw stored data of a site, written exactly as 1.0.0 stores it. Frozen at the v1.0.0 tag.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
 return [
@@ -13,15 +13,15 @@ return [
 	'guards'        => [ 'C-3.3', 'C-5.2', 'C-6.1' ],
 	'site'          => [
 		'locale'     => 'en_US',
-		'theme'      => 'bf-test-block',
+		'theme'      => 'fw-test-block',
 		'multisite'  => false,
 		'timezone'   => 'Europe/London',
 		'permalinks' => '/%postname%/',
 	],
 	'options'       => [
-		'blockforms_email_notification_to' => 'owner@example.org',
-		'blockforms_db_version'            => 1,
-		'blockforms_installed'             => [
+		'formwright_email_notification_to' => 'owner@example.org',
+		'formwright_db_version'            => 1,
+		'formwright_installed'             => [
 			'version' => '1.0.0',
 			'time'    => 1795082400,
 		],
@@ -33,11 +33,11 @@ return [
 			'status'    => 'publish',
 			'title'     => 'Contact',
 			'slug'      => 'contact',
-			'content'   => BF_FX( 'page-minimal-contact' ),
+			'content'   => FW_FX( 'page-minimal-contact' ),
 		],
 	],
 	'tables'        => [
-		'blockforms_schemas'      => [
+		'formwright_schemas'      => [
 			[
 				'schema_hash' => '2d82400fd7db8befa96f8a78e3bcc702e041a1f221299dc03fa7008310c37b1e',
 				'form_id'     => '5f020001-0000-4000-8000-000000000001',
@@ -45,7 +45,7 @@ return [
 				'created_gmt' => '2026-10-01 09:00:00',
 			],
 		],
-		'blockforms_entries'      => [
+		'formwright_entries'      => [
 			[
 				'id'          => 1,
 				'form_id'     => '5f020001-0000-4000-8000-000000000001',
@@ -102,7 +102,7 @@ return [
 				'updated_gmt' => '2026-11-01 16:20:00',
 			],
 		],
-		'blockforms_entry_values' => [
+		'formwright_entry_values' => [
 			[
 				'entry_id' => 1,
 				'field'    => 'name',

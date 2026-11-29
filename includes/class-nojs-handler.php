@@ -2,10 +2,10 @@
 /**
  * Form posts without JavaScript.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,15 +17,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The form is a plain <form method="post"> to the same URL (ADR-002), so it works without JavaScript and
  * behind a page cache. On `template_redirect`:
  *
- * POST with `_bf_form` (nothing else makes this run, and never for REST, admin, AJAX, cron or CLI):
+ * POST with `_fw_form` (nothing else makes this run, and never for REST, admin, AJAX, cron or CLI):
  *   Gate (throttle, size, live location; a refusal is a plain wp_die() page, nothing is stored)
  *   -> `_wpnonce` for a logged-in user (an invalid one means a guest) -> Submission
- *   -> Post/Redirect/Get: a 303 to the same URL with `?bf_result={key}`. The key is 128 random bits and
+ *   -> Post/Redirect/Get: a 303 to the same URL with `?fw_result={key}`. The key is 128 random bits and
  *      points at a 10-minute transient that holds this visitor's result only: { form_id, source, instance,
  *      state: { values, errors, success, confirmation_html, notice, notice_type } }.
  *   A redirect confirmation skips that and sends a 303 straight to its target.
  *
- * GET with `bf_result`: read the transient and DELETE it (single read), fill Form_State for the form and
+ * GET with `fw_result`: read the transient and DELETE it (single read), fill Form_State for the form and
  * instance so the form renders with its errors, values or confirmation, and make the page uncacheable
  * (nocache_headers(), DONOTCACHEPAGE, Referrer-Policy: no-referrer). A stale, unknown or malformed key
  * renders the plain form (still uncacheable).
@@ -38,12 +38,12 @@ class Nojs_Handler {
 	/**
 	 * Query argument that carries the result key.
 	 */
-	const RESULT_PARAM = 'bf_result';
+	const RESULT_PARAM = 'fw_result';
 
 	/**
 	 * Transient name prefix.
 	 */
-	const TRANSIENT_PREFIX = 'blockforms_result_';
+	const TRANSIENT_PREFIX = 'formwright_result_';
 
 	/**
 	 * Seconds a result is kept.
@@ -85,7 +85,7 @@ class Nojs_Handler {
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended -- Public form post: no nonce exists for a guest; logged-in users are checked in handle_post().
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
-		if ( 'POST' === $method && isset( $_POST['_bf_form'] ) ) {
+		if ( 'POST' === $method && isset( $_POST['_fw_form'] ) ) {
 			self::handle_post();
 			return;
 		}
@@ -116,9 +116,9 @@ class Nojs_Handler {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- See maybe_handle(); a guest posts no nonce (the Gate, token, time trap and honeypot protect the route); the nonce of a logged-in user is verified below.
 		// Each control is read on its own and sanitised as it is read; the field values are read per field of the
 		// form's schema in posted_fields(), after the Gate has checked the size of the post.
-		$shape   = isset( $_POST['bf'] ) && is_array( $_POST['bf'] ) ? map_deep( wp_unslash( $_POST['bf'] ), 'absint' ) : []; // Structure only, for counting.
-		$form_id = self::posted_text( '_bf_form' );
-		$source  = self::posted_text( '_bf_source' );
+		$shape   = isset( $_POST['fw'] ) && is_array( $_POST['fw'] ) ? map_deep( wp_unslash( $_POST['fw'] ), 'absint' ) : []; // Structure only, for counting.
+		$form_id = self::posted_text( '_fw_form' );
+		$source  = self::posted_text( '_fw_source' );
 		$length  = isset( $_SERVER['CONTENT_LENGTH'] ) ? (int) $_SERVER['CONTENT_LENGTH'] : 0;
 		$count   = Gate::count_fields( $shape ) + max( 0, count( $_POST ) - 1 );
 
@@ -129,7 +129,7 @@ class Nojs_Handler {
 		}
 
 		$schema = Schema_Resolver::resolve( $form_id, $source );
-		$bf     = null === $schema ? [] : self::posted_fields( $schema );
+		$fw     = null === $schema ? [] : self::posted_fields( $schema );
 
 		$nonce = self::posted_text( '_wpnonce' );
 		$user  = null;
@@ -137,16 +137,16 @@ class Nojs_Handler {
 			$user = wp_get_current_user();
 		}
 
-		$instance_raw = self::posted_text( '_bf_i' );
+		$instance_raw = self::posted_text( '_fw_i' );
 		$instance     = 1 === preg_match( '/^[1-9][0-9]{0,2}$/D', $instance_raw ) ? absint( $instance_raw ) : 1;
 
 		// A honeypot value that is not a plain string, or that cleans to nothing, still counts as filled in.
-		$hp = isset( $_POST['_bf_hp'] ) ? self::posted_text( '_bf_hp' ) : '';
-		if ( isset( $_POST['_bf_hp'] ) && '' === $hp && ( ! is_string( $_POST['_bf_hp'] ) || '' !== $_POST['_bf_hp'] ) ) {
+		$hp = isset( $_POST['_fw_hp'] ) ? self::posted_text( '_fw_hp' ) : '';
+		if ( isset( $_POST['_fw_hp'] ) && '' === $hp && ( ! is_string( $_POST['_fw_hp'] ) || '' !== $_POST['_fw_hp'] ) ) {
 			$hp = '1';
 		}
-		$token = isset( $_POST['_bf_token'] ) ? self::posted_text( '_bf_token' ) : null;
-		$t     = isset( $_POST['_bf_t'] ) ? self::posted_text( '_bf_t' ) : null;
+		$token = isset( $_POST['_fw_token'] ) ? self::posted_text( '_fw_token' ) : null;
+		$t     = isset( $_POST['_fw_t'] ) ? self::posted_text( '_fw_t' ) : null;
 		// phpcs:enable
 
 		$result = Submission::handle(
@@ -156,7 +156,7 @@ class Nojs_Handler {
 				'token'     => $token,
 				'hp'        => $hp,
 				't'         => $t,
-				'bf'        => $bf,
+				'fw'        => $fw,
 				'page_hint' => self::request_url( false ),
 			],
 			'nojs',
@@ -176,52 +176,52 @@ class Nojs_Handler {
 	 */
 	private static function posted_fields( Form_Schema $schema ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- See handle_post().
-		$bf = [];
-		if ( ! isset( $_POST['bf'] ) || ! is_array( $_POST['bf'] ) ) {
-			return $bf;
+		$fw = [];
+		if ( ! isset( $_POST['fw'] ) || ! is_array( $_POST['fw'] ) ) {
+			return $fw;
 		}
 		foreach ( $schema->fields as $field ) {
 			$name = (string) $field['name'];
-			if ( ! isset( $_POST['bf'][ $name ] ) ) {
+			if ( ! isset( $_POST['fw'][ $name ] ) ) {
 				continue;
 			}
 			$options   = Validator::option_values( $field ) ?? [];
 			$multiline = 'textarea' === (string) $field['type'];
 
-			if ( is_array( $_POST['bf'][ $name ] ) ) {
+			if ( is_array( $_POST['fw'][ $name ] ) ) {
 				$list = [];
-				$keys = array_keys( map_deep( wp_unslash( $_POST['bf'][ $name ] ), 'absint' ) ); // Structure only.
+				$keys = array_keys( map_deep( wp_unslash( $_POST['fw'][ $name ] ), 'absint' ) ); // Structure only.
 				foreach ( array_slice( $keys, 0, Validator::MAX_LIST ) as $key ) {
-					if ( ! isset( $_POST['bf'][ $name ][ $key ] ) || ! is_string( $_POST['bf'][ $name ][ $key ] ) ) {
+					if ( ! isset( $_POST['fw'][ $name ][ $key ] ) || ! is_string( $_POST['fw'][ $name ][ $key ] ) ) {
 						continue;
 					}
-					$item = sanitize_text_field( wp_unslash( $_POST['bf'][ $name ][ $key ] ) );
+					$item = sanitize_text_field( wp_unslash( $_POST['fw'][ $name ][ $key ] ) );
 					foreach ( $options as $option ) {
-						if ( in_array( $option, (array) wp_unslash( $_POST['bf'][ $name ][ $key ] ), true ) ) {
+						if ( in_array( $option, (array) wp_unslash( $_POST['fw'][ $name ][ $key ] ), true ) ) {
 							$item = $option;
 							break;
 						}
 					}
 					$list[] = $item;
 				}
-				$bf[ $name ] = $list;
+				$fw[ $name ] = $list;
 				continue;
 			}
 
-			if ( ! is_string( $_POST['bf'][ $name ] ) ) {
+			if ( ! is_string( $_POST['fw'][ $name ] ) ) {
 				continue;
 			}
-			$value = $multiline ? sanitize_textarea_field( wp_unslash( $_POST['bf'][ $name ] ) ) : sanitize_text_field( wp_unslash( $_POST['bf'][ $name ] ) );
+			$value = $multiline ? sanitize_textarea_field( wp_unslash( $_POST['fw'][ $name ] ) ) : sanitize_text_field( wp_unslash( $_POST['fw'][ $name ] ) );
 			foreach ( $options as $option ) {
-				if ( in_array( $option, (array) wp_unslash( $_POST['bf'][ $name ] ), true ) ) {
+				if ( in_array( $option, (array) wp_unslash( $_POST['fw'][ $name ] ), true ) ) {
 					$value = $option;
 					break;
 				}
 			}
-			$bf[ $name ] = $value;
+			$fw[ $name ] = $value;
 		}
 		// phpcs:enable
-		return $bf;
+		return $fw;
 	}
 
 	/**
@@ -244,11 +244,11 @@ class Nojs_Handler {
 	private static function refuse( Submission_Result $refused ) {
 		nocache_headers();
 		if ( Submission_Result::RATE_LIMITED === $refused->status ) {
-			$message = __( 'Too many requests. Please wait a minute and try again.', 'blockforms' );
+			$message = __( 'Too many requests. Please wait a minute and try again.', 'formwright' );
 		} elseif ( Submission_Result::CLOSED === $refused->status ) {
-			$message = __( 'This form is not accepting submissions.', 'blockforms' );
+			$message = __( 'This form is not accepting submissions.', 'formwright' );
 		} else {
-			$message = __( 'Your request could not be processed.', 'blockforms' );
+			$message = __( 'Your request could not be processed.', 'formwright' );
 		}
 		wp_die( esc_html( $message ), '', [ 'response' => (int) $refused->http ] );
 	}
@@ -284,17 +284,17 @@ class Nojs_Handler {
 				break;
 
 			case Submission_Result::EXPIRED:
-				$state['notice']      = __( 'Please submit again.', 'blockforms' );
+				$state['notice']      = __( 'Please submit again.', 'formwright' );
 				$state['notice_type'] = 'info';
 				break;
 
 			case Submission_Result::RATE_LIMITED:
-				$state['notice']      = __( 'Too many submissions. Please wait a minute and try again.', 'blockforms' );
+				$state['notice']      = __( 'Too many submissions. Please wait a minute and try again.', 'formwright' );
 				$state['notice_type'] = 'error';
 				break;
 
 			default:
-				$state['notice']      = __( 'This form is not accepting submissions.', 'blockforms' );
+				$state['notice']      = __( 'This form is not accepting submissions.', 'formwright' );
 				$state['notice_type'] = 'error';
 		}
 
@@ -316,7 +316,7 @@ class Nojs_Handler {
 	/**
 	 * Read a stored result (once) and prepare the page.
 	 *
-	 * @param mixed $key The bf_result query value.
+	 * @param mixed $key The fw_result query value.
 	 * @return void
 	 */
 	private static function show_result( $key ) {
@@ -393,14 +393,14 @@ class Nojs_Handler {
 				);
 			}
 		}
-		wp_safe_redirect( $url, 303, 'BlockForms' );
+		wp_safe_redirect( $url, 303, 'Formwright' );
 		exit;
 	}
 
 	/**
 	 * Absolute URL of the current request on this site.
 	 *
-	 * @param bool $without_result Whether to remove an existing bf_result argument.
+	 * @param bool $without_result Whether to remove an existing fw_result argument.
 	 * @return string
 	 */
 	private static function request_url( $without_result ) {

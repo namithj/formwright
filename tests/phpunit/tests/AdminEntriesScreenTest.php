@@ -2,15 +2,15 @@
 /**
  * Tests for the Entries screen: the list table, the single-entry screen and the actions.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-require_once dirname( __DIR__ ) . '/includes/class-bf-admin-test-case.php';
+require_once dirname( __DIR__ ) . '/includes/class-fw-admin-test-case.php';
 
-use BlockForms\Database;
-use BlockForms\Entries_Repository;
-use BlockForms\Entries_Screen;
-use BlockForms\Entry_Presenter;
+use Formwright\Database;
+use Formwright\Entries_Repository;
+use Formwright\Entries_Screen;
+use Formwright\Entry_Presenter;
 
 /**
  * Class AdminEntriesScreenTest
@@ -18,7 +18,7 @@ use BlockForms\Entry_Presenter;
  * @group admin
  * @group security
  */
-class AdminEntriesScreenTest extends BF_Admin_Test_Case {
+class AdminEntriesScreenTest extends FW_Admin_Test_Case {
 
 	/**
 	 * The nasty corpus of config 05.
@@ -62,12 +62,12 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 	 * @return string The page.
 	 */
 	private function screen( array $get = [] ) {
-		$get      = array_merge( [ 'page' => 'blockforms' ], $get );
+		$get      = array_merge( [ 'page' => 'formwright' ], $get );
 		$_GET     = $get;
 		$_REQUEST = $get;
 		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The hook suffix of the screen being shown.
-		$GLOBALS['hook_suffix'] = 'toplevel_page_blockforms';
-		set_current_screen( 'toplevel_page_blockforms' );
+		$GLOBALS['hook_suffix'] = 'toplevel_page_formwright';
+		set_current_screen( 'toplevel_page_formwright' );
 		Entries_Screen::load();
 		ob_start();
 		Entries_Screen::render();
@@ -81,7 +81,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 	 * @param int             $id     Entry ID.
 	 * @param array           $extra  More query arguments.
 	 * @param string|bool|int $nonce  true: a good nonce; a string: that value; false: none.
-	 * @return BF_Test_Redirect|BF_Test_Die
+	 * @return FW_Test_Redirect|FW_Test_Die
 	 */
 	private function act( $action, $id, array $extra = [], $nonce = true ) {
 		$get = array_merge(
@@ -92,15 +92,15 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 			$extra
 		);
 		if ( true === $nonce ) {
-			$get['_wpnonce'] = wp_create_nonce( 'blockforms-' . $action . '-entry_' . $id );
+			$get['_wpnonce'] = wp_create_nonce( 'formwright-' . $action . '-entry_' . $id );
 		} elseif ( false !== $nonce ) {
 			$get['_wpnonce'] = $nonce;
 		}
 		try {
 			$this->screen( $get );
-		} catch ( BF_Test_Redirect $exit ) {
+		} catch ( FW_Test_Redirect $exit ) {
 			return $exit;
-		} catch ( BF_Test_Die $exit ) {
+		} catch ( FW_Test_Die $exit ) {
 			return $exit;
 		}
 		$this->fail( 'The action neither redirected nor died.' );
@@ -109,10 +109,10 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 	/**
 	 * The query arguments of a redirect.
 	 *
-	 * @param BF_Test_Redirect $exit Redirect.
+	 * @param FW_Test_Redirect $exit Redirect.
 	 * @return array<string, string>
 	 */
-	private function query_of( BF_Test_Redirect $exit ) {
+	private function query_of( FW_Test_Redirect $exit ) {
 		parse_str( (string) wp_parse_url( $exit->location, PHP_URL_QUERY ), $query );
 		return $query;
 	}
@@ -295,7 +295,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 		$row = $this->row_html( $html, $starred );
 		$this->assertStringContainsString( 'dashicons-star-filled', $row );
 		$this->assertStringContainsString( '<span class="screen-reader-text">Starred</span>', $row );
-		$this->assertStringNotContainsString( 'blockforms-star', $this->row_html( $html, $read ) );
+		$this->assertStringNotContainsString( 'formwright-star', $this->row_html( $html, $read ) );
 		$this->assertStringContainsString( '<a class="row-title" href="' . esc_url( Entries_Screen::view_url( $unread ) ) . '">Una Unread · ada@example.com</a>', $this->row_html( $html, $unread ) );
 	}
 
@@ -338,7 +338,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 		$this->assertSame( [ 'view', 'untrash', 'delete' ], $actions( $this->screen( [ 'status' => 'trash' ] ), $trash ) );
 
 		// View only: no action link carries a nonce.
-		$this->map_caps( [ 'blockforms_view_entries' => 'edit_posts' ] );
+		$this->map_caps( [ 'formwright_view_entries' => 'edit_posts' ] );
 		$this->be_role( 'contributor' );
 		$view_only = $this->screen();
 		$this->assertSame( [ 'view' ], $actions( $view_only, $new ) );
@@ -347,9 +347,9 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 		// Edit but not delete: the Trash view offers Restore only.
 		$this->map_caps(
 			[
-				'blockforms_view_entries'   => 'edit_posts',
-				'blockforms_edit_entries'   => 'edit_posts',
-				'blockforms_delete_entries' => 'do_not_allow',
+				'formwright_view_entries'   => 'edit_posts',
+				'formwright_edit_entries'   => 'edit_posts',
+				'formwright_delete_entries' => 'do_not_allow',
 			]
 		);
 		$this->assertSame( [ 'view', 'untrash' ], $actions( $this->screen( [ 'status' => 'trash' ] ), $trash ) );
@@ -379,12 +379,12 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 			Entries_Repository::update( $id, [ 'starred' => $star_before ] );
 			$this->be_admin();
 
-			$_SERVER['HTTP_REFERER'] = admin_url( 'admin.php?page=blockforms&status=read&paged=2&junk=1' );
+			$_SERVER['HTTP_REFERER'] = admin_url( 'admin.php?page=formwright&status=read&paged=2&junk=1' );
 			$exit                    = $this->act( $action, $id );
-			$this->assertInstanceOf( BF_Test_Redirect::class, $exit, $action );
+			$this->assertInstanceOf( FW_Test_Redirect::class, $exit, $action );
 			$this->assertSame( 302, $exit->status );
 			$query = $this->query_of( $exit );
-			$this->assertSame( 'blockforms', $query['page'], $action );
+			$this->assertSame( 'formwright', $query['page'], $action );
 			$this->assertSame( $action, $query['message'], $action );
 			$this->assertSame( 'read', $query['status'], 'The view the user came from is kept: ' . $action );
 			$this->assertSame( '2', $query['paged'] );
@@ -432,9 +432,9 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 		$other = $this->add_entry();
 		$this->be_admin();
 
-		foreach ( [ false, 'badbadbad1', wp_create_nonce( 'blockforms-trash-entry_' . $other ), wp_create_nonce( 'blockforms-star-entry_' . $id ) ] as $nonce ) {
+		foreach ( [ false, 'badbadbad1', wp_create_nonce( 'formwright-trash-entry_' . $other ), wp_create_nonce( 'formwright-star-entry_' . $id ) ] as $nonce ) {
 			$exit = $this->act( 'trash', $id, [], $nonce );
-			$this->assertInstanceOf( BF_Test_Die::class, $exit );
+			$this->assertInstanceOf( FW_Test_Die::class, $exit );
 			$this->assertSame( 403, $exit->status );
 			$this->assertSame( 'new', $this->status( $id ) );
 		}
@@ -452,17 +452,17 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 		$this->be_role( 'subscriber' );
 		foreach ( [ 'read', 'star', 'trash', 'untrash', 'delete' ] as $action ) {
 			$exit = $this->act( $action, $id );
-			$this->assertInstanceOf( BF_Test_Die::class, $exit, $action );
+			$this->assertInstanceOf( FW_Test_Die::class, $exit, $action );
 			$this->assertSame( 403, $exit->status, $action );
 		}
 		$this->assertSame( 'trash', $this->status( $id ) );
 
 		// A role that may edit but not delete.
-		$this->map_caps( [ 'blockforms_delete_entries' => 'do_not_allow' ] );
+		$this->map_caps( [ 'formwright_delete_entries' => 'do_not_allow' ] );
 		$this->be_admin();
-		$this->assertInstanceOf( BF_Test_Die::class, $this->act( 'delete', $id ) );
+		$this->assertInstanceOf( FW_Test_Die::class, $this->act( 'delete', $id ) );
 		$this->assertNotNull( Entries_Repository::get( $id ) );
-		$this->assertInstanceOf( BF_Test_Redirect::class, $this->act( 'untrash', $id ) );
+		$this->assertInstanceOf( FW_Test_Redirect::class, $this->act( 'untrash', $id ) );
 	}
 
 	/**
@@ -473,7 +473,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 	public function test_action_on_a_missing_entry() {
 		$this->be_admin();
 		$exit = $this->act( 'trash', 987654 );
-		$this->assertInstanceOf( BF_Test_Die::class, $exit );
+		$this->assertInstanceOf( FW_Test_Die::class, $exit );
 		$this->assertSame( 404, $exit->status );
 	}
 
@@ -489,22 +489,22 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 		$exit  = $this->act( 'trash', $id );
 		$query = $this->query_of( $exit );
 		$this->assertSame( 'trash', $query['message'] );
-		$this->assertSame( (string) $id, $query['bf_undo'] );
-		$this->assertSame( 'read', $query['bf_to'] );
+		$this->assertSame( (string) $id, $query['fw_undo'] );
+		$this->assertSame( 'read', $query['fw_to'] );
 
 		$html = $this->screen(
 			[
 				'message' => 'trash',
-				'bf_undo' => $id,
-				'bf_to'   => 'read',
+				'fw_undo' => $id,
+				'fw_to'   => 'read',
 			]
 		);
 		$this->assertStringContainsString( 'class="notice notice-success is-dismissible"', $html );
 		$this->assertStringContainsString( 'Entry moved to the Trash.', $html );
-		$this->assertMatchesRegularExpression( '/<a href="[^"]*action=untrash[^"]*bf_to=read[^"]*_wpnonce=[0-9a-f]{10}[^"]*">Undo<\/a>/', $html );
+		$this->assertMatchesRegularExpression( '/<a href="[^"]*action=untrash[^"]*fw_to=read[^"]*_wpnonce=[0-9a-f]{10}[^"]*">Undo<\/a>/', $html );
 
-		$exit = $this->act( 'untrash', $id, [ 'bf_to' => 'read' ] );
-		$this->assertInstanceOf( BF_Test_Redirect::class, $exit );
+		$exit = $this->act( 'untrash', $id, [ 'fw_to' => 'read' ] );
+		$this->assertInstanceOf( FW_Test_Redirect::class, $exit );
 		$this->assertSame( 'read', $this->status( $id ) );
 
 		$this->assertStringNotContainsString( 'notice-success', $this->screen( [ 'message' => 'nonsense' ] ) );
@@ -512,14 +512,14 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 		$this->assertStringNotContainsString( 'Undo', $this->screen( [ 'message' => 'read' ] ) );
 
 		// No Undo for a user who may not edit.
-		$this->map_caps( [ 'blockforms_view_entries' => 'edit_posts' ] );
+		$this->map_caps( [ 'formwright_view_entries' => 'edit_posts' ] );
 		$this->be_role( 'contributor' );
 		$this->assertStringNotContainsString(
 			'Undo',
 			$this->screen(
 				[
 					'message' => 'trash',
-					'bf_undo' => $id,
+					'fw_undo' => $id,
 				]
 			)
 		);
@@ -541,14 +541,14 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 				'label' => 'Full name',
 			]
 		)
-			. '<!-- wp:blockforms/submit /-->';
+			. '<!-- wp:formwright/submit /-->';
 		wp_update_post(
 			[
 				'ID'           => (int) substr( $this->source, 5 ),
 				'post_content' => $this->form_markup( $this->form_id, $inner ),
 			]
 		);
-		\BlockForms\Form_Index::flush_cache();
+		\Formwright\Form_Index::flush_cache();
 
 		$html = $this->screen(
 			[
@@ -565,8 +565,8 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 		$this->assertStringContainsString( '<a href="mailto:ada@example.com">ada@example.com</a>', $html );
 		$this->assertStringContainsString( 'Back to Entries', $html );
 		$this->assertStringContainsString( 'id="poststuff"', $html );
-		$this->assertStringContainsString( 'class="widefat striped blockforms-entry-fields"', $html );
-		$this->assertStringContainsString( 'blockforms-print', $html );
+		$this->assertStringContainsString( 'class="widefat striped formwright-entry-fields"', $html );
+		$this->assertStringContainsString( 'formwright-print', $html );
 	}
 
 	/**
@@ -588,7 +588,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 		);
 		$this->assertSame( 'new', $this->status( $id ) );
 
-		$this->map_caps( [ 'blockforms_view_entries' => 'edit_posts' ] );
+		$this->map_caps( [ 'formwright_view_entries' => 'edit_posts' ] );
 		$this->be_role( 'contributor' );
 		$this->screen(
 			[
@@ -606,7 +606,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 			]
 		);
 		$this->assertSame( 'read', $this->status( $id ) );
-		$this->assertStringContainsString( '<strong class="blockforms-entry-status">Read</strong>', $html );
+		$this->assertStringContainsString( '<strong class="formwright-entry-status">Read</strong>', $html );
 
 		// Spam and trash keep their status.
 		$spam = $this->add_entry( [], [ 'status' => 'spam' ] );
@@ -635,7 +635,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 					]
 				);
 				$this->fail( 'Expected a die.' );
-			} catch ( BF_Test_Die $die ) {
+			} catch ( FW_Test_Die $die ) {
 				$this->assertSame( 404, $die->status );
 			}
 		}
@@ -680,7 +680,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 				'post_status' => 'private',
 			]
 		);
-		$this->map_caps( [ 'blockforms_view_entries' => 'edit_posts' ] );
+		$this->map_caps( [ 'formwright_view_entries' => 'edit_posts' ] );
 		$this->be_role( 'contributor' );
 		$html = $view( $plain );
 		$this->assertStringNotContainsString( 'Sent from:', $html, 'No title or link for a post the user cannot read.' );
@@ -699,7 +699,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 		foreach ( [ '#adminmenumain', '#wpadminbar', '#wpfooter', '#postbox-container-1', '.notice' ] as $hidden ) {
 			$this->assertStringContainsString( $hidden, $print );
 		}
-		$this->assertStringNotContainsString( 'blockforms-entry-fields', substr( $print, 0, (int) strpos( $print, '{' ) ), 'The fields table is not in the hidden list.' );
+		$this->assertStringNotContainsString( 'formwright-entry-fields', substr( $print, 0, (int) strpos( $print, '{' ) ), 'The fields table is not in the hidden list.' );
 	}
 
 	/**
@@ -801,7 +801,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 			return Entries_Screen::values_html( [ 'values' => $items ] );
 		};
 
-		$this->assertSame( '<ul class="blockforms-values"><li>Red</li><li>Blue &amp; green</li></ul>', $text( [ 'Red', 'Blue & green' ] ) );
+		$this->assertSame( '<ul class="formwright-values"><li>Red</li><li>Blue &amp; green</li></ul>', $text( [ 'Red', 'Blue & green' ] ) );
 		$this->assertSame( "Line one<br />\nLine two", $text( [ "Line one\nLine two" ] ) );
 		$this->assertStringContainsString( 'No answer', $text( [] ) );
 		$this->assertStringContainsString( 'No answer', $text( [ '' ] ) );
@@ -841,7 +841,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 
 		$queries = [];
 		$spy     = static function ( $query ) use ( &$queries ) {
-			if ( false !== strpos( $query, 'blockforms_' ) ) {
+			if ( false !== strpos( $query, 'formwright_' ) ) {
 				$queries[] = $query;
 			}
 			return $query;
@@ -893,7 +893,7 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 	public function test_form_titles_for_a_deleted_form() {
 		$this->add_entry();
 		wp_delete_post( (int) substr( $this->source, 5 ), true );
-		\BlockForms\Form_Index::flush_cache();
+		\Formwright\Form_Index::flush_cache();
 		Entry_Presenter::flush();
 
 		$titles = Entry_Presenter::form_titles( [ $this->form_id, 'not-a-uuid' ] );
@@ -914,9 +914,9 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 			'email' => 'email',
 			'name'  => 'text',
 		] as $name => $type ) {
-			$fields[] = array_merge( [ 'type' => $type ], \BlockForms\Field_Types::defaults( $type ), [ 'name' => $name ] );
+			$fields[] = array_merge( [ 'type' => $type ], \Formwright\Field_Types::defaults( $type ), [ 'name' => $name ] );
 		}
-		$schema = new \BlockForms\Form_Schema(
+		$schema = new \Formwright\Form_Schema(
 			[
 				'form_id' => '5f990000-0000-4000-8000-000000000001',
 				'source'  => 'post:1',
@@ -929,6 +929,6 @@ class AdminEntriesScreenTest extends BF_Admin_Test_Case {
 			'email' => [ 'jonas@example.com' ],
 			'name'  => [ 'Jonas' ],
 		];
-		$this->assertSame( 'jonas@example.com · Jonas', \BlockForms\Entry_Presenter::summary( $schema, $values ) );
+		$this->assertSame( 'jonas@example.com · Jonas', \Formwright\Entry_Presenter::summary( $schema, $values ) );
 	}
 }

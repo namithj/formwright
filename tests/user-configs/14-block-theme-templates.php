@@ -4,12 +4,12 @@
  *
  * Raw stored data of a site, written exactly as 1.0.0 stores it. Frozen at the v1.0.0 tag.
  *
- * A block theme (bf-test-block-files: bf-test-block plus one extra template file) with forms in four places:
+ * A block theme (fw-test-block-files: fw-test-block plus one extra template file) with forms in four places:
  * a footer template part and a custom single template saved to the database (wp_template_part and wp_template
- * posts tagged with the theme), a page, and a theme-file template (templates/bf-landing.html) that was never saved
+ * posts tagged with the theme), a page, and a theme-file template (templates/fw-landing.html) that was never saved
  * to the database. The footer part replaces the theme's footer wherever the theme's templates use it.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
 return [
@@ -18,15 +18,15 @@ return [
 	'guards'        => [ 'ADR-001', 'C-3.11', 'C-2.6' ],
 	'site'          => [
 		'locale'     => 'en_US',
-		'theme'      => 'bf-test-block-files',
+		'theme'      => 'fw-test-block-files',
 		'multisite'  => false,
 		'timezone'   => 'Europe/London',
 		'permalinks' => '/%postname%/',
 	],
 	'options'       => [
-		'blockforms_email_notification_to' => 'editor@fse-site.example',
-		'blockforms_db_version'            => 1,
-		'blockforms_installed'             => [
+		'formwright_email_notification_to' => 'editor@fse-site.example',
+		'formwright_db_version'            => 1,
+		'formwright_installed'             => [
 			'version' => '1.0.0',
 			'time'    => 1795082400,
 		],
@@ -39,18 +39,18 @@ return [
 			'title'     => 'Footer',
 			'slug'      => 'footer',
 			'date'      => '2026-10-01 09:00:00',
-			'terms'     => [ 'wp_theme' => [ 'bf-test-block-files' ] ],
+			'terms'     => [ 'wp_theme' => [ 'fw-test-block-files' ] ],
 			'meta'      => [ 'origin' => 'theme' ],
-			'content'   => BF_BLOCK(
+			'content'   => FW_BLOCK(
 				'group',
 				[ 'tagName' => 'footer' ],
-				'<footer class="wp-block-group">' . BF_PARAGRAPH( 'Stay in touch.' ) . "\n\n" . BF_FORM(
+				'<footer class="wp-block-group">' . FW_PARAGRAPH( 'Stay in touch.' ) . "\n\n" . FW_FORM(
 					[
 						'formId' => '5f140001-0000-4000-8000-000000000001',
 						'title'  => 'Footer newsletter',
 					],
 					[
-						BF_FIELD(
+						FW_FIELD(
 							'email',
 							[
 								'label'        => 'Email',
@@ -72,24 +72,24 @@ return [
 			'title'     => 'Single Post',
 			'slug'      => 'single',
 			'date'      => '2026-10-01 10:00:00',
-			'terms'     => [ 'wp_theme' => [ 'bf-test-block-files' ] ],
+			'terms'     => [ 'wp_theme' => [ 'fw-test-block-files' ] ],
 			'meta'      => [ 'origin' => 'theme' ],
-			'content'   => BF_BLOCK(
+			'content'   => FW_BLOCK(
 				'template-part',
 				[
 					'slug'    => 'header',
 					'tagName' => 'header',
 				]
-			) . "\n\n" . BF_BLOCK(
+			) . "\n\n" . FW_BLOCK(
 				'group',
 				[ 'tagName' => 'main' ],
-				'<main class="wp-block-group">' . BF_BLOCK( 'post-title' ) . "\n\n" . BF_BLOCK( 'post-content' ) . "\n\n" . BF_FORM(
+				'<main class="wp-block-group">' . FW_BLOCK( 'post-title' ) . "\n\n" . FW_BLOCK( 'post-content' ) . "\n\n" . FW_FORM(
 					[
 						'formId' => '5f140002-0000-4000-8000-000000000002',
 						'title'  => 'Reader feedback',
 					],
 					[
-						BF_FIELD(
+						FW_FIELD(
 							'text',
 							[
 								'label'    => 'Your name',
@@ -97,7 +97,7 @@ return [
 								'required' => true,
 							]
 						),
-						BF_FIELD(
+						FW_FIELD(
 							'textarea',
 							[
 								'label'    => 'Feedback',
@@ -109,7 +109,7 @@ return [
 					'Send feedback',
 					'Thank you for your feedback.'
 				) . '</main>'
-			) . "\n\n" . BF_BLOCK(
+			) . "\n\n" . FW_BLOCK(
 				'template-part',
 				[
 					'slug'    => 'footer',
@@ -124,13 +124,13 @@ return [
 			'title'     => 'About',
 			'slug'      => 'about',
 			'date'      => '2026-10-02 09:00:00',
-			'content'   => BF_PARAGRAPH( 'We are a small restaurant.' ) . "\n\n" . BF_FORM(
+			'content'   => FW_PARAGRAPH( 'We are a small restaurant.' ) . "\n\n" . FW_FORM(
 				[
 					'formId' => '5f140003-0000-4000-8000-000000000003',
 					'title'  => 'Ask us',
 				],
 				[
-					BF_FIELD(
+					FW_FIELD(
 						'email',
 						[
 							'label'    => 'Email',
@@ -138,7 +138,7 @@ return [
 							'required' => true,
 						]
 					),
-					BF_FIELD(
+					FW_FIELD(
 						'textarea',
 						[
 							'label'    => 'Question',
@@ -158,15 +158,15 @@ return [
 			'title'     => 'Hello world',
 			'slug'      => 'hello-world',
 			'date'      => '2026-10-03 09:00:00',
-			'content'   => BF_PARAGRAPH( 'A post without a form of its own; its single template carries one.' ),
+			'content'   => FW_PARAGRAPH( 'A post without a form of its own; its single template carries one.' ),
 		],
 	],
 	'users'         => [ 'admin' ],
 	'renders'       => [
 		[
-			'name' => 'theme file template bf-landing',
+			'name' => 'theme file template fw-landing',
 			'type' => 'template',
-			'id'   => 'bf-landing',
+			'id'   => 'fw-landing',
 		],
 		[
 			'name' => 'theme file template part header',
@@ -187,7 +187,7 @@ return [
 			'valid'   => [ 'c14-ask' ],
 			'invalid' => [ 'c14-ask-bad' ],
 		],
-		'template:bf-test-block-files//bf-landing#1' => [
+		'template:fw-test-block-files//fw-landing#1' => [
 			'valid'   => [ 'c14-table' ],
 			'invalid' => [ 'c14-table-bad' ],
 		],

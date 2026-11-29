@@ -2,10 +2,10 @@
 /**
  * Small HTML helpers for the renderers.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

@@ -3,20 +3,20 @@
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
 <p>Opening hours: every day, 9 to 5.</p>
 </div>
-<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow"><form class="blockforms-form blockforms-form--labels-top wp-block-blockforms-form" method="post" data-wp-interactive="blockforms" data-wp-context="{&quot;formId&quot;:&quot;5f150003-0000-4000-8000-000000000003&quot;,&quot;source&quot;:&quot;post:columns&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="blockforms-errors-summary" tabindex="-1" hidden></div>
-<div class="blockforms-field blockforms-field--text blockforms-field--required blockforms-w-100 wp-block-blockforms-field-text"><label class="blockforms-label" for="bf-5f150003-name-1">Name<span class="blockforms-required" aria-hidden="true">*</span><span class="blockforms-sr-only"> (required)</span></label><input class="blockforms-input" type="text" id="bf-5f150003-name-1" name="bf[name]" autocomplete="name" required aria-required="true" aria-describedby="bf-5f150003-name-1-error"><p class="blockforms-error" id="bf-5f150003-name-1-error" hidden></p></div>
-<div class="blockforms-field blockforms-field--date blockforms-w-100 wp-block-blockforms-field-date"><label class="blockforms-label" for="bf-5f150003-day-1">Day</label><input class="blockforms-input" type="date" id="bf-5f150003-day-1" name="bf[day]" min="2026-11-20" aria-describedby="bf-5f150003-day-1-error"><p class="blockforms-error" id="bf-5f150003-day-1-error" hidden></p></div>
-<div class="blockforms-submit wp-block-blockforms-submit"><button type="submit" class="blockforms-submit__button wp-element-button">Book</button></div>
-<input type="hidden" name="_bf_form" value="5f150003-0000-4000-8000-000000000003"><input type="hidden" name="_bf_source" value="post:columns"><input type="hidden" name="_bf_v" value="{VERSION}"><input type="hidden" name="_bf_token" value="{TOKEN}"><input type="hidden" name="_bf_t" value="{T}"><input type="hidden" name="_bf_i" value="1"><div class="blockforms-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_bf_hp" value="" tabindex="-1" autocomplete="off"></label></div></form></div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow"><form class="formwright-form formwright-form--labels-top wp-block-formwright-form" method="post" data-wp-interactive="formwright" data-wp-context="{&quot;formId&quot;:&quot;5f150003-0000-4000-8000-000000000003&quot;,&quot;source&quot;:&quot;post:columns&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="formwright-errors-summary" tabindex="-1" hidden></div>
+<div class="formwright-field formwright-field--text formwright-field--required formwright-w-100 wp-block-formwright-field-text"><label class="formwright-label" for="fw-5f150003-name-1">Name<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="text" id="fw-5f150003-name-1" name="fw[name]" autocomplete="name" required aria-required="true" aria-describedby="fw-5f150003-name-1-error"><p class="formwright-error" id="fw-5f150003-name-1-error" hidden></p></div>
+<div class="formwright-field formwright-field--date formwright-w-100 wp-block-formwright-field-date"><label class="formwright-label" for="fw-5f150003-day-1">Day</label><input class="formwright-input" type="date" id="fw-5f150003-day-1" name="fw[day]" min="2026-11-20" aria-describedby="fw-5f150003-day-1-error"><p class="formwright-error" id="fw-5f150003-day-1-error" hidden></p></div>
+<div class="formwright-submit wp-block-formwright-submit"><button type="submit" class="formwright-submit__button wp-element-button">Book</button></div>
+<input type="hidden" name="_fw_form" value="5f150003-0000-4000-8000-000000000003"><input type="hidden" name="_fw_source" value="post:columns"><input type="hidden" name="_fw_v" value="{VERSION}"><input type="hidden" name="_fw_token" value="{TOKEN}"><input type="hidden" name="_fw_t" value="{T}"><input type="hidden" name="_fw_i" value="1"><div class="formwright-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_fw_hp" value="" tabindex="-1" autocomplete="off"></label></div></form></div>
 </div>
--- assets: style blockforms-form, module @blockforms/view
+-- assets: style formwright-form, module @formwright/view
 -- client state --
 {
     "state": {
-        "blockforms": {
+        "formwright": {
             "restUrl": "http://example.org/wp-json/",
-            "submitUrl": "http://example.org/wp-json/blockforms/v1/submit",
-            "tokenUrl": "http://example.org/wp-json/blockforms/v1/token",
+            "submitUrl": "http://example.org/wp-json/formwright/v1/submit",
+            "tokenUrl": "http://example.org/wp-json/formwright/v1/token",
             "ajaxUrl": "http://example.org/wp-admin/admin-ajax.php",
             "messages": {
                 "required": "This field is required.",
@@ -52,19 +52,19 @@
 
 == featured (post) ==
 <p>Tell us who you are and we will keep you posted.</p>
-<form class="blockforms-form blockforms-form--labels-top wp-block-blockforms-form" method="post" data-wp-interactive="blockforms" data-wp-context="{&quot;formId&quot;:&quot;5f150004-0000-4000-8000-000000000004&quot;,&quot;source&quot;:&quot;post:featured&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="blockforms-errors-summary" tabindex="-1" hidden></div>
-<div class="blockforms-field blockforms-field--text blockforms-field--required blockforms-w-100 wp-block-blockforms-field-text"><label class="blockforms-label" for="bf-5f150004-name-1">Name<span class="blockforms-required" aria-hidden="true">*</span><span class="blockforms-sr-only"> (required)</span></label><input class="blockforms-input" type="text" id="bf-5f150004-name-1" name="bf[name]" autocomplete="name" required aria-required="true" aria-describedby="bf-5f150004-name-1-error"><p class="blockforms-error" id="bf-5f150004-name-1-error" hidden></p></div>
-<div class="blockforms-field blockforms-field--email blockforms-field--required blockforms-w-100 wp-block-blockforms-field-email"><label class="blockforms-label" for="bf-5f150004-email-1">Email<span class="blockforms-required" aria-hidden="true">*</span><span class="blockforms-sr-only"> (required)</span></label><input class="blockforms-input" type="email" id="bf-5f150004-email-1" name="bf[email]" required aria-required="true" aria-describedby="bf-5f150004-email-1-error"><p class="blockforms-error" id="bf-5f150004-email-1-error" hidden></p></div>
-<div class="blockforms-submit wp-block-blockforms-submit"><button type="submit" class="blockforms-submit__button wp-element-button">Join the club</button></div>
-<input type="hidden" name="_bf_form" value="5f150004-0000-4000-8000-000000000004"><input type="hidden" name="_bf_source" value="post:featured"><input type="hidden" name="_bf_v" value="{VERSION}"><input type="hidden" name="_bf_token" value="{TOKEN}"><input type="hidden" name="_bf_t" value="{T}"><input type="hidden" name="_bf_i" value="1"><div class="blockforms-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_bf_hp" value="" tabindex="-1" autocomplete="off"></label></div></form>
--- assets: style blockforms-form, module @blockforms/view
+<form class="formwright-form formwright-form--labels-top wp-block-formwright-form" method="post" data-wp-interactive="formwright" data-wp-context="{&quot;formId&quot;:&quot;5f150004-0000-4000-8000-000000000004&quot;,&quot;source&quot;:&quot;post:featured&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="formwright-errors-summary" tabindex="-1" hidden></div>
+<div class="formwright-field formwright-field--text formwright-field--required formwright-w-100 wp-block-formwright-field-text"><label class="formwright-label" for="fw-5f150004-name-1">Name<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="text" id="fw-5f150004-name-1" name="fw[name]" autocomplete="name" required aria-required="true" aria-describedby="fw-5f150004-name-1-error"><p class="formwright-error" id="fw-5f150004-name-1-error" hidden></p></div>
+<div class="formwright-field formwright-field--email formwright-field--required formwright-w-100 wp-block-formwright-field-email"><label class="formwright-label" for="fw-5f150004-email-1">Email<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="email" id="fw-5f150004-email-1" name="fw[email]" required aria-required="true" aria-describedby="fw-5f150004-email-1-error"><p class="formwright-error" id="fw-5f150004-email-1-error" hidden></p></div>
+<div class="formwright-submit wp-block-formwright-submit"><button type="submit" class="formwright-submit__button wp-element-button">Join the club</button></div>
+<input type="hidden" name="_fw_form" value="5f150004-0000-4000-8000-000000000004"><input type="hidden" name="_fw_source" value="post:featured"><input type="hidden" name="_fw_v" value="{VERSION}"><input type="hidden" name="_fw_token" value="{TOKEN}"><input type="hidden" name="_fw_t" value="{T}"><input type="hidden" name="_fw_i" value="1"><div class="formwright-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_fw_hp" value="" tabindex="-1" autocomplete="off"></label></div></form>
+-- assets: style formwright-form, module @formwright/view
 -- client state --
 {
     "state": {
-        "blockforms": {
+        "formwright": {
             "restUrl": "http://example.org/wp-json/",
-            "submitUrl": "http://example.org/wp-json/blockforms/v1/submit",
-            "tokenUrl": "http://example.org/wp-json/blockforms/v1/token",
+            "submitUrl": "http://example.org/wp-json/formwright/v1/submit",
+            "tokenUrl": "http://example.org/wp-json/formwright/v1/token",
             "ajaxUrl": "http://example.org/wp-admin/admin-ajax.php",
             "messages": {
                 "required": "This field is required.",
@@ -100,21 +100,21 @@
 
 == plain (post) ==
 <p>A post with no form.</p>
--- assets: style blockforms-form
+-- assets: style formwright-form
 
-== sidebar bf-sidebar (rendered: widget_area) ==
-<section id="block-2" class="widget widget_block"><form class="blockforms-form blockforms-form--labels-top wp-block-blockforms-form" method="post" data-wp-interactive="blockforms" data-wp-context="{&quot;formId&quot;:&quot;5f150001-0000-4000-8000-000000000001&quot;,&quot;source&quot;:&quot;widget:block-2&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="blockforms-errors-summary" tabindex="-1" hidden></div>
-<div class="blockforms-field blockforms-field--email blockforms-field--required blockforms-w-100 wp-block-blockforms-field-email"><label class="blockforms-label" for="bf-5f150001-email-1">Email<span class="blockforms-required" aria-hidden="true">*</span><span class="blockforms-sr-only"> (required)</span></label><input class="blockforms-input" type="email" id="bf-5f150001-email-1" name="bf[email]" autocomplete="email" required aria-required="true" aria-describedby="bf-5f150001-email-1-error"><p class="blockforms-error" id="bf-5f150001-email-1-error" hidden></p></div>
-<div class="blockforms-submit wp-block-blockforms-submit"><button type="submit" class="blockforms-submit__button wp-element-button">Join</button></div>
-<input type="hidden" name="_bf_form" value="5f150001-0000-4000-8000-000000000001"><input type="hidden" name="_bf_source" value="widget:block-2"><input type="hidden" name="_bf_v" value="{VERSION}"><input type="hidden" name="_bf_token" value="{TOKEN}"><input type="hidden" name="_bf_t" value="{T}"><input type="hidden" name="_bf_i" value="1"><div class="blockforms-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_bf_hp" value="" tabindex="-1" autocomplete="off"></label></div></form></section>
--- assets: style blockforms-form, module @blockforms/view
+== sidebar fw-sidebar (rendered: widget_area) ==
+<section id="block-2" class="widget widget_block"><form class="formwright-form formwright-form--labels-top wp-block-formwright-form" method="post" data-wp-interactive="formwright" data-wp-context="{&quot;formId&quot;:&quot;5f150001-0000-4000-8000-000000000001&quot;,&quot;source&quot;:&quot;widget:block-2&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="formwright-errors-summary" tabindex="-1" hidden></div>
+<div class="formwright-field formwright-field--email formwright-field--required formwright-w-100 wp-block-formwright-field-email"><label class="formwright-label" for="fw-5f150001-email-1">Email<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="email" id="fw-5f150001-email-1" name="fw[email]" autocomplete="email" required aria-required="true" aria-describedby="fw-5f150001-email-1-error"><p class="formwright-error" id="fw-5f150001-email-1-error" hidden></p></div>
+<div class="formwright-submit wp-block-formwright-submit"><button type="submit" class="formwright-submit__button wp-element-button">Join</button></div>
+<input type="hidden" name="_fw_form" value="5f150001-0000-4000-8000-000000000001"><input type="hidden" name="_fw_source" value="widget:block-2"><input type="hidden" name="_fw_v" value="{VERSION}"><input type="hidden" name="_fw_token" value="{TOKEN}"><input type="hidden" name="_fw_t" value="{T}"><input type="hidden" name="_fw_i" value="1"><div class="formwright-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_fw_hp" value="" tabindex="-1" autocomplete="off"></label></div></form></section>
+-- assets: style formwright-form, module @formwright/view
 -- client state --
 {
     "state": {
-        "blockforms": {
+        "formwright": {
             "restUrl": "http://example.org/wp-json/",
-            "submitUrl": "http://example.org/wp-json/blockforms/v1/submit",
-            "tokenUrl": "http://example.org/wp-json/blockforms/v1/token",
+            "submitUrl": "http://example.org/wp-json/formwright/v1/submit",
+            "tokenUrl": "http://example.org/wp-json/formwright/v1/token",
             "ajaxUrl": "http://example.org/wp-admin/admin-ajax.php",
             "messages": {
                 "required": "This field is required.",
@@ -150,20 +150,20 @@
 
 == blog index (rendered: blog_index) ==
 <p>Tell us who you are and we will keep you posted.</p>
-<form class="blockforms-form blockforms-form--labels-top wp-block-blockforms-form" method="post" data-wp-interactive="blockforms" data-wp-context="{&quot;formId&quot;:&quot;5f150004-0000-4000-8000-000000000004&quot;,&quot;source&quot;:&quot;post:featured&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="blockforms-errors-summary" tabindex="-1" hidden></div>
-<div class="blockforms-field blockforms-field--text blockforms-field--required blockforms-w-100 wp-block-blockforms-field-text"><label class="blockforms-label" for="bf-5f150004-name-1">Name<span class="blockforms-required" aria-hidden="true">*</span><span class="blockforms-sr-only"> (required)</span></label><input class="blockforms-input" type="text" id="bf-5f150004-name-1" name="bf[name]" autocomplete="name" required aria-required="true" aria-describedby="bf-5f150004-name-1-error"><p class="blockforms-error" id="bf-5f150004-name-1-error" hidden></p></div>
-<div class="blockforms-field blockforms-field--email blockforms-field--required blockforms-w-100 wp-block-blockforms-field-email"><label class="blockforms-label" for="bf-5f150004-email-1">Email<span class="blockforms-required" aria-hidden="true">*</span><span class="blockforms-sr-only"> (required)</span></label><input class="blockforms-input" type="email" id="bf-5f150004-email-1" name="bf[email]" required aria-required="true" aria-describedby="bf-5f150004-email-1-error"><p class="blockforms-error" id="bf-5f150004-email-1-error" hidden></p></div>
-<div class="blockforms-submit wp-block-blockforms-submit"><button type="submit" class="blockforms-submit__button wp-element-button">Join the club</button></div>
-<input type="hidden" name="_bf_form" value="5f150004-0000-4000-8000-000000000004"><input type="hidden" name="_bf_source" value="post:featured"><input type="hidden" name="_bf_v" value="{VERSION}"><input type="hidden" name="_bf_token" value="{TOKEN}"><input type="hidden" name="_bf_t" value="{T}"><input type="hidden" name="_bf_i" value="1"><div class="blockforms-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_bf_hp" value="" tabindex="-1" autocomplete="off"></label></div></form>
+<form class="formwright-form formwright-form--labels-top wp-block-formwright-form" method="post" data-wp-interactive="formwright" data-wp-context="{&quot;formId&quot;:&quot;5f150004-0000-4000-8000-000000000004&quot;,&quot;source&quot;:&quot;post:featured&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="formwright-errors-summary" tabindex="-1" hidden></div>
+<div class="formwright-field formwright-field--text formwright-field--required formwright-w-100 wp-block-formwright-field-text"><label class="formwright-label" for="fw-5f150004-name-1">Name<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="text" id="fw-5f150004-name-1" name="fw[name]" autocomplete="name" required aria-required="true" aria-describedby="fw-5f150004-name-1-error"><p class="formwright-error" id="fw-5f150004-name-1-error" hidden></p></div>
+<div class="formwright-field formwright-field--email formwright-field--required formwright-w-100 wp-block-formwright-field-email"><label class="formwright-label" for="fw-5f150004-email-1">Email<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="email" id="fw-5f150004-email-1" name="fw[email]" required aria-required="true" aria-describedby="fw-5f150004-email-1-error"><p class="formwright-error" id="fw-5f150004-email-1-error" hidden></p></div>
+<div class="formwright-submit wp-block-formwright-submit"><button type="submit" class="formwright-submit__button wp-element-button">Join the club</button></div>
+<input type="hidden" name="_fw_form" value="5f150004-0000-4000-8000-000000000004"><input type="hidden" name="_fw_source" value="post:featured"><input type="hidden" name="_fw_v" value="{VERSION}"><input type="hidden" name="_fw_token" value="{TOKEN}"><input type="hidden" name="_fw_t" value="{T}"><input type="hidden" name="_fw_i" value="1"><div class="formwright-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_fw_hp" value="" tabindex="-1" autocomplete="off"></label></div></form>
 <p>A post with no form.</p>
--- assets: style blockforms-form, module @blockforms/view
+-- assets: style formwright-form, module @formwright/view
 -- client state --
 {
     "state": {
-        "blockforms": {
+        "formwright": {
             "restUrl": "http://example.org/wp-json/",
-            "submitUrl": "http://example.org/wp-json/blockforms/v1/submit",
-            "tokenUrl": "http://example.org/wp-json/blockforms/v1/token",
+            "submitUrl": "http://example.org/wp-json/formwright/v1/submit",
+            "tokenUrl": "http://example.org/wp-json/formwright/v1/token",
             "ajaxUrl": "http://example.org/wp-admin/admin-ajax.php",
             "messages": {
                 "required": "This field is required.",

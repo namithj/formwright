@@ -1,20 +1,20 @@
 <?php
 /**
- * Tests for BlockForms\Database.
+ * Tests for Formwright\Database.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-require_once dirname( __DIR__ ) . '/includes/class-bf-storage-test-case.php';
+require_once dirname( __DIR__ ) . '/includes/class-fw-storage-test-case.php';
 
-use BlockForms\Database;
+use Formwright\Database;
 
 /**
  * Class DatabaseTest
  *
  * @group database
  */
-class DatabaseTest extends BF_Storage_Test_Case {
+class DatabaseTest extends FW_Storage_Test_Case {
 
 	/**
 	 * Column => "type NULL|NOT NULL", per table: ADR-003.
@@ -123,7 +123,7 @@ class DatabaseTest extends BF_Storage_Test_Case {
 	public function test_table_names() {
 		global $wpdb;
 
-		$this->assertSame( $wpdb->prefix . 'blockforms_entries', Database::table( 'entries' ) );
+		$this->assertSame( $wpdb->prefix . 'formwright_entries', Database::table( 'entries' ) );
 		$this->assertSame(
 			[ 'forms', 'schemas', 'entries', 'entry_values', 'entry_meta', 'log' ],
 			Database::TABLES
@@ -132,9 +132,9 @@ class DatabaseTest extends BF_Storage_Test_Case {
 		$tables = Database::tables();
 		$this->assertCount( 6, $tables );
 		foreach ( $tables as $table ) {
-			$this->assertStringStartsWith( $wpdb->prefix . 'blockforms_', $table );
+			$this->assertStringStartsWith( $wpdb->prefix . 'formwright_', $table );
 		}
-		$this->assertSame( $wpdb->get_blog_prefix( 1 ) . 'blockforms_log', Database::tables( 1 )[5] );
+		$this->assertSame( $wpdb->get_blog_prefix( 1 ) . 'formwright_log', Database::tables( 1 )[5] );
 	}
 
 	/**

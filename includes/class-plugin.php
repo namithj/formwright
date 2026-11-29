@@ -2,10 +2,10 @@
 /**
  * Plugin service wiring.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-namespace BlockForms;
+namespace Formwright;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -96,10 +96,10 @@ class Plugin {
 	 */
 	public function block_configs() {
 		/**
-		 * Filters BlockForms' internal block configuration (not a public extension point).
+		 * Filters Formwright' internal block configuration (not a public extension point).
 		 *
 		 * @param array<string, mixed> $config Block builder configuration array.
 		 */
-		return (array) apply_filters( 'blockforms_block_configs', Block_Configs::all() );
+		return (array) apply_filters( 'formwright_block_configs', Block_Configs::all() );
 	}
 }

@@ -5,16 +5,16 @@ require_once dirname( __DIR__, 2 ) . '/user-configs/fixtures/blocks.php';
 /**
  * The block-markup builders of the user configs write what the hand-written fixtures contain.
  */
-class BlockForms_User_Config_Builder_Test extends WP_UnitTestCase {
+class Formwright_User_Config_Builder_Test extends WP_UnitTestCase {
 
 	public function test_builder_reproduces_the_hand_written_minimal_contact_form() {
-		$built = BF_FORM(
+		$built = FW_FORM(
 			[
 				'formId' => '5f020001-0000-4000-8000-000000000001',
 				'title'  => 'Contact us',
 			],
 			[
-				BF_FIELD(
+				FW_FIELD(
 					'text',
 					[
 						'label'        => 'Your name',
@@ -23,7 +23,7 @@ class BlockForms_User_Config_Builder_Test extends WP_UnitTestCase {
 						'autocomplete' => 'name',
 					]
 				),
-				BF_FIELD(
+				FW_FIELD(
 					'email',
 					[
 						'label'        => 'Email',
@@ -32,7 +32,7 @@ class BlockForms_User_Config_Builder_Test extends WP_UnitTestCase {
 						'autocomplete' => 'email',
 					]
 				),
-				BF_FIELD(
+				FW_FIELD(
 					'textarea',
 					[
 						'label'    => 'How can we help?',
@@ -44,13 +44,13 @@ class BlockForms_User_Config_Builder_Test extends WP_UnitTestCase {
 			'Send message',
 			'Thank you. We reply within one working day.'
 		);
-		$this->assertSame( BF_FX( 'form-minimal-contact' ), $built );
+		$this->assertSame( FW_FX( 'form-minimal-contact' ), $built );
 	}
 
 	public function test_attributes_are_escaped_the_way_the_editor_escapes_them() {
 		$expected = <<<'HTML'
-<!-- wp:blockforms/field-text {"label":"a \u003cb\u003e \u0026 \u0022q\u0022 \u002d\u002d"} /-->
+<!-- wp:formwright/field-text {"label":"a \u003cb\u003e \u0026 \u0022q\u0022 \u002d\u002d"} /-->
 HTML;
-		$this->assertSame( $expected, BF_FIELD( 'text', [ 'label' => 'a <b> & "q" --' ] ) );
+		$this->assertSame( $expected, FW_FIELD( 'text', [ 'label' => 'a <b> & "q" --' ] ) );
 	}
 }

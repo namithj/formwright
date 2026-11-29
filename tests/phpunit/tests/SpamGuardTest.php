@@ -1,20 +1,20 @@
 <?php
 /**
- * Tests for BlockForms\Spam_Guard.
+ * Tests for Formwright\Spam_Guard.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-require_once dirname( __DIR__ ) . '/includes/class-bf-storage-test-case.php';
+require_once dirname( __DIR__ ) . '/includes/class-fw-storage-test-case.php';
 
-use BlockForms\Clock;
-use BlockForms\Field_Types;
-use BlockForms\Form_Schema;
-use BlockForms\Render_Token;
-use BlockForms\Settings;
-use BlockForms\Spam_Guard;
-use BlockForms\Submission_Context;
-use BlockForms\Time_Trap;
+use Formwright\Clock;
+use Formwright\Field_Types;
+use Formwright\Form_Schema;
+use Formwright\Render_Token;
+use Formwright\Settings;
+use Formwright\Spam_Guard;
+use Formwright\Submission_Context;
+use Formwright\Time_Trap;
 
 /**
  * Class SpamGuardTest
@@ -22,7 +22,7 @@ use BlockForms\Time_Trap;
  * @group submission
  * @group security
  */
-class SpamGuardTest extends BF_Storage_Test_Case {
+class SpamGuardTest extends FW_Storage_Test_Case {
 
 	const FORM   = '11111111-1111-4111-8111-111111111111';
 	const SOURCE = 'post:5';
@@ -269,14 +269,14 @@ class SpamGuardTest extends BF_Storage_Test_Case {
 	}
 
 	/**
-	 * The blockforms_spam_check filter.
+	 * The formwright_spam_check filter.
 	 *
 	 * @return void
 	 */
 	public function test_spam_check_filter() {
 		$seen = [];
 		add_filter(
-			'blockforms_spam_check',
+			'formwright_spam_check',
 			static function ( $verdict, $context ) use ( &$seen ) {
 				$seen[] = $context;
 				return isset( $context->values['flag'] ) ? $context->values['flag'] : $verdict;
@@ -296,9 +296,9 @@ class SpamGuardTest extends BF_Storage_Test_Case {
 		Spam_Guard::check( $this->ctx( [], 'off' ), $this->clean(), $this->token() );
 		$this->assertSame( [], $seen, 'Not asked when protection is off.' );
 
-		remove_all_filters( 'blockforms_spam_check' );
+		remove_all_filters( 'formwright_spam_check' );
 		add_filter(
-			'blockforms_spam_check',
+			'formwright_spam_check',
 			static function () {
 				return true;
 			}
@@ -313,7 +313,7 @@ class SpamGuardTest extends BF_Storage_Test_Case {
 	 */
 	public function test_protection_off() {
 		$this->set_settings( [ 'spam' => [ 'blocked_words' => 'casino' ] ] );
-		add_filter( 'blockforms_spam_check', '__return_true' );
+		add_filter( 'formwright_spam_check', '__return_true' );
 
 		$verdict = Spam_Guard::check(
 			$this->ctx( [ 'm' => 'casino' ], 'off' ),

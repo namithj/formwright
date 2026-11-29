@@ -2,11 +2,11 @@
 /**
  * Config 20 snippet: a developer's site that uses every documented v1 hook (C-8.3).
  *
- * Actions: blockforms_entry_saved, blockforms_mail_sent, blockforms_submission_complete.
- * Filters: blockforms_validate_field, blockforms_spam_check, blockforms_before_send_mail, blockforms_merge_tags,
- * blockforms_render_form, blockforms_capability_map, blockforms_client_ip, blockforms_throttle_limit.
+ * Actions: formwright_entry_saved, formwright_mail_sent, formwright_submission_complete.
+ * Filters: formwright_validate_field, formwright_spam_check, formwright_before_send_mail, formwright_merge_tags,
+ * formwright_render_form, formwright_capability_map, formwright_client_ip, formwright_throttle_limit.
  *
- * Every callback records that it ran (the global $bf_user_config_hook_log: hook => calls and the types of its arguments,
+ * Every callback records that it ran (the global $fw_user_config_hook_log: hook => calls and the types of its arguments,
  * dumped by the check "hooks"). Most do nothing else; the ones that change something do it only for values the
  * config's payloads and the check supply:
  * - validate_field rejects the value "forbidden-by-hook" in a field named "code";
@@ -14,13 +14,13 @@
  * - before_send_mail adds the header X-Power-User and a subject prefix;
  * - merge_tags adds {power:greeting};
  * - render_form adds an HTML comment after the form;
- * - client_ip answers with the X-BF-Client header when the check sets $_SERVER['HTTP_X_BF_CLIENT'];
- * - throttle_limit answers with $GLOBALS['bf_user_config_throttle'] when the check sets it.
+ * - client_ip answers with the X-FW-Client header when the check sets $_SERVER['HTTP_X_FW_CLIENT'];
+ * - throttle_limit answers with $GLOBALS['fw_user_config_throttle'] when the check sets it.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-$GLOBALS['bf_user_config_hook_log'] = [];
+$GLOBALS['fw_user_config_hook_log'] = [];
 
 /**
  * Record that a hook ran, with the types of its arguments.
@@ -28,52 +28,52 @@ $GLOBALS['bf_user_config_hook_log'] = [];
  * @param string $hook Hook name.
  * @param array  $args The arguments it received.
  */
-function bf_user_config_record_hook( $hook, array $args ) {
+function fw_user_config_record_hook( $hook, array $args ) {
 	$types = [];
 	foreach ( $args as $arg ) {
 		$types[] = is_object( $arg ) ? get_class( $arg ) : gettype( $arg );
 	}
-	if ( ! isset( $GLOBALS['bf_user_config_hook_log'][ $hook ] ) ) {
-		$GLOBALS['bf_user_config_hook_log'][ $hook ] = [
+	if ( ! isset( $GLOBALS['fw_user_config_hook_log'][ $hook ] ) ) {
+		$GLOBALS['fw_user_config_hook_log'][ $hook ] = [
 			'calls' => 0,
 			'types' => [],
 		];
 	}
-	++$GLOBALS['bf_user_config_hook_log'][ $hook ]['calls'];
-	$GLOBALS['bf_user_config_hook_log'][ $hook ]['types'][ implode( ', ', $types ) ] = true;
+	++$GLOBALS['fw_user_config_hook_log'][ $hook ]['calls'];
+	$GLOBALS['fw_user_config_hook_log'][ $hook ]['types'][ implode( ', ', $types ) ] = true;
 }
 
 add_action(
-	'blockforms_entry_saved',
+	'formwright_entry_saved',
 	static function ( $entry_id, $context ) {
-		bf_user_config_record_hook( 'blockforms_entry_saved', [ $entry_id, $context ] );
+		fw_user_config_record_hook( 'formwright_entry_saved', [ $entry_id, $context ] );
 	},
 	10,
 	2
 );
 
 add_action(
-	'blockforms_mail_sent',
+	'formwright_mail_sent',
 	static function ( $sent, $mail, $context ) {
-		bf_user_config_record_hook( 'blockforms_mail_sent', [ $sent, $mail, $context ] );
+		fw_user_config_record_hook( 'formwright_mail_sent', [ $sent, $mail, $context ] );
 	},
 	10,
 	3
 );
 
 add_action(
-	'blockforms_submission_complete',
+	'formwright_submission_complete',
 	static function ( $context, $result ) {
-		bf_user_config_record_hook( 'blockforms_submission_complete', [ $context, $result ] );
+		fw_user_config_record_hook( 'formwright_submission_complete', [ $context, $result ] );
 	},
 	10,
 	2
 );
 
 add_filter(
-	'blockforms_validate_field',
+	'formwright_validate_field',
 	static function ( $error, $value, $field, $context ) {
-		bf_user_config_record_hook( 'blockforms_validate_field', [ $error, $value, $field, $context ] );
+		fw_user_config_record_hook( 'formwright_validate_field', [ $error, $value, $field, $context ] );
 		if ( 'code' === ( $field['name'] ?? '' ) && 'forbidden-by-hook' === $value ) {
 			return 'This code is not accepted by the site.';
 		}
@@ -84,9 +84,9 @@ add_filter(
 );
 
 add_filter(
-	'blockforms_spam_check',
+	'formwright_spam_check',
 	static function ( $verdict, $context ) {
-		bf_user_config_record_hook( 'blockforms_spam_check', [ $verdict, $context ] );
+		fw_user_config_record_hook( 'formwright_spam_check', [ $verdict, $context ] );
 		foreach ( (array) $context->values as $value ) {
 			if ( false !== strpos( implode( ' ', (array) $value ), 'hook-spam' ) ) {
 				return 'power-user-rule';
@@ -99,9 +99,9 @@ add_filter(
 );
 
 add_filter(
-	'blockforms_before_send_mail',
+	'formwright_before_send_mail',
 	static function ( $mail, $context, $notification ) {
-		bf_user_config_record_hook( 'blockforms_before_send_mail', [ $mail, $context, $notification ] );
+		fw_user_config_record_hook( 'formwright_before_send_mail', [ $mail, $context, $notification ] );
 		$mail['subject']   = '[power] ' . $mail['subject'];
 		$mail['headers'][] = 'X-Power-User: 1';
 		return $mail;
@@ -111,9 +111,9 @@ add_filter(
 );
 
 add_filter(
-	'blockforms_merge_tags',
+	'formwright_merge_tags',
 	static function ( $tags, $context, $mode ) {
-		bf_user_config_record_hook( 'blockforms_merge_tags', [ $tags, $context, $mode ] );
+		fw_user_config_record_hook( 'formwright_merge_tags', [ $tags, $context, $mode ] );
 		$tags['power:greeting'] = 'Hello from the hook';
 		return $tags;
 	},
@@ -122,9 +122,9 @@ add_filter(
 );
 
 add_filter(
-	'blockforms_render_form',
+	'formwright_render_form',
 	static function ( $html, $form_id, $instance, $attributes ) {
-		bf_user_config_record_hook( 'blockforms_render_form', [ $html, $form_id, $instance, $attributes ] );
+		fw_user_config_record_hook( 'formwright_render_form', [ $html, $form_id, $instance, $attributes ] );
 		return $html . '<!-- power-user: form instance ' . (int) $instance . ' -->';
 	},
 	10,
@@ -132,30 +132,30 @@ add_filter(
 );
 
 add_filter(
-	'blockforms_capability_map',
+	'formwright_capability_map',
 	static function ( $map ) {
-		bf_user_config_record_hook( 'blockforms_capability_map', [ $map ] );
+		fw_user_config_record_hook( 'formwright_capability_map', [ $map ] );
 		return $map;
 	}
 );
 
 add_filter(
-	'blockforms_client_ip',
+	'formwright_client_ip',
 	static function ( $ip ) {
-		bf_user_config_record_hook( 'blockforms_client_ip', [ $ip ] );
-		if ( ! empty( $_SERVER['HTTP_X_BF_CLIENT'] ) ) {
-			return (string) $_SERVER['HTTP_X_BF_CLIENT'];
+		fw_user_config_record_hook( 'formwright_client_ip', [ $ip ] );
+		if ( ! empty( $_SERVER['HTTP_X_FW_CLIENT'] ) ) {
+			return (string) $_SERVER['HTTP_X_FW_CLIENT'];
 		}
 		return $ip;
 	}
 );
 
 add_filter(
-	'blockforms_throttle_limit',
+	'formwright_throttle_limit',
 	static function ( $limit ) {
-		bf_user_config_record_hook( 'blockforms_throttle_limit', [ $limit ] );
-		if ( isset( $GLOBALS['bf_user_config_throttle'] ) ) {
-			return $GLOBALS['bf_user_config_throttle'];
+		fw_user_config_record_hook( 'formwright_throttle_limit', [ $limit ] );
+		if ( isset( $GLOBALS['fw_user_config_throttle'] ) ) {
+			return $GLOBALS['fw_user_config_throttle'];
 		}
 		return $limit;
 	}

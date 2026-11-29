@@ -3,16 +3,16 @@
  * The BB-18 leak test: the builder must not expose a bindings source that reads secrets.
  *
  * Permanent. Since the block builder 0.2.0 its bindings source is off unless
- * the host asks for it, and BlockForms does not. No BlockForms filter stands in
+ * the host asks for it, and Formwright does not. No Formwright filter stands in
  * the way any more, so this proves the builder's own default and fails if a
  * future change turns a source on or lets a binding read an option, post meta
  * or term meta by name.
  *
- * @package BlockForms
+ * @package Formwright
  * @group security
  */
 
-use BlockForms\Plugin;
+use Formwright\Plugin;
 
 /**
  * Class BindingsSourceTest
@@ -22,17 +22,17 @@ class BindingsSourceTest extends WP_UnitTestCase {
 	/**
 	 * Secret stored in a core option.
 	 */
-	const OPTION_SECRET = 'bf-secret-pass';
+	const OPTION_SECRET = 'fw-secret-pass';
 
 	/**
 	 * Secret stored in protected post meta.
 	 */
-	const META_SECRET = 'bf-secret-meta';
+	const META_SECRET = 'fw-secret-meta';
 
 	/**
 	 * Binding source names that must not exist.
 	 */
-	const SOURCES = [ 'cassette-cmf/field', 'blockforms/field' ];
+	const SOURCES = [ 'cassette-cmf/field', 'formwright/field' ];
 
 	/**
 	 * ID of the private post that holds the meta secret.
@@ -52,22 +52,22 @@ class BindingsSourceTest extends WP_UnitTestCase {
 		update_option( 'mailserver_pass', self::OPTION_SECRET );
 
 		$this->private_post_id = self::factory()->post->create( [ 'post_status' => 'private' ] );
-		update_post_meta( $this->private_post_id, '_bf_secret', self::META_SECRET );
+		update_post_meta( $this->private_post_id, '_fw_secret', self::META_SECRET );
 
-		if ( WP_Block_Type_Registry::get_instance()->is_registered( 'blockforms/throwaway' ) ) {
-			unregister_block_type( 'blockforms/throwaway' );
+		if ( WP_Block_Type_Registry::get_instance()->is_registered( 'formwright/throwaway' ) ) {
+			unregister_block_type( 'formwright/throwaway' );
 		}
 
-		// Start the builder the way BlockForms does, with one throwaway block.
-		$manager = \BlockForms\Vendor\PedalCMS\CassetteCMFBlocks\Core\Block_Manager::class;
+		// Start the builder the way Formwright does, with one throwaway block.
+		$manager = \Formwright\Vendor\PedalCMS\CassetteCMFBlocks\Core\Block_Manager::class;
 		$manager::reset();
-		add_filter( 'blockforms_block_configs', [ $this, 'throwaway_config' ] );
-		$this->setExpectedIncorrectUsage( 'BlockForms\Vendor\PedalCMS\CassetteCMFBlocks\Core\Block_Manager::register_blocks' );
+		add_filter( 'formwright_block_configs', [ $this, 'throwaway_config' ] );
+		$this->setExpectedIncorrectUsage( 'Formwright\Vendor\PedalCMS\CassetteCMFBlocks\Core\Block_Manager::register_blocks' );
 		Plugin::instance()->register_blocks();
 		// init has already run in the test process, so register the block types now.
 		$manager::init()->register_blocks();
-		// What the builder does on init, when the host asked for a source (BlockForms does not).
-		\BlockForms\Vendor\PedalCMS\CassetteCMFBlocks\Binding\Binding_Source_Registrar::register_source();
+		// What the builder does on init, when the host asked for a source (Formwright does not).
+		\Formwright\Vendor\PedalCMS\CassetteCMFBlocks\Binding\Binding_Source_Registrar::register_source();
 
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'contributor' ] ) );
 	}
@@ -78,10 +78,10 @@ class BindingsSourceTest extends WP_UnitTestCase {
 	 * @return void
 	 */
 	public function tear_down() {
-		if ( WP_Block_Type_Registry::get_instance()->is_registered( 'blockforms/throwaway' ) ) {
-			unregister_block_type( 'blockforms/throwaway' );
+		if ( WP_Block_Type_Registry::get_instance()->is_registered( 'formwright/throwaway' ) ) {
+			unregister_block_type( 'formwright/throwaway' );
 		}
-		\BlockForms\Vendor\PedalCMS\CassetteCMFBlocks\Core\Block_Manager::reset();
+		\Formwright\Vendor\PedalCMS\CassetteCMFBlocks\Core\Block_Manager::reset();
 		foreach ( self::SOURCES as $source ) {
 			if ( WP_Block_Bindings_Registry::get_instance()->is_registered( $source ) ) {
 				unregister_block_bindings_source( $source );
@@ -99,7 +99,7 @@ class BindingsSourceTest extends WP_UnitTestCase {
 		return [
 			'blocks' => [
 				[
-					'id'     => 'blockforms/throwaway',
+					'id'     => 'formwright/throwaway',
 					'fields' => [
 						[
 							'name'  => 'title',
@@ -154,7 +154,7 @@ class BindingsSourceTest extends WP_UnitTestCase {
 	 */
 	private function meta_args() {
 		return [
-			'field'        => '_bf_secret',
+			'field'        => '_fw_secret',
 			'context'      => $this->private_post_id,
 			'context_type' => 'post',
 		];
@@ -166,11 +166,11 @@ class BindingsSourceTest extends WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_builder_is_running() {
-		$this->assertTrue( WP_Block_Type_Registry::get_instance()->is_registered( 'blockforms/throwaway' ) );
+		$this->assertTrue( WP_Block_Type_Registry::get_instance()->is_registered( 'formwright/throwaway' ) );
 	}
 
 	/**
-	 * Neither cassette-cmf/field nor blockforms/field is a registered bindings source.
+	 * Neither cassette-cmf/field nor formwright/field is a registered bindings source.
 	 *
 	 * @return void
 	 */
@@ -197,11 +197,11 @@ class BindingsSourceTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * BlockForms keeps no callback on block_bindings_source_value (BB-18 needs no fallback).
+	 * Formwright keeps no callback on block_bindings_source_value (BB-18 needs no fallback).
 	 *
 	 * @return void
 	 */
-	public function test_no_blockforms_bindings_callback() {
+	public function test_no_formwright_bindings_callback() {
 		global $wp_filter;
 
 		if ( ! isset( $wp_filter['block_bindings_source_value'] ) ) {
@@ -218,7 +218,7 @@ class BindingsSourceTest extends WP_UnitTestCase {
 				} elseif ( is_object( $function ) && ! $function instanceof Closure ) {
 					$owner = get_class( $function );
 				}
-				$this->assertStringNotContainsString( 'BlockForms', $owner, 'BlockForms must not filter block bindings.' );
+				$this->assertStringNotContainsString( 'Formwright', $owner, 'Formwright must not filter block bindings.' );
 			}
 		}
 	}

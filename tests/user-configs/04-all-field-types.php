@@ -4,7 +4,7 @@
  *
  * Raw stored data of a site, written exactly as 1.0.0 stores it. Frozen at the v1.0.0 tag.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
 return [
@@ -13,14 +13,14 @@ return [
 	'guards'        => [ 'C-2.4', 'C-3.2', 'C-3.10' ],
 	'site'          => [
 		'locale'     => 'en_US',
-		'theme'      => 'bf-test-block',
+		'theme'      => 'fw-test-block',
 		'multisite'  => false,
 		'timezone'   => 'Europe/London',
 		'permalinks' => '/%postname%/',
 	],
 	'options'       => [
-		'blockforms_db_version' => 1,
-		'blockforms_installed'  => [
+		'formwright_db_version' => 1,
+		'formwright_installed'  => [
 			'version' => '1.0.0',
 			'time'    => 1795082400,
 		],
@@ -32,7 +32,7 @@ return [
 			'status'    => 'publish',
 			'title'     => 'Everything',
 			'slug'      => 'everything',
-			'content'   => BF_FX( 'page-all-fields' ),
+			'content'   => FW_FX( 'page-all-fields' ),
 		],
 	],
 	'users'         => [ 'admin' ],

@@ -1,11 +1,11 @@
 <?php
 /**
- * Tests for BlockForms\Source_Ref.
+ * Tests for Formwright\Source_Ref.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-use BlockForms\Source_Ref;
+use Formwright\Source_Ref;
 
 /**
  * Class SourceRefTest

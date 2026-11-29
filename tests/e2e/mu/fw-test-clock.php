@@ -1,34 +1,34 @@
 <?php
 /**
- * Test-only mu-plugin: freezes the BlockForms clock for the e2e run.
+ * Test-only mu-plugin: freezes the Formwright clock for the e2e run.
  *
  * Mapped into wp-content/mu-plugins/ by .wp-env.json (and symlinked on a local test site). It does nothing unless
- * BLOCKFORMS_TEST_NOW (set in .wp-env.json, or in the wp-config.php of the local test site) is defined, so it can
+ * FORMWRIGHT_TEST_NOW (set in .wp-env.json, or in the wp-config.php of the local test site) is defined, so it can
  * never affect a real site.
  *
- * The clock stands still at BLOCKFORMS_TEST_NOW, unless the file tests/e2e/.state/now (written by the Playwright
+ * The clock stands still at FORMWRIGHT_TEST_NOW, unless the file tests/e2e/.state/now (written by the Playwright
  * specs and by bin/run-e2e-configs.mjs) holds a Unix time: then the clock stands at that moment, read again on every
  * request. That is how a spec moves time (an old page, an expired token) without restarting the site.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
-if ( defined( 'BLOCKFORMS_TEST_NOW' ) ) {
+if ( defined( 'FORMWRIGHT_TEST_NOW' ) ) {
 	add_action(
 		'plugins_loaded',
 		static function () {
-			if ( ! class_exists( '\BlockForms\Clock' ) ) {
+			if ( ! class_exists( '\Formwright\Clock' ) ) {
 				return;
 			}
-			$now  = (int) BLOCKFORMS_TEST_NOW;
-			$file = WP_CONTENT_DIR . '/plugins/blockforms/tests/e2e/.state/now';
+			$now  = (int) FORMWRIGHT_TEST_NOW;
+			$file = WP_CONTENT_DIR . '/plugins/formwright/tests/e2e/.state/now';
 			if ( is_readable( $file ) ) {
 				$moved = (int) trim( (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local test file.
 				if ( $moved > 0 ) {
 					$now = $moved;
 				}
 			}
-			\BlockForms\Clock::freeze( $now );
+			\Formwright\Clock::freeze( $now );
 		},
 		20
 	);

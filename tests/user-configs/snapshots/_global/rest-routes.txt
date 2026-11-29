@@ -1,8 +1,8 @@
-/blockforms/v1 GET public
-/blockforms/v1/entries GET private
-/blockforms/v1/entries/(?P<id>\d+) DELETE private
-/blockforms/v1/entries/(?P<id>\d+) GET private
-/blockforms/v1/entries/(?P<id>\d+) PATCH private
-/blockforms/v1/forms GET private
-/blockforms/v1/submit POST public
-/blockforms/v1/token GET public
+/formwright/v1 GET public
+/formwright/v1/entries GET private
+/formwright/v1/entries/(?P<id>\d+) DELETE private
+/formwright/v1/entries/(?P<id>\d+) GET private
+/formwright/v1/entries/(?P<id>\d+) PATCH private
+/formwright/v1/forms GET private
+/formwright/v1/submit POST public
+/formwright/v1/token GET public

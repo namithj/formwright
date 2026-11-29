@@ -4,7 +4,7 @@
  *
  * Raw stored data of a site, written exactly as 1.0.0 stores it. Frozen at the v1.0.0 tag.
  *
- * @package BlockForms
+ * @package Formwright
  */
 
 return [
@@ -13,16 +13,16 @@ return [
 	'guards'        => [ 'C-6.2', 'C-7', 'XSS' ],
 	'site'          => [
 		'locale'     => 'en_US',
-		'theme'      => 'bf-test-block',
+		'theme'      => 'fw-test-block',
 		'multisite'  => false,
 		'timezone'   => 'Europe/London',
 		'permalinks' => '/%postname%/',
 	],
 	'options'       => [
-		'blockforms_email_notification_to' => 'owner@example.org',
-		'blockforms_email_footer_text'     => '<p>Sent from ünï &amp; co — <script src="https://evil.example/x.js"></script><a href="javascript:alert(1)">unsafe link</a></p>',
-		'blockforms_db_version'            => 1,
-		'blockforms_installed'             => [
+		'formwright_email_notification_to' => 'owner@example.org',
+		'formwright_email_footer_text'     => '<p>Sent from ünï &amp; co — <script src="https://evil.example/x.js"></script><a href="javascript:alert(1)">unsafe link</a></p>',
+		'formwright_db_version'            => 1,
+		'formwright_installed'             => [
 			'version' => '1.0.0',
 			'time'    => 1795082400,
 		],
@@ -34,7 +34,7 @@ return [
 			'status'    => 'publish',
 			'title'     => 'Nasty',
 			'slug'      => 'nasty',
-			'content'   => BF_FX( 'page-nasty' ),
+			'content'   => FW_FX( 'page-nasty' ),
 		],
 	],
 	'users'         => [ 'admin' ],

@@ -1,17 +1,17 @@
 == site ==
 home = http://example.org
 siteurl = http://example.org
-stylesheet = bf-test-block
-template = bf-test-block
+stylesheet = fw-test-block
+template = fw-test-block
 timezone_string = Europe/London
 permalink_structure = /%postname%/
 WPLANG =
 
 == options ==
-blockforms_db_version = 1
-blockforms_email_notification_to = inbox@mailonly.example
-blockforms_general_store_entries = 0
-blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
+formwright_db_version = 1
+formwright_email_notification_to = inbox@mailonly.example
+formwright_general_store_entries = 0
+formwright_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
 
 == posts ==
 -- stored (page/publish, slug stored, title Stored)
@@ -19,54 +19,54 @@ blockforms_installed = a:2:{s:7:"version";s:5:"1.0.0";s:4:"time";i:1795082400;}
 <h2 class="wp-block-heading">Stored and default</h2>
 <!-- /wp:heading -->
 
-<!-- wp:blockforms/form {"formId":"5f100001-0000-4000-8000-000000000001","title":"Always stored","storeEntries":"yes"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f100001-0000-4000-8000-000000000001","title":"Always stored","storeEntries":"yes"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Message","name":"message"} /-->
+<!-- wp:formwright/field-textarea {"label":"Message","name":"message"} /-->
 
-<!-- wp:blockforms/submit /-->
+<!-- wp:formwright/submit /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Sent. Always stored.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 
-<!-- wp:blockforms/form {"formId":"5f100002-0000-4000-8000-000000000002","title":"Follows the site"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f100002-0000-4000-8000-000000000002","title":"Follows the site"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Message","name":"message"} /-->
+<!-- wp:formwright/field-textarea {"label":"Message","name":"message"} /-->
 
-<!-- wp:blockforms/submit /-->
+<!-- wp:formwright/submit /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Sent. Follows the site.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 -- never (page/publish, slug never, title Never)
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Never stored</h2>
 <!-- /wp:heading -->
 
-<!-- wp:blockforms/form {"formId":"5f100003-0000-4000-8000-000000000003","title":"Never stored","storeEntries":"no"} -->
-<!-- wp:blockforms/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
+<!-- wp:formwright/form {"formId":"5f100003-0000-4000-8000-000000000003","title":"Never stored","storeEntries":"no"} -->
+<!-- wp:formwright/field-text {"label":"Name","name":"name","required":true,"autocomplete":"name"} /-->
 
-<!-- wp:blockforms/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
+<!-- wp:formwright/field-email {"label":"Email","name":"email","required":true,"autocomplete":"email"} /-->
 
-<!-- wp:blockforms/field-textarea {"label":"Message","name":"message"} /-->
+<!-- wp:formwright/field-textarea {"label":"Message","name":"message"} /-->
 
-<!-- wp:blockforms/submit /-->
+<!-- wp:formwright/submit /-->
 
-<!-- wp:blockforms/confirmation -->
+<!-- wp:formwright/confirmation -->
 <!-- wp:paragraph -->
 <p>Sent. Never stored.</p>
 <!-- /wp:paragraph -->
-<!-- /wp:blockforms/confirmation -->
-<!-- /wp:blockforms/form -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
