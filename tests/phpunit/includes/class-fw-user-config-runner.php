@@ -255,6 +255,11 @@ class FW_User_Config_Runner {
 				', ',
 				array_map(
 					static function ( $file ) {
+						// The plugin folder is named after the checkout (CI uses the
+						// repository name), so the snapshot records this plugin as its slug.
+						if ( plugin_basename( FORMWRIGHT_FILE ) === $file ) {
+							return 'formwright';
+						}
 						return basename( dirname( $file ) );
 					},
 					array_keys( $network )
