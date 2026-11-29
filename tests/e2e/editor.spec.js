@@ -170,7 +170,7 @@ test.describe( 'Formwright editor', () => {
 		const markup = await editorApi( page ).content();
 		// eslint-disable-next-line no-console
 		console.log(
-			`FW_DEFAULT_FORM_BEGIN\n${ markup }\nSF_DEFAULT_FORM_END`
+			`FW_DEFAULT_FORM_BEGIN\n${ markup }\nFW_DEFAULT_FORM_END`
 		);
 		fs.writeFileSync( testInfo.outputPath( 'form-default.html' ), markup );
 		if ( process.env.FW_DEFAULT_FORM_OUT ) {

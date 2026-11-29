@@ -90,7 +90,7 @@ function formwright_e2e_dump_posts() {
 		}
 	}
 
-	echo "\nSF_STATE_BEGIN\n" . wp_json_encode( $rows ) . "\nSF_STATE_END\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo "\nFW_STATE_BEGIN\n" . wp_json_encode( $rows ) . "\nFW_STATE_END\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 
 formwright_e2e_dump_posts();
