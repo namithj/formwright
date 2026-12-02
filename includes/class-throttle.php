@@ -67,7 +67,7 @@ class Throttle {
 		 * one address (a school, an office, a proxy without formwright_client_ip), lower it under attack.
 		 * Values below 1 are ignored.
 		 *
-		 * @since 1.0.0
+		 * @since 1.0.2
 		 *
 		 * @param int $limit Requests per client key per minute. Default 60.
 		 */

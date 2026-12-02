@@ -1,0 +1,209 @@
+/* Design tokens: Material 3 colour roles from the seed #2b4acb (the icon background).
+   Light and dark are tonal palettes (tone = CIE L*) at the seed hue; light primary is the brand blue itself.
+   Brand art companions are kept for illustrations: --fw-art-1 .. --fw-art-5.
+   Theme: prefers-color-scheme by default; <html data-theme="light|dark"> overrides. */
+
+:root,
+[data-theme='light'] {
+	color-scheme: light dark;
+
+	/* Brand art palette (banner/icon) */
+	--fw-art-1: #1f3aa8;
+	--fw-art-2: #5a78e6;
+	--fw-art-3: #9bb0f3;
+	--fw-art-4: #c9d3f5;
+	--fw-art-5: #e4e9fc;
+	--fw-brand: #2b4acb;
+	--fw-on-brand: #ffffff;
+	--fw-paper: #ffffff;
+	--fw-ink: #1b1b1f;
+	--fw-ink-soft: #444653;
+
+	/* Type */
+	--font-sans: 'Roboto Flex', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+	--type-display-lg: 3.5625rem; --lh-display-lg: 4rem;
+	--type-display-md: 2.8125rem; --lh-display-md: 3.25rem;
+	--type-display-sm: 2.25rem;   --lh-display-sm: 2.75rem;
+	--type-headline-lg: 2rem;     --lh-headline-lg: 2.5rem;
+	--type-headline-md: 1.75rem;  --lh-headline-md: 2.25rem;
+	--type-headline-sm: 1.5rem;   --lh-headline-sm: 2rem;
+	--type-title-lg: 1.375rem;    --lh-title-lg: 1.75rem;
+	--type-title-md: 1rem;        --lh-title-md: 1.5rem;
+	--type-title-sm: 0.875rem;    --lh-title-sm: 1.25rem;
+	--type-body-lg: 1rem;         --lh-body-lg: 1.625rem;
+	--type-body-md: 0.875rem;     --lh-body-md: 1.25rem;
+	--type-body-sm: 0.75rem;      --lh-body-sm: 1rem;
+	--type-label-lg: 0.875rem;    --lh-label-lg: 1.25rem;
+	--type-label-md: 0.75rem;     --lh-label-md: 1rem;
+	--type-label-sm: 0.6875rem;   --lh-label-sm: 1rem;
+
+	/* Shape */
+	--shape-xs: 4px;
+	--shape-sm: 8px;
+	--shape-md: 12px;
+	--shape-lg: 16px;
+	--shape-xl: 28px;
+	--shape-full: 999px;
+
+	/* Spacing (4px grid) */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--space-7: 48px;
+	--space-8: 64px;
+	--space-9: 96px;
+	--gutter: 16px;
+	--measure: 72ch;
+	--page-max: 1200px;
+
+	/* Elevation: surface tint first, shadows only where something floats */
+	--elev-1: 0 1px 2px rgb(0 0 0 / 0.18), 0 1px 3px 1px rgb(0 0 0 / 0.1);
+	--elev-3: 0 4px 8px 3px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.2);
+
+	/* Motion */
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+	--ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+	--dur-short: 100ms;
+	--dur-medium: 200ms;
+	--dur-long: 300ms;
+
+	/* Interaction state layers */
+	--state-hover: 0.08;
+	--state-focus: 0.1;
+	--state-press: 0.1;
+
+	/* Warm accent used sparingly (tertiary) and status colours */
+	--md-success: #1b6d3a;
+	--md-success-container: #b7f1c5;
+	--md-on-success-container: #00210c;
+
+	/* Tap targets */
+	--target: 44px;
+
+	/* Light colour roles (default) */
+	--md-primary: #2b4acb;
+	--md-on-primary: #ffffff;
+	--md-primary-container: #e2dfff;
+	--md-on-primary-container: #00174d;
+	--md-secondary: #585d77;
+	--md-on-secondary: #ffffff;
+	--md-secondary-container: #dde1ff;
+	--md-on-secondary-container: #141b30;
+	--md-tertiary: #755b00;
+	--md-on-tertiary: #ffffff;
+	--md-tertiary-container: #ffdf9b;
+	--md-on-tertiary-container: #241a00;
+	--md-error: #c00301;
+	--md-on-error: #ffffff;
+	--md-error-container: #ffdbd1;
+	--md-on-error-container: #370e00;
+	--md-surface: #f8f9ff;
+	--md-surface-dim: #d9dadf;
+	--md-surface-bright: #f8f9ff;
+	--md-surface-container-lowest: #ffffff;
+	--md-surface-container-low: #f3f3f9;
+	--md-surface-container: #ededf3;
+	--md-surface-container-high: #e7e8ee;
+	--md-surface-container-highest: #e1e2e8;
+	--md-on-surface: #1b1b1f;
+	--md-on-surface-variant: #444653;
+	--md-outline: #747684;
+	--md-outline-variant: #c4c6d5;
+	--md-inverse-surface: #303034;
+	--md-inverse-on-surface: #f0f0f6;
+	--md-inverse-primary: #c4c0ff;
+}
+
+/* Dark: system preference unless the visitor chose light explicitly. */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--md-success: #8bd5a0;
+		--md-success-container: #00522a;
+		--md-on-success-container: #b7f1c5;
+		--elev-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 1px 3px 1px rgb(0 0 0 / 0.3);
+		--elev-3: 0 4px 8px 3px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.5);
+	--md-primary: #b4c2fb;
+	--md-on-primary: #00297a;
+	--md-primary-container: #013daa;
+	--md-on-primary-container: #e2dfff;
+	--md-secondary: #c0c5e3;
+	--md-on-secondary: #2a2f47;
+	--md-secondary-container: #40465e;
+	--md-on-secondary-container: #dde1ff;
+	--md-tertiary: #e7c26c;
+	--md-on-tertiary: #3d2f00;
+	--md-tertiary-container: #584400;
+	--md-on-tertiary-container: #ffdf9b;
+	--md-error: #ffb5a1;
+	--md-on-error: #640d00;
+	--md-error-container: #930300;
+	--md-on-error-container: #ffdbd1;
+	--md-surface: #131317;
+	--md-surface-dim: #131317;
+	--md-surface-bright: #38393d;
+	--md-surface-container-lowest: #0d0e13;
+	--md-surface-container-low: #1b1b1f;
+	--md-surface-container: #1f1f23;
+	--md-surface-container-high: #292a2e;
+	--md-surface-container-highest: #343439;
+	--md-on-surface: #e1e2e8;
+	--md-on-surface-variant: #c4c6d5;
+	--md-outline: #8e909e;
+	--md-outline-variant: #444653;
+	--md-inverse-surface: #e1e2e8;
+	--md-inverse-on-surface: #303034;
+	--md-inverse-primary: #3453cb;
+	}
+}
+
+:root[data-theme='light'],
+[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'],
+[data-theme='dark'] {
+	color-scheme: dark;
+	--md-success: #8bd5a0;
+	--md-success-container: #00522a;
+	--md-on-success-container: #b7f1c5;
+	--elev-1: 0 1px 2px rgb(0 0 0 / 0.5), 0 1px 3px 1px rgb(0 0 0 / 0.3);
+	--elev-3: 0 4px 8px 3px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.5);
+	--md-primary: #b4c2fb;
+	--md-on-primary: #00297a;
+	--md-primary-container: #013daa;
+	--md-on-primary-container: #e2dfff;
+	--md-secondary: #c0c5e3;
+	--md-on-secondary: #2a2f47;
+	--md-secondary-container: #40465e;
+	--md-on-secondary-container: #dde1ff;
+	--md-tertiary: #e7c26c;
+	--md-on-tertiary: #3d2f00;
+	--md-tertiary-container: #584400;
+	--md-on-tertiary-container: #ffdf9b;
+	--md-error: #ffb5a1;
+	--md-on-error: #640d00;
+	--md-error-container: #930300;
+	--md-on-error-container: #ffdbd1;
+	--md-surface: #131317;
+	--md-surface-dim: #131317;
+	--md-surface-bright: #38393d;
+	--md-surface-container-lowest: #0d0e13;
+	--md-surface-container-low: #1b1b1f;
+	--md-surface-container: #1f1f23;
+	--md-surface-container-high: #292a2e;
+	--md-surface-container-highest: #343439;
+	--md-on-surface: #e1e2e8;
+	--md-on-surface-variant: #c4c6d5;
+	--md-outline: #8e909e;
+	--md-outline-variant: #444653;
+	--md-inverse-surface: #e1e2e8;
+	--md-inverse-on-surface: #303034;
+	--md-inverse-primary: #3453cb;
+}

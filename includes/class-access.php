@@ -69,7 +69,7 @@ class Access {
 		 *
 		 * This is a public hook (C-8.3) and is never removed.
 		 *
-		 * @since 1.0.0
+		 * @since 1.0.2
 		 *
 		 * @param array<string, string> $map Formwright capability => primitive capability. Keys: formwright_manage_settings,
 		 *                                   formwright_view_entries, formwright_edit_entries, formwright_delete_entries,

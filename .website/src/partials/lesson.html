@@ -1,0 +1,33 @@
+<div class="wrap lesson">
+	{{> lesson-nav}}
+	<article class="lesson__body">
+		<header class="lesson__header">
+			<nav class="lesson__breadcrumb" aria-label="Breadcrumb">
+				<a href="/learn/">Learn</a>
+				<span aria-hidden="true">/</span>
+				<a href="/learn/#{{module_id}}">{{module_title}}</a>
+			</nav>
+			<h1>{{title}}</h1>
+			<p class="lesson__meta">
+				<span class="chip chip--{{level_class}}">{{level}}</span>
+				<span>{{minutes}} min</span>
+				<span>Since Formwright {{since}}</span>
+			</p>
+			<div class="lesson__progress">
+				<p>Lesson {{position}} of {{module_total}} in {{module_title}}</p>
+				<ol class="stepper" aria-label="Module progress" role="list">{{{stepper}}}</ol>
+			</div>
+		</header>
+		<h2 id="what-you-will-learn">What you will learn</h2>
+		<ul>{{{objectives}}}</ul>
+		<h2 id="before-you-start">Before you start</h2>
+		{{{prerequisites}}}
+		{{{lesson_body}}}
+		{{{docs_links}}}
+		<nav class="lesson-pagination" aria-label="Previous and next lessons">
+			{{{previous}}}
+			{{{next}}}
+		</nav>
+	</article>
+	{{> lesson-aside}}
+</div>

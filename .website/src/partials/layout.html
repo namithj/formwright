@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> head}}
+</head>
+<body class="{{body_class}}">
+<a class="skip-link" href="#main">Skip to content</a>
+{{> header}}
+<main id="main" tabindex="-1">
+{{{content}}}
+</main>
+{{> footer}}
+<script defer src="/assets/js/theme.js"></script>
+<script defer src="/assets/js/nav.js"></script>
+{{{extra_js}}}
+</body>
+</html>

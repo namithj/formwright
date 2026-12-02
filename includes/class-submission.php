@@ -147,7 +147,7 @@ class Submission {
 				 * already in the database: whatever you do here cannot lose it, and an exception you
 				 * throw is not caught, so catch your own.
 				 *
-				 * @since 1.0.0
+				 * @since 1.0.2
 				 *
 				 * @param int                $entry_id The new entry's ID.
 				 * @param Submission_Context $context  The submission: the current form, the schema the fields were validated against, the plain-text values (field name => string, or list of strings), the user (or null), the page.
@@ -169,10 +169,10 @@ class Submission {
 			 * then). Use it for integrations that should see every accepted submission. Failures here do
 			 * not undo anything, and an exception you throw is not caught.
 			 *
-			 * @since 1.0.0
+			 * @since 1.0.2
 			 *
 			 * @param Submission_Context $context The submission (see formwright_entry_saved).
-			 * @param Submission_Result  $result  What the visitor is about to receive: ->confirmation is { type: message, html } or { type: redirect, url }. Read it; changes are ignored.
+			 * @param Submission_Result  $result  The visitor result. Treat it as read-only. Its confirmation contains message HTML or a redirect URL.
 			 */
 			do_action( 'formwright_submission_complete', $ctx, $result );
 		}

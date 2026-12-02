@@ -4,17 +4,28 @@
  * removed, on a site titled "Formwright demo" with Twenty Twenty-Five, admin / password, and no personal data.
  *
  *   WP_BASE_URL=http://localhost:8889 NODE_PATH=<plugin>/node_modules node assets/wporg-src/capture-screenshots.js <out-dir> [1,2,...]
+ *   WP_BASE_URL=http://localhost:8889 node assets/wporg-src/capture-screenshots.js <out-dir> --lesson <name> <path> [--pause]
  *
  * Not part of the plugin ZIP. Copy the results to .wordpress-org/screenshot-N.png.
  */
 const { chromium } = require( '@playwright/test' );
 const base = process.env.WP_BASE_URL || 'http://localhost:8889';
 const out = process.argv[ 2 ];
+const lesson = process.argv[ 3 ] === '--lesson';
+const lessonName = process.argv[ 4 ];
+const lessonUrl = lesson ? new URL( process.argv[ 5 ], base ) : null;
+const pause = lesson && process.argv[ 6 ] === '--pause';
+const width = Number( process.env.WP_SCREENSHOT_WIDTH || 1280 );
+if ( lesson && ( ! /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test( lessonName ) ||
+	! process.argv[ 5 ] || lessonUrl.origin !== new URL( base ).origin ||
+	! Number.isSafeInteger( width ) || width < 320 ) ) {
+	throw new Error( 'Lesson screenshots need a kebab-case name, a path on the scratch site, and a valid viewport width.' );
+}
 const only = process.argv[ 3 ] ? process.argv[ 3 ].split( ',' ) : null;
 const want = ( n ) => ! only || only.includes( n );
 const H = 900;
 ( async () => {
-	const browser = await chromium.launch();
+	const browser = await chromium.launch( { headless: ! pause } );
 	if ( want( '2' ) ) {
 		const guest = await browser.newContext( {
 			viewport: { width: 1280, height: 1000 },
@@ -29,15 +40,28 @@ const H = 900;
 		await guest.close();
 	}
 	const ctx = await browser.newContext( {
-		viewport: { width: 1280, height: H },
+		viewport: { width: lesson ? width : 1280, height: H },
 		reducedMotion: 'reduce',
 	} );
 	const page = await ctx.newPage();
 	await page.goto( base + '/wp-login.php' );
-	await page.fill( '#user_login', 'admin' );
-	await page.fill( '#user_pass', 'password' );
-	await page.click( '#wp-submit' );
-	await page.waitForURL( /wp-admin/ );
+	if ( await page.locator( '#user_login' ).isVisible() ) {
+		await page.fill( '#user_login', 'admin' );
+		await page.fill( '#user_pass', 'password' );
+		await page.click( '#wp-submit' );
+		await page.waitForURL( /wp-admin/ );
+	}
+	if ( lesson ) {
+		await page.goto( lessonUrl.href );
+		// ponytail: prepare transient editor states by hand. Script the setup if these captures need to run in CI.
+		if ( pause ) {
+			await page.pause();
+		}
+		await page.evaluate( () => document.fonts.ready );
+		await page.screenshot( { path: out + '/' + lessonName + '.png', animations: 'disabled' } );
+		await browser.close();
+		return;
+	}
 	const ready = () =>
 		page.waitForFunction(
 			() =>

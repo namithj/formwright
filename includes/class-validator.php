@@ -277,13 +277,13 @@ class Validator {
 			/**
 			 * Filters the validation error of one field.
 			 *
-			 * Runs for every field except hidden ones, after Formwright' own rules. Return a message to
-			 * make the field invalid, or null (or an empty string) to leave the result as it is. Return
-			 * the received value unchanged to keep a built-in error. The message is shown to the visitor
-			 * as plain text, so do not put the submitted value in it. The values are plain text, not
-			 * HTML: escape them where you print them.
+			 * Runs for every field except hidden ones, after Formwright's own rules. Return a nonempty
+			 * message to make the field invalid, or null or an empty string to clear an error. Return
+			 * the received error unchanged to keep a built-in error. The visitor sees the message as
+			 * plain text. Keep submitted values out of it and escape those values when displaying
+			 * them elsewhere.
 			 *
-			 * @since 1.0.0
+			 * @since 1.0.2
 			 *
 			 * @param string|null        $error   The error message from the built-in rules, or null.
 			 * @param string|string[]    $value   The submitted value: a string, or a list of strings for multi-value fields.

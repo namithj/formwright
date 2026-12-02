@@ -1,0 +1,11 @@
+[
+	{ "id": "01-foundations", "title": "Foundations", "level": "Beginner" },
+	{ "id": "02-fields", "title": "Fields", "level": "Beginner" },
+	{ "id": "03-confirmation-and-layout", "title": "Confirmation and layout", "level": "Beginner" },
+	{ "id": "04-entries", "title": "Entries", "level": "Intermediate" },
+	{ "id": "05-email", "title": "Email", "level": "Intermediate" },
+	{ "id": "06-spam-without-a-captcha", "title": "Spam without a CAPTCHA", "level": "Intermediate" },
+	{ "id": "07-caching-no-js-and-performance", "title": "Caching, no-JS and performance", "level": "Advanced" },
+	{ "id": "08-privacy-and-accessibility", "title": "Privacy and accessibility", "level": "Advanced" },
+	{ "id": "09-for-developers", "title": "For developers", "level": "Advanced" }
+]

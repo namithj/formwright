@@ -89,15 +89,15 @@ class Plugin {
 	}
 
 	/**
-	 * Block configurations for the block builder: the form, field, submit and confirmation blocks, the
-	 * "Forms" categories and the six patterns (Block_Configs).
+	 * Block builder configuration for the form, field, submit and confirmation blocks, Forms categories and patterns.
 	 *
 	 * @return array<string, mixed>
 	 */
 	public function block_configs() {
 		/**
-		 * Filters Formwright' internal block configuration (not a public extension point).
+		 * Filters Formwright's internal block configuration (not a public extension point).
 		 *
+		 * @since 1.0.2
 		 * @param array<string, mixed> $config Block builder configuration array.
 		 */
 		return (array) apply_filters( 'formwright_block_configs', Block_Configs::all() );

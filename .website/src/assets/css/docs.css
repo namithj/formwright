@@ -1,0 +1,118 @@
+.docs {
+	padding-block: var(--space-7);
+}
+
+.docs h1 {
+	margin-bottom: var(--space-5);
+}
+
+.docs h2,
+.docs h3,
+.docs h4,
+.docs h5 {
+	margin-block: var(--space-5) var(--space-3);
+}
+
+.docs__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-4);
+	margin-bottom: var(--space-5);
+}
+
+.docs__links a {
+	padding-block: var(--space-1);
+}
+
+.docs__grid {
+	display: grid;
+	gap: var(--space-6);
+	align-items: start;
+}
+
+.docs__content,
+.docs__aside {
+	min-width: 0;
+}
+
+.docs__aside {
+	border-inline-start: 1px solid var(--md-outline-variant);
+	padding-inline-start: var(--space-4);
+}
+
+.docs__aside ul,
+.docs .phpdocumentor-breadcrumbs {
+	list-style: none;
+}
+
+.docs pre {
+	padding: var(--space-4);
+	border-radius: var(--shape-md);
+	background: var(--md-surface-container-high);
+	overflow: auto;
+}
+
+.docs .phpdocumentor-element__extends,
+.docs .phpdocumentor-element__implements,
+.docs .phpdocumentor-element__package,
+.docs .phpdocumentor-element-found-in,
+.docs__source,
+.docs__symbols li span {
+	color: var(--md-on-surface-variant);
+	font-size: var(--type-body-md);
+}
+
+.docs .phpdocumentor-element__package ul,
+.docs .phpdocumentor-element__package li {
+	display: inline;
+	padding: 0;
+}
+
+.docs .phpdocumentor-breadcrumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-3);
+	padding: 0;
+}
+
+.docs__symbols {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	gap: var(--space-2) var(--space-4);
+	padding: 0;
+	list-style: none;
+}
+
+.docs__symbols a {
+	display: inline-block;
+	padding-block: var(--space-2);
+}
+
+.docs__hook {
+	margin-block: var(--space-5);
+	padding: var(--space-4);
+	border: 1px solid var(--md-outline-variant);
+	border-radius: var(--shape-md);
+}
+
+.docs__hook h2 {
+	margin-top: 0;
+}
+
+.docs dd {
+	margin: 0 0 var(--space-3);
+}
+
+@media (min-width: 1024px) {
+	.docs__grid:has(.docs__aside) {
+		grid-template-columns: minmax(0, 1fr) 13rem;
+	}
+
+	.docs__aside {
+		position: sticky;
+		top: 88px;
+		max-height: calc(100vh - 104px);
+		overflow: auto;
+	}
+}
+}

@@ -247,10 +247,10 @@ class Form_Renderer {
 		/**
 		 * Filters the HTML of a rendered form.
 		 *
-		 * Runs for the form itself and for the confirmation that replaces it after a successful
-		 * submission. Return a string; anything else is ignored. Escape what you add.
+		 * Runs during PHP rendering for the form and any confirmation shown on a page reload.
+		 * REST builds its confirmation separately. Return a string to replace the HTML and escape what you add.
 		 *
-		 * @since 1.0.0
+		 * @since 1.0.2
 		 *
 		 * @param string               $html       Form HTML.
 		 * @param string               $form_id    Effective formId (a UUID).

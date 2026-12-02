@@ -1,0 +1,19 @@
+<title>{% block reference_title %}{{ node.name|default(project.name) }}{% endblock %}</title>
+<div class="wrap docs">
+    <nav class="docs__links" aria-label="Documentation">
+        <a href="/docs/">PHP API</a>
+        <a href="/docs/hooks/">Hooks</a>
+        <a href="/learn/">Learn</a>
+    </nav>
+    <h1>{{ block('reference_title') }}</h1>
+    <div class="docs__grid">
+        <div class="docs__content">
+            {% block content %}{% endblock %}
+        </div>
+        {% if block('on_this_page') is defined %}
+            <aside class="docs__aside" aria-label="On this page">
+                {{ block('on_this_page') }}
+            </aside>
+        {% endif %}
+    </div>
+</div>

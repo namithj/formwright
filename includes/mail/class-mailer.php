@@ -228,7 +228,7 @@ class Mailer {
 		 * Bcc recipients are in the `headers` list. You are responsible for anything you add: keep header
 		 * values free of line breaks, and do not put a visitor-supplied value in From.
 		 *
-		 * @since 1.0.0
+		 * @since 1.0.2
 		 *
 		 * @param array<string, mixed> $mail         Keys: to (string[]), subject (string), message (string), headers (string[]), attachments (string[]).
 		 * @param Submission_Context   $context      The submission.
@@ -262,7 +262,7 @@ class Mailer {
 		 * Fires for failures too ($sent is false then); the failure is already logged. Not fired for
 		 * spam, and not when the mail was skipped.
 		 *
-		 * @since 1.0.0
+		 * @since 1.0.2
 		 *
 		 * @param bool               $sent    Whether wp_mail() accepted the mail.
 		 * @param array<string, mixed> $mail  The mail as it was passed to wp_mail(): to, subject, message, headers, attachments.

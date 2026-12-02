@@ -456,7 +456,7 @@ class Merge_Tags {
 		 * and numbers are kept. {all_fields} is built from the fields and is not part of this array. The
 		 * recipient fields (to, cc, bcc) ignore this filter.
 		 *
-		 * @since 1.0.0
+		 * @since 1.0.2
 		 *
 		 * @param array<string, string> $tags    Tag name => plain-text value.
 		 * @param Submission_Context    $context The submission.

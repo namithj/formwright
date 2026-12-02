@@ -1,0 +1,35 @@
+{
+	"name": "formwright-website",
+	"private": true,
+	"description": "Source of https://formwrightplugin.com. Never published, never shipped in the plugin ZIP.",
+	"license": "GPL-2.0-or-later",
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"build": "node build/build.mjs",
+		"dev": "node build/build.mjs && wrangler dev",
+		"check": "node build/build.mjs --check && node build/check-release.mjs",
+		"docs": "node build/build.mjs",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit"
+	},
+	"phpdocumentor": {
+		"version": "v3.10.0",
+		"sha256": "fe1e7c23ba3329aa6f19ac3c807446159a431a195ec5d9163b0c281a15105207"
+	},
+	"dependencies": {
+		"markdown-it": "15.0.3"
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-plugin": "1.10.2",
+		"@cloudflare/workers-types": "5.20261201.1",
+		"chrome-launcher": "1.2.3",
+		"html-validate": "11.24.0",
+		"lighthouse": "13.6.0",
+		"typescript": "7.0.2",
+		"vitest": "4.1.12",
+		"wrangler": "4.170.0"
+	}
+}

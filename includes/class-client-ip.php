@@ -70,7 +70,7 @@ class Client_Ip {
 		 *
 		 * The result is checked with FILTER_VALIDATE_IP; anything else is ignored and REMOTE_ADDR is used.
 		 *
-		 * @since 1.0.0
+		 * @since 1.0.2
 		 *
 		 * @param string $ip The address from REMOTE_ADDR, or an empty string when it is missing or invalid.
 		 */

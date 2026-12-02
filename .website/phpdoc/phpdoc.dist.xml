@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpdocumentor configVersion="3" xmlns="https://www.phpdoc.org">
+    <title>Formwright API</title>
+    <paths>
+        <output>../dist/docs</output>
+        <cache>../.cache/phpdoc</cache>
+    </paths>
+    <version number="latest">
+        <api>
+            <source dsn="../..">
+                <path>includes</path>
+                <path>formwright.php</path>
+            </source>
+            <visibility>public</visibility>
+            <include-source>false</include-source>
+        </api>
+    </version>
+</phpdocumentor>

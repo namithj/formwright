@@ -1,0 +1,35 @@
+<header class="app-bar">
+	<div class="app-bar__inner">
+		<a class="app-bar__brand" href="/">
+			<img src="/favicon.svg" width="32" height="32" alt="">
+			<span>Formwright</span>
+		</a>
+		<nav class="app-bar__nav" aria-label="Main">
+			<a href="/learn/"{{{current_learn}}}>Learn</a>
+			<a href="/docs/"{{{current_docs}}}>Docs</a>
+			<a href="/changelog/"{{{current_changelog}}}>Changelog</a>
+			<a href="/contact/"{{{current_contact}}}>Contact</a>
+		</nav>
+		<div class="app-bar__actions">
+			<a class="btn btn--filled app-bar__cta" href="https://wordpress.org/plugins/formwright/">Get the plugin</a>
+			<button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark theme" hidden>
+				<span class="icon-btn__light">{{icon:light_mode}}</span>
+				<span class="icon-btn__dark">{{icon:dark_mode}}</span>
+			</button>
+			<button type="button" class="icon-btn app-bar__menu" data-nav-open aria-label="Open menu" aria-controls="nav-drawer" aria-expanded="false" hidden>{{icon:menu}}</button>
+		</div>
+	</div>
+</header>
+<dialog class="drawer" id="nav-drawer" aria-labelledby="nav-drawer-title">
+	<div class="drawer__head">
+		<span class="drawer__title" id="nav-drawer-title">Menu</span>
+		<button type="button" class="icon-btn" data-nav-close aria-label="Close menu" autofocus>{{icon:close}}</button>
+	</div>
+	<nav class="drawer__nav" aria-label="Main (mobile)">
+		<a href="/learn/"{{{current_learn}}}>Learn</a>
+		<a href="/docs/"{{{current_docs}}}>Docs</a>
+		<a href="/changelog/"{{{current_changelog}}}>Changelog</a>
+		<a href="/contact/"{{{current_contact}}}>Contact</a>
+	</nav>
+	<a class="btn btn--filled drawer__cta" href="https://wordpress.org/plugins/formwright/">Get the plugin</a>
+</dialog>

@@ -1,0 +1,43 @@
+---
+title: Mail to visitors and its limits
+module: 05-email
+level: Intermediate
+minutes: 11
+objectives: ["Send a short acknowledgement to the address submitted in an Email block.", "Test the ten-minute pause for a repeat recipient.", "Find the per-form daily cap and the per-site hourly cap."]
+prerequisites: ["/learn/05-email/notifications-and-merge-tags/", "/learn/05-email/brand-the-email-template/"]
+docs: ["/docs/classes/Formwright-Mail-Limits#method_reserve", "/docs/classes/Formwright-Merge-Tags#method_recipient_tags"]
+since: 1.0.0
+---
+
+## Why it matters
+
+A short acknowledgement can reassure a visitor that their message arrived. Because the visitor supplies the address, Formwright limits how often it sends to that address and how many visitor messages the site and form can send in a period.
+
+## Step by step
+
+1. On your test site, edit the practice page you made with the **Contact form** pattern and select the parent **Form** block. Under **Notifications → More notifications**, add a row. Keep **Email the site default recipient** on so you can also check the staff notification.
+2. Turn on **Send this notification** in the new row. Set **To** to `{field:email}` on its own. A recipient tag must reference an **Email** block on this form. Enter `We received your message` in **Subject** and `Thanks for contacting {site:name}.` in **Message**. Set **Format** to **Plain text**, then save the page.
+3. Submit the published form using a test address you control. Check that the new acknowledgement is addressed to that mailbox. Within ten minutes, submit again with the same address and a different value in **Subject**. Expect one acknowledgement for that address, two default notifications and two entries when entry storage is enabled.
+4. Open **Forms → Settings → Email** and find **Emails to visitors per form, per day** and **Emails to visitors on the whole site, per hour**. They default to 100 per form per UTC day and 200 across the site per UTC hour. The acknowledgement can be held back by either cap, or by the ten-minute pause for that address on that form.
+
+<img src="/assets/img/screenshots/learn/email-visitor-caps.webp" width="975" height="216" alt="The Email settings showing the separate per-form daily and whole-site hourly limits for messages to visitors." loading="lazy">
+
+## Try it yourself
+
+On a test site, note your current cap values. Set **Emails to visitors per form, per day** to `1` and select **Save Changes**. After one visitor message has been sent that UTC day, submit the same form with a second test address you control. Look for the saved entry and the default staff notification. The acknowledgement is held back. Restore your original cap after the exercise.
+
+## Check your understanding
+
+<details>
+<summary>What happens if the same address is submitted twice within ten minutes on one form?</summary>
+<p>Formwright holds back the second visitor-addressed message. With entry storage enabled, a second valid submission with changed values can still appear in Entries.</p>
+</details>
+
+<details>
+<summary>Which cap can affect mail from two different forms on the same site?</summary>
+<p>The site-wide hourly cap. The daily cap is counted separately for each form.</p>
+</details>
+
+## Going further
+
+Use a separate notification with a fixed address in **To** for staff mail. This keeps its recipients independent of the visitor-mail limits.

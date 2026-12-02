@@ -11,6 +11,8 @@
 /.git
 /.github
 /.vscode
+# The Cloudflare website (formwrightplugin.com) is built and deployed separately; it never ships in the plugin.
+/.website
 /.cache
 /.distignore
 /.editorconfig

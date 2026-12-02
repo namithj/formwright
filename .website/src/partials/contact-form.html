@@ -1,0 +1,44 @@
+<p>Use this form for partnerships and other enquiries. Read our <a href="/privacy/">website privacy notice</a> to see how we handle your message.</p>
+<p class="snackbar contact__notice" id="contact-error-details" tabindex="-1" role="alert">Check the form details and try again.</p>
+<p class="snackbar contact__notice" id="contact-error-verification" tabindex="-1" role="alert">Complete the Cloudflare verification and try again.</p>
+<p class="snackbar contact__notice" id="contact-error-rate_limit" tabindex="-1" role="alert">Too many messages were submitted from your network. Please try again later.</p>
+<p class="snackbar contact__notice" id="contact-error-service" tabindex="-1" role="alert">We couldn’t send your message right now. Please try again later.</p>
+<p class="snackbar contact__result" data-contact-result tabindex="-1" role="status" aria-atomic="true"></p>
+<form action="/api/contact" method="post" data-contact-form>
+	<p>All fields are required.</p>
+	<div class="field">
+		<input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder=" " required aria-describedby="contact-name-error">
+		<label for="contact-name">Name</label>
+		<p class="field__support" id="contact-name-error" hidden></p>
+	</div>
+	<div class="field">
+		<input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder=" " required aria-describedby="contact-email-error">
+		<label for="contact-email">Email</label>
+		<p class="field__support" id="contact-email-error" hidden></p>
+	</div>
+	<div class="field">
+		<select id="contact-topic" name="topic" required aria-describedby="contact-topic-error">
+			<option value="" selected disabled>Choose a topic</option>
+			<option>Support</option>
+			<option>Partnership</option>
+			<option>Other</option>
+		</select>
+		<label for="contact-topic">Topic</label>
+		<p class="field__support" id="contact-topic-error" hidden></p>
+	</div>
+	<div class="field">
+		<textarea id="contact-message" name="message" maxlength="3000" rows="6" placeholder=" " required aria-describedby="contact-message-error"></textarea>
+		<label for="contact-message">Message</label>
+		<p class="field__support" id="contact-message-error" hidden></p>
+	</div>
+	<div class="field--hidden" aria-hidden="true">
+		<label for="contact-website">Leave this field empty</label>
+		<input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+	</div>
+	<p>Complete the Cloudflare verification below. The check requires JavaScript.</p>
+	<div class="contact__verification">
+		<div class="cf-turnstile" data-sitekey="{{turnstile_site_key}}" data-size="compact" data-action="contact"></div>
+	</div>
+	<button class="btn btn--filled" type="submit">Send message</button>
+</form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async></script>

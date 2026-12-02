@@ -1,0 +1,99 @@
+name: Website
+
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      ref:
+        description: Synced release commit SHA
+        required: true
+        type: string
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit (defaults to the latest stable tag)
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  website:
+    name: Build and verify website
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out latest stable tag
+        if: github.event_name == 'workflow_dispatch' && !inputs.ref
+        shell: bash
+        run: |
+          tag="$(git tag --list 'v*' --sort=-version:refname | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/ && !found { print; found = 1 }')"
+          test -n "$tag"
+          git checkout --detach "refs/tags/$tag"
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+        with:
+          php-version: '8.3'
+          extensions: dom, fileinfo, mbstring, xml
+          coverage: none
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            .website/package-lock.json
+
+      - name: Install dependencies and Chromium
+        run: |
+          npm ci
+          npm ci --prefix .website
+          npx playwright install --with-deps chromium
+
+      - name: Check site and Worker
+        working-directory: .website
+        env:
+          TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+        run: |
+          npm run check
+          npm run typecheck
+          npm test
+
+      - name: Build production assets
+        if: github.event_name != 'pull_request'
+        working-directory: .website
+        env:
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+        shell: bash
+        run: |
+          if [[ ! "$TURNSTILE_SITE_KEY" =~ ^[A-Za-z0-9_-]+$ || "$TURNSTILE_SITE_KEY" == *x00000000000000000000* ]]; then
+            echo "::error::Set TURNSTILE_SITE_KEY to the public key for the production widget."
+            exit 1
+          fi
+          npm run build
+
+      - name: Deploy to Cloudflare
+        if: github.event_name != 'pull_request'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: .website
+          command: deploy --keep-vars

@@ -1,0 +1,15 @@
+{% extends 'layout.html.twig' %}
+
+{% block reference_title %}{{ project.name }}{% endblock %}
+
+{% block content %}
+    <p class="lede">Browse the PHP classes and WordPress hooks in this Formwright release.</p>
+    <h2>PHP classes</h2>
+    <ul class="docs__symbols">
+        {% for class in project.indexes.classes|sort((a, b) => a.name <=> b.name) %}
+            <li><a href="{{ link(class) }}"><code>{{ class.name }}</code></a></li>
+        {% endfor %}
+    </ul>
+    <h2>WordPress hooks</h2>
+    <p><a href="/docs/hooks/">Browse Formwright actions and filters</a> to extend forms, validate fields or react to submissions.</p>
+{% endblock %}

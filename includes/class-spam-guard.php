@@ -92,7 +92,7 @@ class Spam_Guard {
 		 * visitor). Return false to leave it clean. A spam submission is stored with status "spam" or
 		 * discarded (spam.spam_action) and the visitor still sees the normal confirmation.
 		 *
-		 * @since 1.0.0
+		 * @since 1.0.2
 		 *
 		 * @param bool|string        $verdict False for clean, true or a reason string for spam.
 		 * @param Submission_Context $context The submission. Values are plain text; $context->is_spam is not set yet.

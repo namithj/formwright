@@ -11,6 +11,7 @@ name: Release
 #                           Playground bundle) and adds the Playground demo link
 #                           to its notes
 #     -> publish-fair.yml   publishes release metadata to the FAIR network
+#     -> website.yml        verifies and deploys the site from the synced commit
 #
 # Every artifact therefore carries the tagged version, because the ZIPs are
 # built from the synced commit rather than from the tag as pushed.
@@ -209,3 +210,13 @@ jobs:
     with:
       tag: ${{ inputs.tag || github.ref_name }}
     secrets: inherit
+
+  website:
+    name: Publish website
+    needs: [version, build]
+    uses: ./.github/workflows/website.yml
+    with:
+      ref: ${{ needs.version.outputs.sha }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

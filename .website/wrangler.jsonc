@@ -1,0 +1,27 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "formwright-website",
+	"main": "worker/src/index.ts",
+	"compatibility_date": "2026-11-01",
+	"vars": {
+		"ALLOWED_ORIGIN": "https://formwrightplugin.com"
+	},
+	"ratelimits": [
+		{ "name": "CONTACT_MINUTE", "namespace_id": "10405", "simple": { "limit": 5, "period": 60 } }
+	],
+	"durable_objects": {
+		"bindings": [{ "name": "CONTACT_DAILY", "class_name": "ContactDailyLimit" }]
+	},
+	"migrations": [
+		{ "tag": "v1", "new_sqlite_classes": ["ContactDailyLimit"] }
+	],
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"html_handling": "auto-trailing-slash",
+		"run_worker_first": ["/api/*"]
+	}
+	// The maintainer adds the custom domain after the first deploy (plan section 11):
+	// "routes": [{ "pattern": "formwrightplugin.com", "custom_domain": true }],
+}

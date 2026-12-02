@@ -18,6 +18,7 @@ SECURITY.md export-ignore
 /.ai export-ignore
 /.github export-ignore
 /.vscode export-ignore
+/.website export-ignore
 /bin export-ignore
 /src export-ignore
 /tests export-ignore

@@ -138,9 +138,9 @@ class Migrations {
 		if ( $ran ) {
 			/**
 			 * Fires after the stored schema version moved. Internal, not a public extension point.
-			 *
 			 * The form index (R01) rebuilds on it, as the architecture requires.
 			 *
+			 * @since 1.0.2
 			 * @param int $from Version before this run.
 			 * @param int $to   Version after this run.
 			 */
