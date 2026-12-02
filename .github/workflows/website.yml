@@ -60,6 +60,24 @@ jobs:
             package-lock.json
             .website/package-lock.json
 
+      - name: Check production Turnstile key
+        if: github.event_name != 'pull_request'
+        env:
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+        shell: bash
+        run: |
+          site_key="$(node -p '(process.env.TURNSTILE_SITE_KEY ?? "").trim()')"
+          if [[ -z "$site_key" ]]; then
+            echo "::error::TURNSTILE_SITE_KEY is empty. Add it under GitHub Settings, Secrets and variables, Actions, Variables, Repository variables."
+            exit 1
+          elif [[ "$site_key" == *x00000000000000000000* ]]; then
+            echo "::error::TURNSTILE_SITE_KEY is a test key. Copy the Site Key from the production Turnstile widget."
+            exit 1
+          elif [[ ! "$site_key" =~ ^[A-Za-z0-9_-]+$ ]]; then
+            echo "::error::TURNSTILE_SITE_KEY contains unexpected characters. Paste the raw Site Key as a single line."
+            exit 1
+          fi
+
       - name: Install dependencies and Chromium
         run: |
           npm ci
@@ -81,13 +99,7 @@ jobs:
         env:
           CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
           TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
-        shell: bash
-        run: |
-          if [[ ! "$TURNSTILE_SITE_KEY" =~ ^[A-Za-z0-9_-]+$ || "$TURNSTILE_SITE_KEY" == *x00000000000000000000* ]]; then
-            echo "::error::Set TURNSTILE_SITE_KEY to the public key for the production widget."
-            exit 1
-          fi
-          npm run build
+        run: npm run build
 
       - name: Deploy to Cloudflare
         if: github.event_name != 'pull_request'
