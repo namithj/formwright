@@ -1990,14 +1990,15 @@ class FW_User_Config_Runner {
 			$this->expect( null !== $location && false !== strpos( $location['html'], 'value="' . $ref . '"' ), $page . ' lost the library source.' );
 			$out .= $this->block( $page, $this->text( FW_Normaliser::html( $location['html'] ) ) . "\n" );
 		}
-		foreach ( [ 'draft', 'private', 'trash' ] as $status ) {
+		foreach ( [ 'draft', 'private', 'trash', 'password' ] as $status ) {
+			$id        = parse_blocks( get_post_field( 'post_content', $posts[ $status ] ) )[0]['attrs']['formId'];
 			$shortcode = '[formwright id="' . $posts[ $status ] . '"]';
 			$block     = '<!-- wp:formwright/form-ref {"ref":' . $posts[ $status ] . '} /-->';
 			$this->expect( '' === do_shortcode( $shortcode ) && '' === trim( do_blocks( $block ) ), $status . ' rendered for the guest.' );
+			$this->expect( '' === do_shortcode( '[formwright id="' . $id . '"]' ), $status . ' rendered for the guest by its formId.' );
 			wp_set_current_user( $this->admin_id() );
 			$this->expect( false !== strpos( do_shortcode( $shortcode ), 'cannot receive submissions' ) && false !== strpos( do_blocks( $block ), 'cannot receive submissions' ), $status . ' was not previewable by an editor.' );
 			wp_set_current_user( 0 );
-			$id       = parse_blocks( get_post_field( 'post_content', $posts[ $status ] ) )[0]['attrs']['formId'];
 			$response = $this->rest(
 				'GET',
 				'/formwright/v1/token',

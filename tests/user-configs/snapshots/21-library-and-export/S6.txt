@@ -89,6 +89,16 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "spam": 0,
             "trash": 0
         }
+    },
+    {
+        "form_id": "5f210005-0000-4000-8000-000000000001",
+        "title": "Library contact",
+        "counts": {
+            "new": 0,
+            "read": 0,
+            "spam": 0,
+            "trash": 0
+        }
     }
 ]
 
@@ -146,6 +156,13 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "summary": "Ada Lovelace · ada@example.com"
     }
 ]
+
+== S6 GET /entries?form=password#1&status=new ==
+x-wp-total: 0
+x-wp-totalpages: 0
+status: 200
+cache-control: no-store, no-cache, must-revalidate, max-age=0
+[]
 
 == S6 GET /entries?form=private#1&status=new ==
 x-wp-total: 0

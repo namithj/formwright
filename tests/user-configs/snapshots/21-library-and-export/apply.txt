@@ -76,6 +76,22 @@ formwright_installed = a:2:{s:7:"version";s:5:"1.1.0";s:4:"time";i:1795082400;}
 <!-- /wp:paragraph -->
 <!-- /wp:formwright/confirmation -->
 <!-- /wp:formwright/form -->
+-- password (formwright_form/publish, slug password, title password)
+<!-- wp:formwright/form {"formId":"5f210005-0000-4000-8000-000000000001","title":"Library contact","autoresponder":{"enabled":true,"toField":"email","subject":"Thank you, {field:name}","body":"We received your message: {field:message}","format":"plain"}} -->
+<!-- wp:formwright/field-text {"name":"name","label":"Name","required":true} /-->
+
+<!-- wp:formwright/field-email {"name":"email","label":"Email","required":true} /-->
+
+<!-- wp:formwright/field-textarea {"name":"message","label":"Message","required":true} /-->
+
+<!-- wp:formwright/submit /-->
+
+<!-- wp:formwright/confirmation -->
+<!-- wp:paragraph -->
+<p>Thank you.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
 -- classic (page/publish, slug classic, title classic)
 [formwright id="900001"]
 -- block (page/publish, slug block, title block)
