@@ -1,13 +1,63 @@
 #!/usr/bin/env bash
-#
-# Upgrade-path scenarios S14 to S16.
-#
-# Stub in R00. From R02 this installs the 1.0.0 release ZIP, upgrades it to the
-# working tree and runs the stored-data scenarios against the result.
-#
-#   bin/test-upgrade-path.sh
-
+# Test the previous public ZIP and working tree against the same stored site.
 set -euo pipefail
 
-echo "test-upgrade-path: scenarios S14-S16 go live in R02, against the 1.0.0 release ZIP. Nothing to run yet."
-exit 0
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+repo="$PWD"
+core="${WP_TESTS_ABSPATH:-}"
+if [[ -z "$core" ]]; then
+	core="$(bash bin/install-wp-core.sh "${WP_CORE_VERSION:-latest}" "$repo/.cache/wp-core/${WP_CORE_VERSION:-latest}")"
+fi
+export WP_TESTS_ABSPATH="$core"
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+zip="${FW_PREVIOUS_ZIP:-$tmp/formwright.1.0.3.zip}"
+if [[ -z "${FW_PREVIOUS_ZIP:-}" ]]; then
+	curl -fsSL --retry 2 https://downloads.wordpress.org/plugin/formwright.1.0.3.zip -o "$zip"
+fi
+unzip -q "$zip" -d "$tmp/previous"
+previous="$tmp/previous/formwright/formwright.php"
+test -f "$previous"
+
+FW_UPGRADE_CACHE="$repo/tests/user-configs/snapshots/_previous"
+mkdir -p "$FW_UPGRADE_CACHE"
+export FW_UPGRADE_CACHE
+
+run_phase() {
+	local phase="$1" plugin="$2"
+	FW_UPGRADE_PHASE="$phase" FW_UPGRADE_PLUGIN_FILE="$plugin" \
+		"${PHP:-php}" vendor/phpunit/phpunit/phpunit --bootstrap tests/phpunit/bootstrap-user-configs.php \
+		--colors=never tests/phpunit/includes/UpgradePathTest.php
+}
+
+mutation="${FW_UPGRADE_MUTATION:-0}"
+matched=0
+for fixture in tests/user-configs/{0[1-9],1[0-9],20}-*.php; do
+	slug="$(basename "$fixture" .php)"
+	if [[ $# -gt 0 && "$slug" != "$1"* ]]; then
+		continue
+	fi
+	matched=1
+	export FW_UPGRADE_CONFIG="$slug"
+	unset WP_TESTS_SKIP_INSTALL WP_TESTS_MULTISITE
+	if [[ "$slug" == 19-* ]]; then
+		export WP_TESTS_MULTISITE=1
+	fi
+	echo "$slug — previous public release, upgrade and downgrade"
+	run_phase previous "$previous"
+	export WP_TESTS_SKIP_INSTALL=1
+	run_phase upgraded "$repo/formwright.php"
+	if [[ "$mutation" == 1 && "$slug" == 02-* ]]; then
+		sed 's/if ( ! isset( self::FORMATS\[ \$m\[1\] \] ) )/if ( "v1" === $m[1] || ! isset( self::FORMATS[ $m[1] ] ) )/' \
+			includes/class-render-token.php > "$tmp/class-render-token.php"
+		grep -Fq '"v1" === $m[1]' "$tmp/class-render-token.php"
+		if FW_UPGRADE_TOKEN_FILE="$tmp/class-render-token.php" run_phase mutated "$repo/formwright.php" > "$tmp/mutation.log" 2>&1; then
+			echo 'Mutation 11 survived.' >&2
+			exit 1
+		fi
+		grep -F 'S15: cached render token refused' "$tmp/mutation.log"
+	fi
+	run_phase downgraded "$previous"
+done
+test "$matched" -eq 1

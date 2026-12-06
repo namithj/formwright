@@ -1,11 +1,7 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
-{
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
-}
-From R02 this file holds the CSV and JSON bytes of an export.
+== CSV ==
+639643 bytes
+SHA-256 af98978a34477a48ddb2e1f45cb1676a1b81df7e877437eefaa52f26359b24c5
+
+== JSON ==
+1120952 bytes
+SHA-256 2068716b586e16052427e70b45a6d523c3dc74b74ca98212a175cd83443175a3

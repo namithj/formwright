@@ -162,7 +162,7 @@ test.describe( 'Forms admin: Entries', () => {
 		await clearEntries( requestUtils );
 	} );
 
-	test( 'the menu has Forms with Entries first, and the screen is a list table', async ( {
+	test( 'the Forms menu links to the library and Entries is a list table', async ( {
 		admin,
 		page,
 	} ) => {
@@ -173,7 +173,10 @@ test.describe( 'Forms admin: Entries', () => {
 		const submenu = page.locator(
 			'#toplevel_page_formwright .wp-submenu li:not(.wp-submenu-head) a'
 		);
-		await expect( submenu.first() ).toHaveText( 'Entries' );
+		await expect( submenu.first() ).toHaveText( 'All forms' );
+		await expect( submenu.filter( { hasText: 'Entries' } ) ).toHaveCount(
+			1
+		);
 		await expect(
 			page.locator( 'body.toplevel_page_formwright' )
 		).toHaveCount( 1 );
@@ -188,7 +191,7 @@ test.describe( 'Forms admin: Entries', () => {
 		await clearEntries( requestUtils );
 		await admin.visitAdminPage( 'admin.php', 'page=formwright' );
 		await expect(
-			page.getByText( 'No entries yet. Add a Form block to any page.' )
+			page.getByRole( 'link', { name: 'Create your first form' } )
 		).toBeVisible();
 
 		// With some entries stored, an empty view says so differently.

@@ -1,11 +1,982 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,name,email,message,gdpr
+1,5f090001-0000-4000-8000-000000000001,"2026-10-10 10:00:00",read,0,"Person 01",person01@eu-example.org,"Request number 1.",1
+2,5f090001-0000-4000-8000-000000000001,"2026-10-11 10:00:00",new,0,"Person 02",person02@eu-example.org,"Request number 2.",1
+3,5f090001-0000-4000-8000-000000000001,"2026-10-12 10:00:00",new,0,"Person 03",person03@eu-example.org,"Request number 3.",1
+4,5f090001-0000-4000-8000-000000000001,"2026-10-13 10:00:00",new,0,"Person 04",person04@eu-example.org,"Request number 4.",1
+5,5f090001-0000-4000-8000-000000000001,"2026-10-14 10:00:00",new,0,"Person 05",person05@eu-example.org,"Request number 5.",1
+6,5f090001-0000-4000-8000-000000000001,"2026-10-15 10:00:00",new,0,"Person 06",person06@eu-example.org,"Request number 6.",1
+7,5f090001-0000-4000-8000-000000000001,"2026-10-16 10:00:00",new,0,"Person 07",person07@eu-example.org,"Request number 7.",1
+8,5f090001-0000-4000-8000-000000000001,"2026-10-17 10:00:00",read,0,"Person 08",person08@eu-example.org,"Request number 8.",1
+9,5f090001-0000-4000-8000-000000000001,"2026-10-18 10:00:00",new,0,"Person 09",person09@eu-example.org,"Request number 9.",1
+10,5f090001-0000-4000-8000-000000000001,"2026-10-19 10:00:00",new,0,"Person 10",person10@eu-example.org,"Request number 10.",1
+11,5f090001-0000-4000-8000-000000000001,"2026-10-20 10:00:00",new,0,"Person 11",person11@eu-example.org,"Request number 11.",1
+12,5f090001-0000-4000-8000-000000000001,"2026-10-21 10:00:00",new,0,"Person 12",person12@eu-example.org,"Request number 12.",1
+13,5f090001-0000-4000-8000-000000000001,"2026-10-22 10:00:00",new,0,"Person 13",person13@eu-example.org,"Request number 13.",1
+14,5f090001-0000-4000-8000-000000000001,"2026-10-23 10:00:00",new,0,"Person 14",person14@eu-example.org,"Request number 14.",1
+15,5f090001-0000-4000-8000-000000000001,"2026-10-24 10:00:00",read,0,"Person 15",person15@eu-example.org,"Request number 15.",1
+16,5f090001-0000-4000-8000-000000000001,"2026-10-25 10:00:00",new,0,"Person 16",person16@eu-example.org,"Request number 16.",1
+17,5f090001-0000-4000-8000-000000000001,"2026-10-26 10:00:00",new,0,"Person 17",person17@eu-example.org,"Request number 17.",1
+18,5f090001-0000-4000-8000-000000000001,"2026-10-27 10:00:00",new,0,"Person 18",person18@eu-example.org,"Request number 18.",1
+19,5f090001-0000-4000-8000-000000000001,"2026-10-28 10:00:00",new,0,"Person 19",person19@eu-example.org,"Request number 19.",1
+20,5f090001-0000-4000-8000-000000000001,"2026-10-29 10:00:00",new,0,"Person 20",person20@eu-example.org,"Request number 20.",1
+21,5f090001-0000-4000-8000-000000000001,"2026-10-30 10:00:00",new,0,"Person 21",person21@eu-example.org,"Request number 21.",1
+22,5f090001-0000-4000-8000-000000000001,"2026-10-31 10:00:00",read,0,"Person 22",person22@eu-example.org,"Request number 22.",1
+23,5f090001-0000-4000-8000-000000000001,"2026-11-01 10:00:00",new,0,"Person 23",person23@eu-example.org,"Request number 23.",1
+24,5f090001-0000-4000-8000-000000000001,"2026-11-02 10:00:00",new,0,"Person 24",person24@eu-example.org,"Request number 24.",1
+25,5f090001-0000-4000-8000-000000000001,"2026-11-03 10:00:00",new,0,"Person 25",person25@eu-example.org,"Request number 25.",1
+26,5f090001-0000-4000-8000-000000000001,"2026-11-04 10:00:00",new,0,"Person 26",person26@eu-example.org,"Request number 26.",1
+27,5f090001-0000-4000-8000-000000000001,"2026-11-05 10:00:00",new,0,"Person 27",person27@eu-example.org,"Request number 27.",1
+28,5f090001-0000-4000-8000-000000000001,"2026-11-06 10:00:00",new,0,"Person 28",person28@eu-example.org,"Request number 28.",1
+29,5f090001-0000-4000-8000-000000000001,"2026-11-07 10:00:00",read,0,"Person 29",person29@eu-example.org,"Request number 29.",1
+30,5f090001-0000-4000-8000-000000000001,"2026-11-08 10:00:00",new,0,"Person 30",person30@eu-example.org,"Request number 30.",1
+31,5f090001-0000-4000-8000-000000000001,"2026-11-09 10:00:00",new,0,"Person 31",person31@eu-example.org,"Request number 31.",1
+32,5f090001-0000-4000-8000-000000000001,"2026-11-10 10:00:00",new,0,"Person 32",person32@eu-example.org,"Request number 32.",1
+33,5f090001-0000-4000-8000-000000000001,"2026-11-11 10:00:00",new,0,"Person 33",person33@eu-example.org,"Request number 33.",1
+34,5f090001-0000-4000-8000-000000000001,"2026-11-12 10:00:00",new,0,"Person 34",person34@eu-example.org,"Request number 34.",1
+35,5f090001-0000-4000-8000-000000000001,"2026-11-13 10:00:00",new,0,"Person 35",person35@eu-example.org,"Request number 35.",1
+36,5f090001-0000-4000-8000-000000000001,"2026-11-14 10:00:00",read,0,"Person 36",person36@eu-example.org,"Request number 36.",1
+37,5f090001-0000-4000-8000-000000000001,"2026-11-15 10:00:00",new,0,"Person 37",person37@eu-example.org,"Request number 37.",1
+38,5f090001-0000-4000-8000-000000000001,"2026-11-16 10:00:00",new,0,"Person 38",person38@eu-example.org,"Request number 38.",1
+39,5f090001-0000-4000-8000-000000000001,"2026-11-17 10:00:00",new,0,"Person 39",person39@eu-example.org,"Request number 39.",1
+40,5f090001-0000-4000-8000-000000000001,"2026-11-18 10:00:00",new,0,"Person 40",person40@eu-example.org,"Request number 40.",1
+{E1},5f090001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Lena Schmidt",lena@eu-example.org,"Please send me my data sheet.",1
+{E2},5f090001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Lena Schmidt",lena@eu-example.org,"Please send me my data sheet.",1
+{E3},5f090001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Lena Schmidt",lena@eu-example.org,"Please send me my data sheet.",1
+{E4},5f090001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Lena Schmidt",lena@eu-example.org,"Please send me my data sheet.",1
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "name",
+        "email",
+        "message",
+        "gdpr"
+    ],
+    "entries": [
+        {
+            "id": 1,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-10 10:00:00",
+            "status": "read",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person01@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 1."
+                ],
+                "name": [
+                    "Person 01"
+                ]
+            }
+        },
+        {
+            "id": 2,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-11 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person02@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 2."
+                ],
+                "name": [
+                    "Person 02"
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-12 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person03@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 3."
+                ],
+                "name": [
+                    "Person 03"
+                ]
+            }
+        },
+        {
+            "id": 4,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-13 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person04@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 4."
+                ],
+                "name": [
+                    "Person 04"
+                ]
+            }
+        },
+        {
+            "id": 5,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-14 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person05@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 5."
+                ],
+                "name": [
+                    "Person 05"
+                ]
+            }
+        },
+        {
+            "id": 6,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-15 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person06@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 6."
+                ],
+                "name": [
+                    "Person 06"
+                ]
+            }
+        },
+        {
+            "id": 7,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-16 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person07@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 7."
+                ],
+                "name": [
+                    "Person 07"
+                ]
+            }
+        },
+        {
+            "id": 8,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-17 10:00:00",
+            "status": "read",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person08@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 8."
+                ],
+                "name": [
+                    "Person 08"
+                ]
+            }
+        },
+        {
+            "id": 9,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-18 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person09@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 9."
+                ],
+                "name": [
+                    "Person 09"
+                ]
+            }
+        },
+        {
+            "id": 10,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person10@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 10."
+                ],
+                "name": [
+                    "Person 10"
+                ]
+            }
+        },
+        {
+            "id": 11,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-20 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person11@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 11."
+                ],
+                "name": [
+                    "Person 11"
+                ]
+            }
+        },
+        {
+            "id": 12,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-21 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person12@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 12."
+                ],
+                "name": [
+                    "Person 12"
+                ]
+            }
+        },
+        {
+            "id": 13,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-22 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person13@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 13."
+                ],
+                "name": [
+                    "Person 13"
+                ]
+            }
+        },
+        {
+            "id": 14,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-23 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person14@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 14."
+                ],
+                "name": [
+                    "Person 14"
+                ]
+            }
+        },
+        {
+            "id": 15,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-24 10:00:00",
+            "status": "read",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person15@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 15."
+                ],
+                "name": [
+                    "Person 15"
+                ]
+            }
+        },
+        {
+            "id": 16,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-25 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person16@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 16."
+                ],
+                "name": [
+                    "Person 16"
+                ]
+            }
+        },
+        {
+            "id": 17,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-26 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person17@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 17."
+                ],
+                "name": [
+                    "Person 17"
+                ]
+            }
+        },
+        {
+            "id": 18,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-27 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person18@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 18."
+                ],
+                "name": [
+                    "Person 18"
+                ]
+            }
+        },
+        {
+            "id": 19,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-28 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person19@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 19."
+                ],
+                "name": [
+                    "Person 19"
+                ]
+            }
+        },
+        {
+            "id": 20,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-29 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person20@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 20."
+                ],
+                "name": [
+                    "Person 20"
+                ]
+            }
+        },
+        {
+            "id": 21,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-30 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person21@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 21."
+                ],
+                "name": [
+                    "Person 21"
+                ]
+            }
+        },
+        {
+            "id": 22,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-10-31 10:00:00",
+            "status": "read",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person22@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 22."
+                ],
+                "name": [
+                    "Person 22"
+                ]
+            }
+        },
+        {
+            "id": 23,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-01 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person23@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 23."
+                ],
+                "name": [
+                    "Person 23"
+                ]
+            }
+        },
+        {
+            "id": 24,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-02 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person24@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 24."
+                ],
+                "name": [
+                    "Person 24"
+                ]
+            }
+        },
+        {
+            "id": 25,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-03 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person25@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 25."
+                ],
+                "name": [
+                    "Person 25"
+                ]
+            }
+        },
+        {
+            "id": 26,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-04 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person26@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 26."
+                ],
+                "name": [
+                    "Person 26"
+                ]
+            }
+        },
+        {
+            "id": 27,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-05 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person27@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 27."
+                ],
+                "name": [
+                    "Person 27"
+                ]
+            }
+        },
+        {
+            "id": 28,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-06 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person28@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 28."
+                ],
+                "name": [
+                    "Person 28"
+                ]
+            }
+        },
+        {
+            "id": 29,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-07 10:00:00",
+            "status": "read",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person29@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 29."
+                ],
+                "name": [
+                    "Person 29"
+                ]
+            }
+        },
+        {
+            "id": 30,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-08 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person30@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 30."
+                ],
+                "name": [
+                    "Person 30"
+                ]
+            }
+        },
+        {
+            "id": 31,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-09 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person31@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 31."
+                ],
+                "name": [
+                    "Person 31"
+                ]
+            }
+        },
+        {
+            "id": 32,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-10 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person32@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 32."
+                ],
+                "name": [
+                    "Person 32"
+                ]
+            }
+        },
+        {
+            "id": 33,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-11 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person33@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 33."
+                ],
+                "name": [
+                    "Person 33"
+                ]
+            }
+        },
+        {
+            "id": 34,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-12 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person34@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 34."
+                ],
+                "name": [
+                    "Person 34"
+                ]
+            }
+        },
+        {
+            "id": 35,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-13 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person35@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 35."
+                ],
+                "name": [
+                    "Person 35"
+                ]
+            }
+        },
+        {
+            "id": 36,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-14 10:00:00",
+            "status": "read",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person36@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 36."
+                ],
+                "name": [
+                    "Person 36"
+                ]
+            }
+        },
+        {
+            "id": 37,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-15 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person37@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 37."
+                ],
+                "name": [
+                    "Person 37"
+                ]
+            }
+        },
+        {
+            "id": 38,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-16 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person38@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 38."
+                ],
+                "name": [
+                    "Person 38"
+                ]
+            }
+        },
+        {
+            "id": 39,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-17 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person39@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 39."
+                ],
+                "name": [
+                    "Person 39"
+                ]
+            }
+        },
+        {
+            "id": 40,
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-18 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "person40@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Request number 40."
+                ],
+                "name": [
+                    "Person 40"
+                ]
+            }
+        },
+        {
+            "id": "{E1}",
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "lena@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Please send me my data sheet."
+                ],
+                "name": [
+                    "Lena Schmidt"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "lena@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Please send me my data sheet."
+                ],
+                "name": [
+                    "Lena Schmidt"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "lena@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Please send me my data sheet."
+                ],
+                "name": [
+                    "Lena Schmidt"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f090001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "lena@eu-example.org"
+                ],
+                "gdpr": [
+                    "1"
+                ],
+                "message": [
+                    "Please send me my data sheet."
+                ],
+                "name": [
+                    "Lena Schmidt"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

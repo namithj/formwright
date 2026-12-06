@@ -260,6 +260,22 @@ class FW_User_Config_Loader {
 	}
 
 	/**
+	 * Reattach test helpers to a site loaded by another plugin version.
+	 *
+	 * @param array $config Loaded config.
+	 * @param array $state  Fixture IDs from the previous process.
+	 */
+	public static function resume( array $config, array $state ) {
+		self::install_environment( $config );
+		self::$post_ids = $state['posts'];
+		self::$user_ids = $state['users'];
+		self::apply_site( $config['site'] );
+		foreach ( $config['mu_plugins'] as $snippet ) {
+			require_once __DIR__ . '/mu/' . basename( $snippet );
+		}
+	}
+
+	/**
 	 * Remove the posts and users an earlier apply() in this process created (a variant is the same config applied again).
 	 */
 	private static function remove_applied() {

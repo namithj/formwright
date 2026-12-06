@@ -21,7 +21,7 @@ function formwright_e2e_dump_posts() {
 
 	$posts = get_posts(
 		[
-			'post_type'      => 'any',
+			'post_type'      => array_merge( array_values( get_post_types( [ 'exclude_from_search' => false ] ) ), [ 'formwright_form' ] ),
 			'post_status'    => [ 'publish', 'draft', 'pending', 'private', 'future' ],
 			'posts_per_page' => -1,
 			'orderby'        => 'ID',
@@ -56,7 +56,7 @@ function formwright_e2e_dump_posts() {
 			'password'  => '' !== (string) $post->post_password,
 			'link'      => is_post_type_viewable( $post->post_type ) && ! $is_template ? (string) get_permalink( $post ) : '',
 			'hasBlocks' => has_blocks( $post ),
-			'hasForms'  => false !== strpos( $post->post_content, '<!-- wp:formwright/' ),
+			'hasForms'  => false !== strpos( $post->post_content, '<!-- wp:formwright/' ) || has_shortcode( $post->post_content, 'formwright' ),
 			'forms'     => $count_forms( $post->post_content ),
 		];
 	}

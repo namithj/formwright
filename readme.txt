@@ -1,10 +1,10 @@
-=== Formwright by Smartlogix – Contact Form & Block Form Builder ===
+=== Formwright by Namith Jawahar – Contact Form & Block Form Builder ===
 Contributors: namithjawahar
 Tags: contact form, form builder, forms, gutenberg form, block editor
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,13 @@ Build forms right in the block editor. Entries, email notifications and spam pro
 
 Formwright adds a Form block to the block editor. Put it on any page or post, add field blocks inside it, publish, and the form works: it stores every submission as an entry in wp-admin, emails you, shows the visitor a confirmation and keeps spam out without a CAPTCHA.
 
+Visit the [Formwright website](https://formwrightplugin.com/) for step-by-step lessons, developer documentation and a live WordPress Playground demo. Watch the [Formwright Tutorials for WordPress playlist](https://www.youtube.com/playlist?list=PLaglOKmp47uk) on YouTube.
+
 The form looks like the rest of your site. It uses your theme's fonts, colours and spacing, so there is no separate style to learn.
+
+**Reuse forms and work with entries**
+
+Publish a form under Forms → All forms and place it on several pages using a Form Reference block or the library shortcode. The same shortcode works in Elementor’s Shortcode widget and in the Classic Editor. Send an automatic reply and filter, search or export the form’s submissions from Entries.
 
 **Build forms with blocks**
 
@@ -27,9 +33,9 @@ The form looks like the rest of your site. It uses your theme's fonts, colours a
 
 **Entries in wp-admin**
 
-* Every submission is stored on your site and listed under Forms, Entries, with the form, the date and a summary of what was sent.
-* Filter by form or status. Open an entry to see everything the visitor sent, even after you change the form later.
-* Mark entries read or unread, star them, mark them as spam, move them to the trash, or delete them for good.
+* Stored submissions appear under Forms, Entries, with the form, date and a summary of what was sent.
+* Filter by form, status or date, and search submitted values within a form. Open an entry to see the original values after you edit the form.
+* Use row or bulk actions to manage entries. Download the current view as CSV or JSON.
 * Visitor input is always shown as plain text. A web address becomes a link only when it starts with http or https.
 
 **Email notifications**
@@ -37,8 +43,8 @@ The form looks like the rest of your site. It uses your theme's fonts, colours a
 * Each form emails the site's admin address by default, or the addresses you choose under Forms, Settings, Email.
 * Add more notifications per form with their own recipients and subject, and use merge tags such as the form title and any field value.
 * An HTML email template with your logo, an accent colour and a footer, plus a plain-text version.
-* If an email fails, the entry is already stored, so nothing is lost.
-* Limits on mail sent to visitors (for example when a merge tag picks the recipient) protect your sender reputation: once per address per form every ten minutes, and daily and hourly caps.
+* When entry storage is enabled, the entry is saved before any email is sent.
+* Enable the Autoresponder to send an acknowledgement to a submitted Email field after staff notifications. Visitor-addressed mail shares a ten-minute limit per address and form, a daily cap per form and an hourly cap per site.
 
 **Spam protection without a CAPTCHA**
 
@@ -59,7 +65,7 @@ The form looks like the rest of your site. It uses your theme's fonts, colours a
 
 **Privacy**
 
-* Entries are stored in your own database. Nothing is sent to another site or service.
+* Entries are stored in your WordPress database. Any configured notifications use your site’s WordPress mail setup.
 * IP addresses and browser user agents are not stored unless you turn that on.
 * Set a retention period under Forms, Settings, Privacy and old entries are deleted automatically.
 * Works with the WordPress personal data exporter and eraser, and adds suggested text to the privacy policy guide.
@@ -72,7 +78,7 @@ The form looks like the rest of your site. It uses your theme's fonts, colours a
 
 **Coming soon**
 
-File uploads, conditional logic, multi-step forms, entry exports, a shortcode and a forms library are on the roadmap and arriving in upcoming releases.
+The roadmap includes file uploads, conditional logic and multi-step forms.
 
 == Installation ==
 
@@ -95,7 +101,7 @@ In your own WordPress database, in six tables named `{prefix}formwright_forms`, 
 
 = Will updates break my site? =
 
-Updates are not meant to. The stored data has a written format that releases must keep, the minimum versions (WordPress 6.8, PHP 7.4) are not raised, and each release has to pass a test suite that runs twenty sample site configurations (block and classic themes, multisite, other languages, heavy and damaged data, and pages cached for days) one after another. If something still goes wrong, please open a thread in the support forum.
+Updates are not meant to. The stored data has a written format that releases must keep, the minimum versions (WordPress 6.8, PHP 7.4) are not raised, and each release has to pass a test suite that runs twenty-one sample site configurations (block and classic themes, multisite, other languages, heavy and damaged data, and pages cached for days) one after another. If something still goes wrong, please open a thread in the support forum.
 
 = My form emails do not arrive. What should I do? =
 
@@ -105,9 +111,9 @@ First check that the entry appears under Forms, Entries: if it does, the form wo
 
 Yes. The token that proves a form came from your site is valid for seven days, and the form refreshes it in the background when needed, so a cached page keeps working. Without JavaScript, the confirmation comes back in the page URL; a cache that ignores query strings can hide that confirmation, but the entry is stored. If your site sits behind a CDN or proxy that does not pass on the visitor's real IP address, use the `formwright_client_ip` filter so the limits count visitors separately.
 
-= What happens if I deactivate Formwright? =
+= What happens if I deactivate or delete Formwright? =
 
-Your entries and settings stay in the database. While the plugin is off, WordPress shows only the static content saved inside the form blocks, that is your layout blocks (headings, paragraphs, columns and so on) and the confirmation text; the fields are not shown and nobody can submit. Activate it again and everything comes back. Deleting the plugin in 1.0 also leaves the data in place.
+Your entries and settings stay in the database. While the plugin is off, WordPress shows only the static content saved inside the form blocks, that is your layout blocks (headings, paragraphs, columns and so on) and the confirmation text; the fields are not shown and nobody can submit. Activate it again to restore the forms. Deleting Formwright keeps its data by default. To permanently remove entries, library forms and plugin settings, enable Delete Formwright data on uninstall under Forms, Settings, Advanced before deleting the plugin. On multisite, each site chooses separately.
 
 = What data does Formwright store about visitors? =
 
@@ -142,11 +148,17 @@ To build the plugin from source:
 1. Add a Form block anywhere and build it like any other block.
 2. Inherits your theme's fonts, colours and spacing. No CSS needed.
 3. Start from a ready-made pattern.
-4. Every submission is stored in a familiar WordPress screen.
+4. Search, filter, update and export saved submissions from Entries.
 5. Full details, even after you change the form.
 6. Notifications and spam protection in one place.
 
 == Changelog ==
+
+= 1.1.0 =
+* Reuse forms from the Forms library with the Form Reference block or the [formwright] shortcode.
+* Send an automatic reply to the visitor.
+* Search, filter, update in bulk and export entries as CSV or JSON.
+* Choose whether deleting Formwright should also delete its data.
 
 = 1.0.0 =
 * First release. Block-native forms with twelve field types, six ready-made patterns, submissions with or without JavaScript and behind page caches, entries in wp-admin, email notifications, invisible spam protection and rate limiting, settings and privacy tools.

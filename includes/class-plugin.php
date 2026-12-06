@@ -64,6 +64,7 @@ class Plugin {
 		Form_Id_Writer::init();
 		Assets::init();
 		Form_Renderer::init();
+		Form_Library::init();
 		Rest_Public::init();
 		Rest_Submit::init();
 		Rest_Token::init();

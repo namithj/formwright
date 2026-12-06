@@ -1,11 +1,162 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,name,phone,time,email,consent,message
+{E1},5f030002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,"Grace Hopper","'+44 20 7946 0000",afternoon,,,
+{E2},5f030003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,"Alan Turing",,,alan@example.net,,"A question about the landing page offer."
+{E3},5f030001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,,,,ada@example.com,1,
+{E4},5f030002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,"Grace Hopper","'+44 20 7946 0000",afternoon,,,
+{E5},5f030002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,"Grace Hopper","'+44 20 7946 0000",afternoon,,,
+{E6},5f030003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,"Alan Turing",,,alan@example.net,,"A question about the landing page offer."
+{E7},5f030001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,,,,ada@example.com,1,
+{E8},5f030002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,"Grace Hopper","'+44 20 7946 0000",afternoon,,,
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "name",
+        "phone",
+        "time",
+        "email",
+        "consent",
+        "message"
+    ],
+    "entries": [
+        {
+            "id": "{E1}",
+            "form_id": "5f030002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "name": [
+                    "Grace Hopper"
+                ],
+                "phone": [
+                    "+44 20 7946 0000"
+                ],
+                "time": [
+                    "afternoon"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f030003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "alan@example.net"
+                ],
+                "message": [
+                    "A question about the landing page offer."
+                ],
+                "name": [
+                    "Alan Turing"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f030001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "consent": [
+                    "1"
+                ],
+                "email": [
+                    "ada@example.com"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f030002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "name": [
+                    "Grace Hopper"
+                ],
+                "phone": [
+                    "+44 20 7946 0000"
+                ],
+                "time": [
+                    "afternoon"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "5f030002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "name": [
+                    "Grace Hopper"
+                ],
+                "phone": [
+                    "+44 20 7946 0000"
+                ],
+                "time": [
+                    "afternoon"
+                ]
+            }
+        },
+        {
+            "id": "{E6}",
+            "form_id": "5f030003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "alan@example.net"
+                ],
+                "message": [
+                    "A question about the landing page offer."
+                ],
+                "name": [
+                    "Alan Turing"
+                ]
+            }
+        },
+        {
+            "id": "{E7}",
+            "form_id": "5f030001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "consent": [
+                    "1"
+                ],
+                "email": [
+                    "ada@example.com"
+                ]
+            }
+        },
+        {
+            "id": "{E8}",
+            "form_id": "5f030002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "name": [
+                    "Grace Hopper"
+                ],
+                "phone": [
+                    "+44 20 7946 0000"
+                ],
+                "time": [
+                    "afternoon"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

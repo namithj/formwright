@@ -22,6 +22,8 @@ init 10 Formwright\Cron::maybe_schedule
 init 4 Formwright\Assets::register
 init 5 Formwright\Plugin::register_blocks
 init 5 Formwright\Settings_Page::register
+manage_formwright_form_posts_columns 10 Formwright\Form_Library::columns
+manage_formwright_form_posts_custom_column 10 Formwright\Form_Library::shortcode_column
 map_meta_cap 10 Formwright\Access::map_meta_cap
 option_formwright_advanced_debug_log 10 Formwright\Settings::guard_stored_value
 option_formwright_advanced_delete_on_uninstall 10 Formwright\Settings::guard_stored_value
@@ -48,6 +50,7 @@ option_formwright_spam_js_token 10 Formwright\Settings::guard_stored_value
 option_formwright_spam_min_seconds 10 Formwright\Settings::guard_stored_value
 option_formwright_spam_rate_limit_per_minute 10 Formwright\Settings::guard_stored_value
 option_formwright_spam_spam_action 10 Formwright\Settings::guard_stored_value
+parent_file 10 Formwright\Admin_Menu::library_parent
 pre_render_block -1000 Formwright\Source_Stack::on_pre_render_block
 pre_render_block 0 Formwright\Form_Renderer::on_pre_render_block
 pre_render_block PHP_INT_MAX Formwright\Form_Renderer::on_pre_render_block_end
@@ -59,6 +62,7 @@ render_block PHP_INT_MAX Formwright\Source_Stack::on_render_block
 rest_api_init 10 Formwright\Rest_Entries::register
 rest_api_init 10 Formwright\Rest_Submit::register
 rest_api_init 10 Formwright\Rest_Token::register
+rest_pre_dispatch 10 Formwright\Form_Library::guard_rest_read
 rest_pre_dispatch 10 Formwright\Rest_Public::pre_dispatch
 screen_options_show_screen 10 Formwright\Admin_Menu::hide_settings_screen_options
 set_screen_option_formwright_entries_per_page 10 Formwright\Entries_Screen::save_per_page
@@ -71,6 +75,8 @@ update_option_sidebars_widgets 10 Formwright\Form_Index::reindex_widgets
 update_option_widget_block 10 Formwright\Form_Index::reindex_widgets
 updated_option 10 Formwright\Settings::on_option_change
 upgrader_process_complete 10 Formwright\Form_Index::on_upgrader_complete
+use_block_editor_for_post 101 Formwright\Form_Library::use_block_editor
+use_block_editor_for_post_type 101 Formwright\Form_Library::use_block_editor
 widget_block_content 1 Formwright\Source_Stack::on_widget_start
 widget_block_content PHP_INT_MAX Formwright\Source_Stack::on_widget_end
 wp 10 Formwright\Assets::prescan

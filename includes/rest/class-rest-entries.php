@@ -40,6 +40,7 @@ class Rest_Entries {
 	 * @return void
 	 */
 	public static function register() {
+		Entries_Export::register();
 		register_rest_route(
 			Rest_Public::REST_NAMESPACE,
 			'/entries',

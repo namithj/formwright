@@ -48,9 +48,41 @@ class Mail_Limits {
 	 * @return string Empty when the mail may go out, otherwise the limit that stopped it: address, daily or hourly.
 	 */
 	public static function reserve( $address, $form_id ) {
+		global $wpdb;
+
+		// ponytail: one short lock per site serializes the address and cap checks. Move all
+		// three counters to an atomic store if visitor-addressed traffic outgrows this lock.
+		$lock = 'formwright-mail-' . md5( DB_NAME . ':' . $wpdb->options );
+		if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $lock, 2 ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Connection-owned lock; never cached.
+			return 'unavailable';
+		}
+		try {
+			return self::reserve_locked( $address, $form_id );
+		} finally {
+			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Release the connection-owned lock.
+		}
+	}
+
+	/**
+	 * Read and update the same C-6.4 counters while holding the site lock.
+	 *
+	 * @param string $address Recipient.
+	 * @param string $form_id Effective formId.
+	 * @return string
+	 */
+	private static function reserve_locked( $address, $form_id ) {
 		$address_key = self::address_key( $address, $form_id );
 		$day_key     = self::day_key( $form_id );
 		$hour_key    = self::hour_key();
+
+		if ( ! wp_using_ext_object_cache() ) {
+			// A previous reservation in this request may have cached an older value.
+			wp_cache_delete( 'notoptions', 'options' );
+			foreach ( [ $address_key, $day_key, $hour_key ] as $key ) {
+				wp_cache_delete( '_transient_' . $key, 'options' );
+				wp_cache_delete( '_transient_timeout_' . $key, 'options' );
+			}
+		}
 
 		if ( false !== get_transient( $address_key ) ) {
 			Log::add( 'mail', 'info', 'A mail to a visitor-supplied address was skipped: one was sent to it from this form in the last 10 minutes.', [ 'limit' => 'address' ], $form_id );
@@ -71,9 +103,11 @@ class Mail_Limits {
 			return 'hourly';
 		}
 
-		set_transient( $address_key, 1, self::ADDRESS_WINDOW );
-		set_transient( $day_key, $day_count + 1, DAY_IN_SECONDS + HOUR_IN_SECONDS );
-		set_transient( $hour_key, $hour_count + 1, 2 * HOUR_IN_SECONDS );
+		if ( ! set_transient( $address_key, 1, self::ADDRESS_WINDOW ) ||
+			! set_transient( $day_key, $day_count + 1, DAY_IN_SECONDS + HOUR_IN_SECONDS ) ||
+			! set_transient( $hour_key, $hour_count + 1, 2 * HOUR_IN_SECONDS ) ) {
+			return 'unavailable';
+		}
 		return '';
 	}
 

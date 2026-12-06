@@ -13,7 +13,7 @@ const blueprint = {
 	meta: {
 		title: 'Formwright demo',
 		author: 'namithj',
-		description: 'A block-editor contact form on Twenty Twenty-Five, with sample entries.',
+		description: 'A block-editor contact form, reusable form embeds and sample entries on Twenty Twenty-Five.',
 		categories: [ 'Forms' ],
 	},
 	landingPage: '/wp-admin/post.php?post=100&action=edit',

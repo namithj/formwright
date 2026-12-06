@@ -345,7 +345,7 @@ class Field_Types {
 	}
 
 	/**
-	 * Attributes of the form block (C-2.3). "autoresponder" is reserved for 1.1.0; it exists from 1.0 so no stored form ever lacks it.
+	 * Attributes of the form block (C-2.3). "autoresponder" was reserved in 1.0 and became active in 1.1.0.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */

@@ -1,11 +1,205 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,email,nom,date_livraison,creneau,consentement,message
+2,5f130001-0000-4000-8000-000000000001,"2026-11-17 18:29:59",read,0,etienne@example.fr,"Étienne Müller",2026-11-25,apres-midi,1,"Sonner deux fois."
+3,5f130001-0000-4000-8000-000000000001,"2026-11-18 18:30:00",read,0,zoe@example.fr,"Zoé Lefèvre",2027-01-15,matin,1,
+1,5f130001-0000-4000-8000-000000000001,"2026-11-18 20:30:00",new,0,camille@example.fr,"Camille Durand",2026-12-05,matin,1,"Livraison avant Noël, merci."
+{E1},5f130002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,camille@example.fr,,,,,
+{E2},5f130001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,camille@example.fr,"Camille Durand",2026-12-05,matin,1,"Livraison avant Noël, merci."
+{E3},5f130002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,camille@example.fr,,,,,
+{E4},5f130002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,camille@example.fr,,,,,
+{E5},5f130001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,camille@example.fr,"Camille Durand",2026-12-05,matin,1,"Livraison avant Noël, merci."
+{E6},5f130002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,camille@example.fr,,,,,
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "email",
+        "nom",
+        "date_livraison",
+        "creneau",
+        "consentement",
+        "message"
+    ],
+    "entries": [
+        {
+            "id": 2,
+            "form_id": "5f130001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-17 18:29:59",
+            "status": "read",
+            "starred": false,
+            "values": {
+                "consentement": [
+                    "1"
+                ],
+                "creneau": [
+                    "apres-midi"
+                ],
+                "date_livraison": [
+                    "2026-11-25"
+                ],
+                "email": [
+                    "etienne@example.fr"
+                ],
+                "message": [
+                    "Sonner deux fois."
+                ],
+                "nom": [
+                    "Étienne Müller"
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "form_id": "5f130001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-18 18:30:00",
+            "status": "read",
+            "starred": false,
+            "values": {
+                "consentement": [
+                    "1"
+                ],
+                "creneau": [
+                    "matin"
+                ],
+                "date_livraison": [
+                    "2027-01-15"
+                ],
+                "email": [
+                    "zoe@example.fr"
+                ],
+                "nom": [
+                    "Zoé Lefèvre"
+                ]
+            }
+        },
+        {
+            "id": 1,
+            "form_id": "5f130001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-18 20:30:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "consentement": [
+                    "1"
+                ],
+                "creneau": [
+                    "matin"
+                ],
+                "date_livraison": [
+                    "2026-12-05"
+                ],
+                "email": [
+                    "camille@example.fr"
+                ],
+                "message": [
+                    "Livraison avant Noël, merci."
+                ],
+                "nom": [
+                    "Camille Durand"
+                ]
+            }
+        },
+        {
+            "id": "{E1}",
+            "form_id": "5f130002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "camille@example.fr"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f130001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "consentement": [
+                    "1"
+                ],
+                "creneau": [
+                    "matin"
+                ],
+                "date_livraison": [
+                    "2026-12-05"
+                ],
+                "email": [
+                    "camille@example.fr"
+                ],
+                "message": [
+                    "Livraison avant Noël, merci."
+                ],
+                "nom": [
+                    "Camille Durand"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f130002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "camille@example.fr"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f130002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "camille@example.fr"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "5f130001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "consentement": [
+                    "1"
+                ],
+                "creneau": [
+                    "matin"
+                ],
+                "date_livraison": [
+                    "2026-12-05"
+                ],
+                "email": [
+                    "camille@example.fr"
+                ],
+                "message": [
+                    "Livraison avant Noël, merci."
+                ],
+                "nom": [
+                    "Camille Durand"
+                ]
+            }
+        },
+        {
+            "id": "{E6}",
+            "form_id": "5f130002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "camille@example.fr"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

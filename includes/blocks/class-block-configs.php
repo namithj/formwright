@@ -63,13 +63,17 @@ class Block_Configs {
 	 * @return array<string, mixed>
 	 */
 	public static function all() {
-		$blocks = [ self::form(), self::submit(), self::confirmation() ];
+		$blocks = [ self::form(), self::submit(), self::confirmation(), self::form_ref() ];
 		foreach ( Field_Types::types() as $type ) {
 			$blocks[] = self::field( $type );
 		}
 
 		return [
 			'blocks'             => $blocks,
+			'editor_scope'       => [
+				'post_types' => [ Form_Library::POST_TYPE ],
+				'allow_only' => array_merge( [ 'formwright/*' ], self::form_children() ),
+			],
 			'block_categories'   => [
 				[
 					'slug'  => self::CATEGORY,
@@ -84,6 +88,51 @@ class Block_Configs {
 				],
 			],
 			'patterns'           => Pattern_Configs::all(),
+		];
+	}
+
+	/**
+	 * The Form Reference block.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function form_ref() {
+		return [
+			'id'      => Form_Library::BLOCK,
+			'args'    => [
+				'title'       => __( 'Form Reference', 'formwright' ),
+				'description' => __( 'Embed a form from the Forms library.', 'formwright' ),
+				'category'    => self::CATEGORY,
+				'icon'        => 'feedback',
+				'textdomain'  => 'formwright',
+				'editorStyle' => Assets::STYLE,
+			],
+			'fields'  => [
+				[
+					'name'        => 'ref',
+					'type'        => 'entity_select',
+					'label'       => __( 'Library form', 'formwright' ),
+					'entity_kind' => 'postType',
+					'entity_name' => Form_Library::POST_TYPE,
+					'default'     => 0,
+				],
+			],
+			'render'  => [
+				'mode'     => 'dynamic',
+				'callback' => [ Form_Library::class, 'block' ],
+			],
+			'preview' => [
+				'mode' => 'server',
+				'when' => [
+					'rules' => [
+						[
+							'field'    => 'ref',
+							'operator' => '>',
+							'value'    => 0,
+						],
+					],
+				],
+			],
 		];
 	}
 
@@ -332,7 +381,7 @@ class Block_Configs {
 					],
 				],
 			],
-			// Not shown in the inspector until 1.1.0; it exists from 1.0 so that no stored form lacks it (C-2.3).
+			// Edited as a single object by the Formwright editor inspector.
 			'attributes'   => [
 				'autoresponder' => $attributes['autoresponder'],
 			],
@@ -349,8 +398,9 @@ class Block_Configs {
 				],
 			],
 			'inner_blocks' => [
-				'allowed'  => self::form_children(),
-				'template' => self::form_template(),
+				'allowed'       => self::form_children(),
+				'template'      => self::form_template(),
+				'template_lock' => false,
 			],
 		];
 	}

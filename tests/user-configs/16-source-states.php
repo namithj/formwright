@@ -291,9 +291,4 @@ return [
 	],
 	'privacy_email' => 'ada@example.com',
 	'checks'        => [ 'source_states' ],
-	'skip'          => [
-		'S14' => 'pending: R02',
-		'S15' => 'pending: R02',
-		'S16' => 'pending: R02',
-	],
 ];

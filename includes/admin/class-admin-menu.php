@@ -40,6 +40,7 @@ class Admin_Menu {
 	public static function init() {
 		add_action( 'admin_menu', [ self::class, 'add_menu' ] );
 		add_action( 'admin_enqueue_scripts', [ self::class, 'enqueue' ] );
+		add_filter( 'parent_file', [ self::class, 'library_parent' ] );
 		add_filter( 'screen_options_show_screen', [ self::class, 'hide_settings_screen_options' ], 10, 2 );
 		Entries_Screen::init();
 	}
@@ -69,7 +70,7 @@ class Admin_Menu {
 		$entries = add_menu_page(
 			__( 'Entries', 'formwright' ),
 			__( 'Forms', 'formwright' ),
-			'formwright_view_entries',
+			current_user_can( 'edit_posts' ) ? 'edit_posts' : 'formwright_view_entries',
 			self::SLUG_ENTRIES,
 			[ Entries_Screen::class, 'render' ],
 			'dashicons-feedback',
@@ -80,8 +81,22 @@ class Admin_Menu {
 			add_action( 'load-' . $entries, [ Entries_Screen::class, 'load' ] );
 		}
 
-		// The first submenu item replaces the duplicate top-level entry.
+		$library = 'edit.php?post_type=' . Form_Library::POST_TYPE;
+		add_submenu_page( self::SLUG_ENTRIES, __( 'All forms', 'formwright' ), __( 'All forms', 'formwright' ), 'edit_posts', $library );
+		add_submenu_page( self::SLUG_ENTRIES, __( 'Add form', 'formwright' ), __( 'Add form', 'formwright' ), 'edit_posts', 'post-new.php?post_type=' . Form_Library::POST_TYPE );
+		remove_submenu_page( self::SLUG_ENTRIES, self::SLUG_ENTRIES );
 		add_submenu_page( self::SLUG_ENTRIES, __( 'Entries', 'formwright' ), __( 'Entries', 'formwright' ), 'formwright_view_entries', self::SLUG_ENTRIES, [ Entries_Screen::class, 'render' ] );
+	}
+
+	/**
+	 * Highlight Forms on the library's core screens.
+	 *
+	 * @param string $parent Menu parent.
+	 * @return string
+	 */
+	public static function library_parent( $parent ) {
+		$screen = get_current_screen();
+		return $screen && Form_Library::POST_TYPE === $screen->post_type ? self::SLUG_ENTRIES : $parent;
 	}
 
 	/**

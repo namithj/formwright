@@ -15,10 +15,12 @@ A short acknowledgement can reassure a visitor that their message arrived. Becau
 
 ## Step by step
 
-1. On your test site, edit the practice page you made with the **Contact form** pattern and select the parent **Form** block. Under **Notifications → More notifications**, add a row. Keep **Email the site default recipient** on so you can also check the staff notification.
-2. Turn on **Send this notification** in the new row. Set **To** to `{field:email}` on its own. A recipient tag must reference an **Email** block on this form. Enter `We received your message` in **Subject** and `Thanks for contacting {site:name}.` in **Message**. Set **Format** to **Plain text**, then save the page.
+1. With Formwright 1.1.0 or later, edit your practice contact form and select its parent **Form** block. Leave **Email the site default recipient** on under **Notifications** so you can check the staff notification.
+2. Open **Autoresponder** and turn on **Send an automatic reply**. In **Send to**, choose the form’s **Email** field. Enter `We received your message` in **Subject** and `Thanks for contacting {site:name}.` in **Message**. Set **Format** to **Plain text** and save the form.
 3. Submit the published form using a test address you control. Check that the new acknowledgement is addressed to that mailbox. Within ten minutes, submit again with the same address and a different value in **Subject**. Expect one acknowledgement for that address, two default notifications and two entries when entry storage is enabled.
 4. Open **Forms → Settings → Email** and find **Emails to visitors per form, per day** and **Emails to visitors on the whole site, per hour**. They default to 100 per form per UTC day and 200 across the site per UTC hour. The acknowledgement can be held back by either cap, or by the ten-minute pause for that address on that form.
+
+<img src="/assets/img/screenshots/learn/autoresponder.webp" width="280" height="536" alt="The Autoresponder panel has Email selected as the recipient, an acknowledgement subject and message, and Plain text selected." loading="lazy">
 
 <img src="/assets/img/screenshots/learn/email-visitor-caps.webp" width="975" height="216" alt="The Email settings showing the separate per-form daily and whole-site hourly limits for messages to visitors." loading="lazy">
 
@@ -40,4 +42,4 @@ On a test site, note your current cap values. Set **Emails to visitors per form,
 
 ## Going further
 
-Use a separate notification with a fixed address in **To** for staff mail. This keeps its recipients independent of the visitor-mail limits.
+On Formwright 1.0, you can send the same acknowledgement from **Notifications → More notifications**. Add a notification and set **To** to `{field:email}`, using the field name of an Email block. Visitor-addressed notifications share the same limits as the autoresponder. For staff mail, use a fixed address.

@@ -372,9 +372,4 @@ JSON
 	'privacy_email' => 'linus@example.org',
 	'resave_writes' => true,
 	'checks'        => [ 'entry_details', 'resave' ],
-	'skip'          => [
-		'S14' => 'pending: R02',
-		'S15' => 'pending: R02',
-		'S16' => 'pending: R02',
-	],
 ];

@@ -21,7 +21,7 @@ A page cache can serve the same form HTML to many visitors. That HTML includes a
 4. Forward token and submit requests to WordPress and keep token responses out of the cache. After editing the form, purge any cached page that shows it so visitors get the current fields.
 
 <figure>
-  <img src="/assets/img/screenshots/learn/runtime-cache-entry.webp" width="848" height="274" loading="lazy" alt="The Entries screen lists a practice submission called Cached Page Check.">
+  <img src="/assets/img/screenshots/learn/runtime-cache-entry.webp" width="1078" height="324" loading="lazy" alt="The Entries screen lists a practice submission called Cached Page Check.">
   <figcaption>Use the saved entry to verify a test from the cached page.</figcaption>
 </figure>
 

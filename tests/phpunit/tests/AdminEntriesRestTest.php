@@ -265,6 +265,64 @@ class AdminEntriesRestTest extends FW_Admin_Test_Case {
 	}
 
 	/**
+	 * A filtered CSV download escapes every formula starter and uses the optional BOM.
+	 */
+	public function test_csv_download_keeps_filter_and_escapes_formula_starters() {
+		$this->be_admin();
+		$values = [ '=1+1', '+1', '-1', '@SUM(1)', "\ttab", "\rcarriage" ];
+		foreach ( $values as $value ) {
+			$this->add_entry(
+				[
+					'message' => $value,
+					'name'    => 'Keep',
+				]
+			);
+		}
+		$this->add_entry(
+			[
+				'name'    => 'Exclude',
+				'message' => 'Something else',
+			]
+		);
+		$request = new WP_REST_Request( 'GET', '/formwright/v1/entries/export' );
+		$request->set_query_params(
+			[
+				'format' => 'csv',
+				'bom'    => 'true',
+				'form'   => $this->schema()->form_id,
+				's'      => 'Keep',
+				'order'  => 'asc',
+			]
+		);
+
+		$response = rest_do_request( $request );
+		$this->assertSame( 200, $response->get_status() );
+		ob_start();
+		$served = Formwright\Entries_Export::serve( false, $response, $request );
+		$bytes  = ob_get_clean();
+		$this->assertTrue( $served );
+		$this->assertStringStartsWith( "\xEF\xBB\xBF", $bytes );
+		$this->assertStringNotContainsString( 'Exclude', $bytes );
+		foreach ( $values as $value ) {
+			$this->assertStringContainsString( "'" . $value, $bytes );
+		}
+	}
+
+	/**
+	 * Core REST matches routes case-insensitively. The library guard must do so too.
+	 */
+	public function test_library_rest_is_private() {
+		wp_set_current_user( 0 );
+		foreach ( [ '/wp/v2/formwright_form', '/wp/v2/FORMWRIGHT_FORM' ] as $route ) {
+			$this->assertSame( 401, rest_do_request( new WP_REST_Request( 'GET', $route ) )->get_status() );
+		}
+		$this->be_role( 'subscriber' );
+		$this->assertSame( 403, rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/formwright_form' ) )->get_status() );
+		$this->be_role( 'editor' );
+		$this->assertSame( 200, rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/formwright_form' ) )->get_status() );
+	}
+
+	/**
 	 * PATCH changes status and star; DELETE removes the entry with values and meta.
 	 *
 	 * @return void

@@ -26,6 +26,8 @@ Formwright can include matching entries when WordPress handles a personal data r
   <figcaption>WordPress shows suggested Formwright policy text in the Policy Guide.</figcaption>
 </figure>
 
+The **Export CSV** and **Export JSON** buttons on the Entries screen download a filtered list of submissions. Use WordPress’s personal data tools when handling a request for a specific person’s data.
+
 ## Try it yourself
 
 Compare the exported Formwright section to the practice entry you sent. Then repeat the export after erasing the sample entry and verify the report no longer includes that entry. Keep this exercise on a disposable site and use a fresh sample address each time.

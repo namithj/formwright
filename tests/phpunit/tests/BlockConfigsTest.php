@@ -22,7 +22,7 @@ class BlockConfigsTest extends WP_UnitTestCase {
 	 * @return string[]
 	 */
 	private function block_names() {
-		$names = [ 'formwright/form', 'formwright/submit', 'formwright/confirmation' ];
+		$names = [ 'formwright/form', 'formwright/submit', 'formwright/confirmation', 'formwright/form-ref' ];
 		foreach ( Field_Types::types() as $type ) {
 			$names[] = 'formwright/field-' . $type;
 		}
@@ -63,7 +63,7 @@ class BlockConfigsTest extends WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_every_block_is_registered() {
-		$this->assertCount( 15, $this->block_names() );
+		$this->assertCount( 16, $this->block_names() );
 		foreach ( $this->block_names() as $name ) {
 			$type = $this->type( $name );
 			$this->assertTrue( $type->is_dynamic(), $name . ' is dynamic.' );
@@ -249,7 +249,7 @@ class BlockConfigsTest extends WP_UnitTestCase {
 				return $config;
 			}
 		);
-		$this->assertSame( 15, Plugin::instance()->block_configs()['marker'] );
+		$this->assertSame( 16, Plugin::instance()->block_configs()['marker'] );
 	}
 
 	/**

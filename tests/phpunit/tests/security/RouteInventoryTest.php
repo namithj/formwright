@@ -46,6 +46,7 @@ class RouteInventoryTest extends FW_Admin_Test_Case {
 				'/formwright/v1',
 				'/formwright/v1/entries',
 				'/formwright/v1/entries/(?P<id>\d+)',
+				'/formwright/v1/entries/export',
 				'/formwright/v1/forms',
 				'/formwright/v1/submit',
 				'/formwright/v1/token',
@@ -92,7 +93,7 @@ class RouteInventoryTest extends FW_Admin_Test_Case {
 			$this->assertTrue( call_user_func( $callback, new WP_REST_Request() ), "$route admits an administrator." );
 			++$checked;
 		}
-		$this->assertSame( 5, $checked, 'GET entries, GET/PATCH/DELETE entries/{id}, GET forms. The settings route is cassette-cmf\'s (SettingsPageTest).' );
+		$this->assertSame( 6, $checked, 'GET export, GET entries, GET/PATCH/DELETE entries/{id}, GET forms. The settings route is cassette-cmf\'s (SettingsPageTest).' );
 	}
 
 	/**

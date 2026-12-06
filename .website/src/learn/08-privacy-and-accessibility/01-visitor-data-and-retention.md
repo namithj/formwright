@@ -25,6 +25,12 @@ A saved entry includes the answers visitors submit and details such as the date 
   <figcaption>Set visitor metadata and entry retention on the Privacy tab.</figcaption>
 </figure>
 
+## Remove data when uninstalling
+
+Formwright keeps its data when you deactivate or delete the plugin by default. To remove the site’s entries, library forms and plugin settings when you delete Formwright, turn on **Delete Formwright data on uninstall** under **Forms → Settings → Advanced** and choose **Save Changes** before deactivating and deleting the plugin under **Plugins → Installed Plugins**. The setting applies separately to each site on a multisite network.
+
+<img src="/assets/img/screenshots/learn/uninstall-setting.webp" width="912" height="105" loading="lazy" alt="The Advanced tab shows the Delete Formwright data on uninstall checkbox cleared.">
+
 ## Try it yourself
 
 Write down the existing settings on the practice site. Leave IP and browser storage off, set retention to `30` days and submit a new practice entry. Find it under **Forms → Entries**. The entry is new enough to stay within that period. Restore the settings you recorded when you finish.

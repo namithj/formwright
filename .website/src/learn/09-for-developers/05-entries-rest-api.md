@@ -44,7 +44,7 @@ The Entries REST routes support authorised tools that need to read or manage sto
    ```
 
 3. Compare the table with the **All** view in **Forms → Entries**. `page` starts at 1, and `per_page` accepts 20, 50 or 100. Add a `status` query parameter for `new`, `read`, `spam` or `trash`, or filter by the effective form ID with `form`. The two total headers tell you how many results match and how many pages they fill.
-   <img src="/assets/img/screenshots/learn/w6-dev-entries.webp" width="998" height="442" loading="lazy" alt="The All view of Entries listing four submissions from Developer practice">
+   <img src="/assets/img/screenshots/learn/w6-dev-entries.webp" width="1078" height="483" loading="lazy" alt="The All view of Entries listing four submissions from Developer practice">
 
 4. Use the route and its capability for the action your tool performs. Formwright maps these capabilities to `manage_options` by default. The paths below are relative to the WordPress REST root.
 
@@ -56,12 +56,21 @@ The Entries REST routes support authorised tools that need to read or manage sto
    <tbody>
    <tr><th scope="row"><code>GET /formwright/v1/entries</code> or <code>GET /formwright/v1/entries/{id}</code></th><td><code>formwright_view_entries</code></td></tr>
    <tr><th scope="row"><code>GET /formwright/v1/forms</code></th><td><code>formwright_view_entries</code></td></tr>
+   <tr><th scope="row"><code>GET /formwright/v1/entries/export</code></th><td><code>formwright_export_entries</code></td></tr>
    <tr><th scope="row"><code>PATCH /formwright/v1/entries/{id}</code> with <code>status</code> or <code>starred</code></th><td><code>formwright_edit_entries</code></td></tr>
    <tr><th scope="row"><code>DELETE /formwright/v1/entries/{id}</code></th><td><code>formwright_delete_entries</code></td></tr>
    </tbody>
    </table>
 
    Deletion here is permanent. An editor with edit permission alone receives just the changed entry's ID, status and star state from `PATCH`.
+
+The `/formwright/v1/forms` route returns effective form IDs and entry counts. WordPress exposes library posts at `/wp/v2/formwright_form` to users with `edit_posts`.
+
+## Download an export
+
+In Formwright 1.1.0 and later, use `GET /formwright/v1/entries/export` with `format=csv` or `format=json`. The download accepts `form`, `status`, `starred`, `order`, `m` (YYYYMM), `from` and `to` (YYYY-MM-DD in the site's timezone), and `s` (a value search within the selected form). An empty status includes new and read entries, while `status=all` includes Spam and Trash. Pass `bom=true` to add a UTF-8 BOM to CSV.
+
+CSV field headers use names in the newest matching schema's order, followed by fields from older matching snapshots. Multi-value fields use line breaks within one CSV cell. CSV prefixes values beginning with spreadsheet formula characters with an apostrophe so spreadsheets import them as text. JSON keeps field values as arrays and lists the field names in `columns`. Both formats stream in batches of 500 entries.
 
 ## Try it yourself
 

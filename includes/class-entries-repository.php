@@ -168,34 +168,14 @@ class Entries_Repository {
 	public static function query( array $args ) {
 		global $wpdb;
 
-		$form = isset( $args['form'] ) && is_string( $args['form'] ) ? $args['form'] : '';
-		if ( '' !== $form && ! Uuid::is_valid( $form ) ) {
-			return [
-				'total'  => 0,
-				'rows'   => [],
-				'values' => [],
-			];
-		}
-		$status   = isset( $args['status'] ) && is_string( $args['status'] ) && in_array( $args['status'], self::STATUSES, true ) ? $args['status'] : '';
-		$per_page = max( 1, min( 100, (int) ( $args['per_page'] ?? 20 ) ) );
-		$page     = max( 1, (int) ( $args['page'] ?? 1 ) );
-
-		$where = [];
-		if ( '' !== $form ) {
-			$where[] = $wpdb->prepare( 'form_id = %s', $form );
-		}
-		if ( '' !== $status ) {
-			$where[] = $wpdb->prepare( 'status = %s', $status );
-		} else {
-			$where[] = $wpdb->prepare( 'status IN (%s, %s)', 'new', 'read' );
-		}
-		if ( ! empty( $args['starred'] ) ) {
-			$where[] = $wpdb->prepare( 'starred = %d', 1 );
-		}
-		$ascending = isset( $args['order'] ) && 'asc' === strtolower( (string) $args['order'] );
+		$where     = self::entry_where( $args );
+		$form      = $args['form'] ?? '';
+		$per_page  = max( 1, min( 100, (int) ( $args['per_page'] ?? 20 ) ) );
+		$page      = max( 1, (int) ( $args['page'] ?? 1 ) );
+		$ascending = 'asc' === strtolower( (string) ( $args['order'] ?? '' ) );
 		$table     = Database::table( 'entries' );
 
-		$total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE ', $table ) . implode( ' AND ', $where ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Own table; every fragment is prepared.
+		$total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i AS e WHERE ', $table ) . implode( ' AND ', $where ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Own table; every fragment is prepared.
 		if ( 0 === $total ) {
 			return [
 				'total'  => 0,
@@ -207,7 +187,7 @@ class Entries_Repository {
 		// With a form chosen, form_status_date is the index to use: left alone, the optimiser may walk the whole created_gmt index
 		// when the default "new or read" filter matches most rows, which is slow for a small form among many.
 		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Own table; every fragment is prepared.
-			$wpdb->prepare( 'SELECT id, form_id, schema_hash, source, status, starred, user_id, created_gmt, updated_gmt FROM %i', $table )
+			$wpdb->prepare( 'SELECT id, form_id, schema_hash, source, status, starred, user_id, created_gmt, updated_gmt FROM %i AS e', $table )
 				. ( '' !== $form ? ' FORCE INDEX (form_status_date)' : '' )
 				. ' WHERE ' . implode( ' AND ', $where )
 				. ( $ascending ? ' ORDER BY created_gmt ASC, id ASC' : ' ORDER BY created_gmt DESC, id DESC' )
@@ -227,6 +207,134 @@ class Entries_Repository {
 			'rows'   => $rows,
 			'values' => self::values_for( array_map( 'intval', wp_list_pluck( $rows, 'id' ) ), self::SUMMARY_CHARS ),
 		];
+	}
+
+	/**
+	 * Shared list and export predicates on the entries table (aliased as e).
+	 *
+	 * @param array<string,mixed> $args Form, status, starred, search, month, from and to.
+	 * @return string[] Prepared predicates.
+	 */
+	private static function entry_where( array $args ) {
+		global $wpdb;
+
+		$where  = [];
+		$form   = $args['form'] ?? '';
+		$status = $args['status'] ?? '';
+		if ( '' !== $form ) {
+			$where[] = Uuid::is_valid( $form ) ? $wpdb->prepare( 'e.form_id = %s', $form ) : '1 = 0';
+		}
+		if ( in_array( $status, self::STATUSES, true ) ) {
+			$where[] = $wpdb->prepare( 'e.status = %s', $status );
+		} elseif ( 'all' !== $status ) {
+			$where[] = "e.status IN ('new', 'read')";
+		}
+		if ( ! empty( $args['starred'] ) ) {
+			$where[] = 'e.starred = 1';
+		}
+		if ( '' !== ( $args['s'] ?? '' ) ) {
+			$where[] = '' === $form ? '1 = 0' : $wpdb->prepare(
+				'EXISTS (SELECT 1 FROM %i AS v WHERE v.entry_id = e.id AND v.value LIKE %s)',
+				Database::table( 'entry_values' ),
+				'%' . $wpdb->esc_like( $args['s'] ) . '%'
+			);
+		}
+
+		foreach ( [
+			'from' => '>=',
+			'to'   => '<',
+			'm'    => '>=',
+		] as $key => $operator ) {
+			$value  = $args[ $key ] ?? '';
+			$format = 'm' === $key ? 'Ym' : 'Y-m-d';
+			$date   = is_string( $value ) && preg_match( 'm' === $key ? '/^[0-9]{6}$/D' : '/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $value ) ? \DateTimeImmutable::createFromFormat( '!' . $format, $value, wp_timezone() ) : false;
+			if ( ! $date || $date->format( $format ) !== $value ) {
+				continue;
+			}
+			if ( 'to' === $key ) {
+				$date = $date->modify( '+1 day' );
+			}
+			$where[] = $wpdb->prepare( "e.created_gmt {$operator} %s", gmdate( 'Y-m-d H:i:s', $date->getTimestamp() ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Operator is fixed above.
+			if ( 'm' === $key ) {
+				$where[] = $wpdb->prepare( 'e.created_gmt < %s', gmdate( 'Y-m-d H:i:s', $date->modify( '+1 month' )->getTimestamp() ) );
+			}
+		}
+
+		return $where ? $where : [ '1 = 1' ];
+	}
+
+	/**
+	 * The oldest and newest entry dates, for the list's month dropdown.
+	 *
+	 * @return array<string,string>|null
+	 */
+	public static function date_bounds() {
+		global $wpdb;
+
+		return $wpdb->get_row( $wpdb->prepare( 'SELECT MIN(created_gmt) AS first, MAX(created_gmt) AS last FROM %i', Database::table( 'entries' ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table.
+	}
+
+	/**
+	 * Stream a filtered export's schemas or entries in batches as an iterator.
+	 *
+	 * @param array<string,mixed> $args    Filters.
+	 * @param int                 $last_id Highest entry ID when the export started.
+	 * @param bool                $schemas Yield snapshots instead of entries.
+	 * @return \Generator<int,array<string,mixed>>
+	 */
+	public static function export_rows( array $args, $last_id, $schemas = false ) {
+		global $wpdb;
+
+		$table   = Database::table( 'entries' );
+		$where   = implode( ' AND ', array_merge( self::entry_where( $args ), [ $wpdb->prepare( 'e.id <= %d', $last_id ) ] ) );
+		$offset  = 0;
+		$cursor  = '';
+		$asc     = 'asc' === ( $args['order'] ?? '' );
+		$order   = $asc ? 'ASC' : 'DESC';
+		$compare = $asc ? '>' : '<';
+
+		do {
+			if ( $schemas ) {
+				$select      = 'SELECT s.schema_hash, s.schema FROM %i AS s INNER JOIN (SELECT e.schema_hash, MAX(e.id) AS newest FROM %i AS e WHERE ';
+				$identifiers = [ Database::table( 'schemas' ), $table ];
+				$tail        = ' GROUP BY e.schema_hash) AS matches ON matches.schema_hash = s.schema_hash ORDER BY s.created_gmt DESC, matches.newest DESC, s.schema_hash ASC';
+			} else {
+				$select      = 'SELECT e.id, e.form_id, e.created_gmt, e.status, e.starred FROM %i AS e WHERE ';
+				$identifiers = [ $table ];
+				$tail        = $cursor . " ORDER BY e.created_gmt {$order}, e.id {$order}";
+			}
+			$rows = $wpdb->get_results( $wpdb->prepare( $select, $identifiers ) . $where . $tail . $wpdb->prepare( ' LIMIT %d OFFSET %d', 500, $schemas ? $offset : 0 ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- Fixed SQL and prepared fragments above.
+
+			if ( ! $rows ) {
+				return;
+			}
+
+			if ( ! $schemas ) {
+				$values = self::values_for( array_map( 'intval', wp_list_pluck( $rows, 'id' ) ) );
+				foreach ( $rows as &$row ) {
+					$row['values'] = $values[ (int) $row['id'] ] ?? [];
+				}
+				unset( $row );
+				$last   = end( $rows );
+				$cursor = $wpdb->prepare( " AND (e.created_gmt {$compare} %s OR (e.created_gmt = %s AND e.id {$compare} %d))", $last['created_gmt'], $last['created_gmt'], (int) $last['id'] ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Operator is fixed above.
+			}
+			foreach ( $rows as $row ) {
+				yield $row;
+			}
+			$size    = count( $rows );
+			$offset += $size;
+		} while ( 500 === $size );
+	}
+
+	/**
+	 * The high-water mark for a download, so inserts after it starts cannot extend it.
+	 *
+	 * @return int
+	 */
+	public static function last_id() {
+		global $wpdb;
+
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(id) FROM %i', Database::table( 'entries' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table.
 	}
 
 	/**
@@ -302,9 +410,10 @@ class Entries_Repository {
 	 *
 	 * @param int                  $id      Entry ID.
 	 * @param array<string, mixed> $changes "status" (one of STATUSES) and/or "starred" (bool).
-	 * @return bool Whether the entry exists (also when nothing needed to change).
+	 * @param string|null          $expected_status Status the operation selected, if any.
+	 * @return bool Whether the entry exists (or was changed when a status was expected).
 	 */
-	public static function update( $id, array $changes ) {
+	public static function update( $id, array $changes, $expected_status = null ) {
 		global $wpdb;
 
 		$id      = (int) $id;
@@ -326,7 +435,14 @@ class Entries_Repository {
 
 		$data['updated_gmt'] = Clock::gmt_mysql();
 		$formats[]           = '%s';
-		$wpdb->update( Database::table( 'entries' ), $data, [ 'id' => $id ], $formats, [ '%d' ] ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table.
+		$where               = null === $expected_status ? [ 'id' => $id ] : [
+			'id'     => $id,
+			'status' => $expected_status,
+		];
+		$changed             = $wpdb->update( Database::table( 'entries' ), $data, $where, $formats, [ '%d', '%s' ] ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table.
+		if ( null !== $expected_status || false === $changed ) {
+			return $changed > 0;
+		}
 
 		return null !== $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE id = %d", $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table; name built from $wpdb->prefix.
 	}
@@ -357,11 +473,26 @@ class Entries_Repository {
 	/**
 	 * Delete one entry for good.
 	 *
-	 * @param int $id Entry ID.
-	 * @return bool Whether it existed.
+	 * @param int         $id              Entry ID.
+	 * @param string|null $expected_status Status the operation selected, if any.
+	 * @return bool Whether it was deleted.
 	 */
-	public static function delete( $id ) {
-		return 1 === self::delete_many( [ (int) $id ] );
+	public static function delete( $id, $expected_status = null ) {
+		if ( null === $expected_status ) {
+			return 1 === self::delete_many( [ (int) $id ] );
+		}
+
+		global $wpdb;
+		return $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Delete a still-matching entry and its child rows together.
+			$wpdb->prepare(
+				'DELETE e, v, m FROM %i AS e LEFT JOIN %i AS v ON v.entry_id = e.id LEFT JOIN %i AS m ON m.entry_id = e.id WHERE e.id = %d AND e.status = %s',
+				Database::table( 'entries' ),
+				Database::table( 'entry_values' ),
+				Database::table( 'entry_meta' ),
+				$id,
+				$expected_status
+			)
+		) > 0;
 	}
 
 	/**

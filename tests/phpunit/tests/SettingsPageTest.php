@@ -157,6 +157,7 @@ class SettingsPageTest extends FW_Storage_Test_Case {
 			'privacy_exporter'                => 'checkbox',
 			'privacy_eraser'                  => 'checkbox',
 			'advanced_debug_log'              => 'checkbox',
+			'advanced_delete_on_uninstall'    => 'checkbox',
 		];
 
 		$found = [];
@@ -180,7 +181,7 @@ class SettingsPageTest extends FW_Storage_Test_Case {
 
 		$option_names = array_map( [ Settings::class, 'option_name' ], Settings::paths() );
 		$this->assertSame(
-			[ 'formwright_advanced_delete_on_uninstall' ],
+			[],
 			array_values(
 				array_diff(
 					$option_names,
@@ -256,8 +257,8 @@ class SettingsPageTest extends FW_Storage_Test_Case {
 		$this->assertSame( '', $values['email_accent_color'] );
 		$this->assertSame( 100, $values['email_visitor_mail_daily_cap'] );
 		$this->assertSame( 'store', $values['spam_spam_action'] );
-		$this->assertArrayNotHasKey( 'advanced_delete_on_uninstall', $values );
-		$this->assertCount( 24, $values );
+		$this->assertFalse( $values['advanced_delete_on_uninstall'] );
+		$this->assertCount( 25, $values );
 		$this->assertSame( [ 0, 0 ], [ $writes['update'], $writes['add'] ] );
 		$this->assertSame( [], Settings::stored_options() );
 	}
@@ -458,7 +459,8 @@ class SettingsPageTest extends FW_Storage_Test_Case {
 		$response = $this->call( 'POST', [ 'formwright_secret_thing' => 'x' ] );
 		$this->assertSame( 400, $response->get_status(), 'An unknown key is refused.' );
 		$response = $this->call( 'POST', [ 'advanced_delete_on_uninstall' => true ] );
-		$this->assertSame( 400, $response->get_status(), 'delete_on_uninstall is not on the page.' );
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertTrue( Settings::get_value( 'advanced.delete_on_uninstall' ) );
 	}
 
 	/**

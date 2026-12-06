@@ -1,11 +1,153 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,email,question,name,feedback,guests
+{E1},5f140003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,ada@example.com,"Do you cater for twenty people?",,,
+{E2},5f140001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,ada@example.com,,,,
+{E3},5f140002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,,,"Ada Lovelace","Loved the article on analytical engines.",
+{E4},5f140004-0000-4000-8000-000000000004,"2026-11-19 10:00:00",new,0,,,"Ada Lovelace",,4
+{E5},5f140003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,ada@example.com,"Do you cater for twenty people?",,,
+{E6},5f140003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,ada@example.com,"Do you cater for twenty people?",,,
+{E7},5f140001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,ada@example.com,,,,
+{E8},5f140002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,,,"Ada Lovelace","Loved the article on analytical engines.",
+{E9},5f140003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,ada@example.com,"Do you cater for twenty people?",,,
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "email",
+        "question",
+        "name",
+        "feedback",
+        "guests"
+    ],
+    "entries": [
+        {
+            "id": "{E1}",
+            "form_id": "5f140003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "question": [
+                    "Do you cater for twenty people?"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f140001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f140002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "feedback": [
+                    "Loved the article on analytical engines."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f140004-0000-4000-8000-000000000004",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "guests": [
+                    "4"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "5f140003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "question": [
+                    "Do you cater for twenty people?"
+                ]
+            }
+        },
+        {
+            "id": "{E6}",
+            "form_id": "5f140003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "question": [
+                    "Do you cater for twenty people?"
+                ]
+            }
+        },
+        {
+            "id": "{E7}",
+            "form_id": "5f140001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ]
+            }
+        },
+        {
+            "id": "{E8}",
+            "form_id": "5f140002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "feedback": [
+                    "Loved the article on analytical engines."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E9}",
+            "form_id": "5f140003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "question": [
+                    "Do you cater for twenty people?"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

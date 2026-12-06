@@ -22,7 +22,7 @@ Keeping flagged submissions in the **Spam** list gives you a chance to review fa
 5. Check the confirmation and the entries list. The second attempt shows the usual confirmation and leaves no new record. The earlier **Course Kept Spam** entry stays in the **Spam** list. If you are using a test inbox or mail catcher, confirm that neither submission generated a notification.
 6. Restore your original spam handling setting, remove the test phrase and select **Save Changes**.
 
-<img src="/assets/img/screenshots/learn/spam-entries-list.webp" width="1100" height="440" alt="The Spam view in Forms Entries listing the saved Course Kept Spam practice entry." loading="lazy">
+<img src="/assets/img/screenshots/learn/spam-entries-list.webp" width="1078" height="324" alt="The Spam view in Forms Entries listing the saved Course Kept Spam practice entry." loading="lazy">
 
 ## Try it yourself
 

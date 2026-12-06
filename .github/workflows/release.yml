@@ -71,6 +71,10 @@ jobs:
           ref: ${{ needs.version.outputs.sha }}
           fetch-depth: 0
 
+      - name: Remind the maintainer to review tutorials
+        continue-on-error: true
+        run: echo 'Review the candidate against the local .youtube/tutorials.md index. Queue video updates separately from this release.' >> "$GITHUB_STEP_SUMMARY"
+
       # PHP 8.3: Strauss needs PHP 8.2 or newer.
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0

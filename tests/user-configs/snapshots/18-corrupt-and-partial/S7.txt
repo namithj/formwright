@@ -1,11 +1,316 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,name,email,email-2,message
+3,5f18dead-0000-4000-8000-00000000dead,"2026-08-01 09:00:00",new,0,"Dennis Ritchie",dennis@example.org,,
+2,5f180003-0000-4000-8000-000000000003,"2026-11-09 09:00:00",read,1,"Margaret Hamilton",margaret@example.org,,
+1,5f180003-0000-4000-8000-000000000003,"2026-11-10 09:00:00",new,0,"Linus Torvalds",linus@example.org,,"An entry stored under the current snapshot."
+{E1},5f180001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,
+{E2},{FORM:copy#1},"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Which of the two pages did you mean?"
+{E3},5f180004-0000-4000-8000-000000000004,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,ada@example.com,"Two email fields share one name."
+{E4},5f180005-0000-4000-8000-000000000005,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,
+{E5},{FORM:nameless#1},"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,
+{E6},5f180003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Which of the two pages did you mean?"
+{E7},5f180001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,
+{E8},5f180001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,
+{E9},{FORM:copy#1},"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Which of the two pages did you mean?"
+{E10},5f180004-0000-4000-8000-000000000004,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,ada@example.com,"Two email fields share one name."
+{E11},5f180005-0000-4000-8000-000000000005,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,
+{E12},{FORM:nameless#1},"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,
+{E13},5f180003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Which of the two pages did you mean?"
+{E14},5f180001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "name",
+        "email",
+        "email-2",
+        "message"
+    ],
+    "entries": [
+        {
+            "id": 3,
+            "form_id": "5f18dead-0000-4000-8000-00000000dead",
+            "created_gmt": "2026-08-01 09:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "dennis@example.org"
+                ],
+                "name": [
+                    "Dennis Ritchie"
+                ]
+            }
+        },
+        {
+            "id": 2,
+            "form_id": "5f180003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-09 09:00:00",
+            "status": "read",
+            "starred": true,
+            "values": {
+                "email": [
+                    "margaret@example.org"
+                ],
+                "legacy_phone": [
+                    "+1 555 0100"
+                ],
+                "name": [
+                    "Margaret Hamilton"
+                ]
+            }
+        },
+        {
+            "id": 1,
+            "form_id": "5f180003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-10 09:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "linus@example.org"
+                ],
+                "message": [
+                    "An entry stored under the current snapshot."
+                ],
+                "name": [
+                    "Linus Torvalds"
+                ]
+            }
+        },
+        {
+            "id": "{E1}",
+            "form_id": "5f180001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "{FORM:copy#1}",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Which of the two pages did you mean?"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f180004-0000-4000-8000-000000000004",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "email-2": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Two email fields share one name."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f180005-0000-4000-8000-000000000005",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "{FORM:nameless#1}",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E6}",
+            "form_id": "5f180003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Which of the two pages did you mean?"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E7}",
+            "form_id": "5f180001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E8}",
+            "form_id": "5f180001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E9}",
+            "form_id": "{FORM:copy#1}",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Which of the two pages did you mean?"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E10}",
+            "form_id": "5f180004-0000-4000-8000-000000000004",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "email-2": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Two email fields share one name."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E11}",
+            "form_id": "5f180005-0000-4000-8000-000000000005",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E12}",
+            "form_id": "{FORM:nameless#1}",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E13}",
+            "form_id": "5f180003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Which of the two pages did you mean?"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E14}",
+            "form_id": "5f180001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

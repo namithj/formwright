@@ -107,6 +107,45 @@ class AdminEntriesScreenTest extends FW_Admin_Test_Case {
 	}
 
 	/**
+	 * A bulk request authorizes each entry and checks one nonce before writing.
+	 */
+	public function test_bulk_mark_read_checks_nonce_and_each_entry() {
+		$this->be_admin();
+		$allowed = $this->add_entry();
+		$denied  = $this->add_entry();
+		add_filter(
+			'map_meta_cap',
+			static function ( $caps, $cap, $user_id, $args ) use ( $denied ) {
+				return 'formwright_edit_entries' === $cap && $denied === ( $args[0] ?? null ) ? [ 'do_not_allow' ] : $caps;
+			},
+			20,
+			4
+		);
+		foreach ( [ false, true ] as $has_nonce ) {
+			$_POST = [
+				'action'    => 'read',
+				'entry_ids' => [ (string) $allowed, (string) $denied ],
+			];
+			if ( $has_nonce ) {
+				$_POST['_wpnonce'] = wp_create_nonce( 'bulk-entries' );
+			}
+			$_REQUEST = $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Construct the request the test submits.
+			try {
+				Entries_Screen::load();
+				$this->fail( 'Bulk action did not exit.' );
+			} catch ( FW_Test_Die $exit ) {
+				$this->assertFalse( $has_nonce );
+				$this->assertSame( 'new', Entries_Repository::get( $allowed )['status'] );
+			} catch ( FW_Test_Redirect $exit ) {
+				$this->assertTrue( $has_nonce );
+				$this->assertSame( '1', $this->query_of( $exit )['fw_bulk'] );
+				$this->assertSame( 'read', Entries_Repository::get( $allowed )['status'] );
+			}
+			$this->assertSame( 'new', Entries_Repository::get( $denied )['status'] );
+		}
+	}
+
+	/**
 	 * The query arguments of a redirect.
 	 *
 	 * @param FW_Test_Redirect $exit Redirect.
@@ -185,7 +224,7 @@ class AdminEntriesScreenTest extends FW_Admin_Test_Case {
 	 */
 	public function test_empty_states() {
 		$this->be_admin();
-		$this->assertStringContainsString( 'No entries yet. Add a Form block to any page.', $this->screen() );
+		$this->assertStringContainsString( 'Create your first form', $this->screen() );
 
 		$this->add_entry();
 		$html = $this->screen( [ 'status' => 'spam' ] );
@@ -342,7 +381,7 @@ class AdminEntriesScreenTest extends FW_Admin_Test_Case {
 		$this->be_role( 'contributor' );
 		$view_only = $this->screen();
 		$this->assertSame( [ 'view' ], $actions( $view_only, $new ) );
-		$this->assertStringNotContainsString( '_wpnonce', $view_only );
+		$this->assertStringNotContainsString( 'name="entry_ids[]"', $view_only );
 
 		// Edit but not delete: the Trash view offers Restore only.
 		$this->map_caps(

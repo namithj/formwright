@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Class Entries_List_Table
  *
  * A WP_List_Table like Posts or Comments: status views with counts, a form filter, a sortable date, pagination with a
- * Screen Options page size and row actions. No bulk actions and no checkboxes in 1.0. The page of entries comes from
+ * Screen Options page size, row actions and bulk actions. The page of entries comes from
  * Entries_Repository::query() and Entry_Presenter::list_items() (four queries); the counts for the views and the forms of
  * the filter come from one more, and the titles of the filter's forms from one or three.
  *
@@ -57,6 +57,13 @@ class Entries_List_Table extends \WP_List_Table {
 	private $order = 'desc';
 
 	/**
+	 * Search and date filters.
+	 *
+	 * @var array<string,string>
+	 */
+	private $filters = [];
+
+	/**
 	 * Entry counts per form and status, with stars.
 	 *
 	 * @var array<string, array<string, array{total:int, starred:int}>>
@@ -95,11 +102,7 @@ class Entries_List_Table extends \WP_List_Table {
 		$this->form_titles = Entry_Presenter::form_titles( array_keys( $this->counts ) );
 
 		$per_page = $this->per_page();
-		$args     = [
-			'form'     => $this->form,
-			'status'   => self::VIEWS[ $this->view ][0],
-			'starred'  => self::VIEWS[ $this->view ][1],
-			'order'    => $this->order,
+		$args     = $this->query_filters() + [
 			'page'     => $this->get_pagenum(),
 			'per_page' => $per_page,
 		];
@@ -141,6 +144,15 @@ class Entries_List_Table extends \WP_List_Table {
 		$view = isset( $_GET['status'] ) && is_string( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
 		$form = isset( $_GET['form'] ) && is_string( $_GET['form'] ) ? sanitize_text_field( wp_unslash( $_GET['form'] ) ) : '';
 		$sort = isset( $_GET['order'] ) && is_string( $_GET['order'] ) ? strtolower( sanitize_key( wp_unslash( $_GET['order'] ) ) ) : '';
+		foreach ( [ 's', 'm', 'from', 'to' ] as $name ) {
+			$value = isset( $_GET[ $name ] ) && is_string( $_GET[ $name ] ) ? trim( wp_check_invalid_utf8( wp_unslash( $_GET[ $name ] ) ) ) : '';
+			if ( 's' === $name ) {
+				$value = mb_substr( $value, 0, 500, 'UTF-8' );
+			}
+			if ( '' !== $value && ( 's' === $name || preg_match( 'm' === $name ? '/^[0-9]{6}$/D' : '/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $value ) ) ) {
+				$this->filters[ $name ] = $value;
+			}
+		}
 		// phpcs:enable
 
 		$this->view  = isset( self::VIEWS[ $view ] ) ? $view : 'all';
@@ -166,12 +178,66 @@ class Entries_List_Table extends \WP_List_Table {
 	}
 
 	/**
+	 * Arguments for links to the current view.
+	 *
+	 * @return array<string,string>
+	 */
+	public function view_arguments() {
+		return $this->kept_arguments() + $this->filters + [ 'form' => $this->form ];
+	}
+
+	/**
+	 * Filters in repository and REST parameter form.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public function query_filters() {
+		return $this->filters + [
+			'form'    => $this->form,
+			'status'  => self::VIEWS[ $this->view ][0],
+			'starred' => self::VIEWS[ $this->view ][1],
+			'order'   => $this->order,
+		];
+	}
+
+	/**
+	 * Bulk actions appropriate to the current view and capabilities.
+	 *
+	 * @return array<string,string>
+	 */
+	protected function get_bulk_actions() {
+		$actions = [];
+		foreach ( [ 'new', 'read', 'spam', 'trash' ] as $status ) {
+			if ( ( '' === self::VIEWS[ $this->view ][0] && in_array( $status, [ 'new', 'read' ], true ) ) || self::VIEWS[ $this->view ][0] === $status ) {
+				$actions += Entries_Screen::available_actions( $status, false );
+			}
+		}
+		return $actions;
+	}
+
+	/**
+	 * Select one entry for the bulk action.
+	 *
+	 * @param array<string,mixed> $item Entry.
+	 * @return string
+	 */
+	protected function column_cb( $item ) {
+		$id = (int) $item['id'];
+		if ( ! Entries_Screen::available_actions( $item['status'], (bool) $item['starred'], $id ) ) {
+			return '';
+		}
+		/* translators: %d: entry ID. */
+		return sprintf( '<input type="checkbox" name="entry_ids[]" value="%d" aria-label="%s">', $id, esc_attr( sprintf( __( 'Select entry #%d', 'formwright' ), $id ) ) );
+	}
+
+	/**
 	 * The columns.
 	 *
 	 * @return array<string, string>
 	 */
 	public function get_columns() {
-		return [
+		$columns = $this->get_bulk_actions() ? [ 'cb' => '<input type="checkbox">' ] : [];
+		return $columns + [
 			'starred' => '<span class="dashicons dashicons-star-filled" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Starred', 'formwright' ) . '</span>',
 			'entry'   => esc_html__( 'Entry', 'formwright' ),
 			'form'    => esc_html__( 'Form', 'formwright' ),
@@ -236,7 +302,7 @@ class Entries_List_Table extends \WP_List_Table {
 
 		$views = [];
 		foreach ( $labels as $slug => $label ) {
-			$url            = Entries_Screen::list_url( 'all' === $slug ? [] : [ 'status' => $slug ] );
+			$url            = Entries_Screen::list_url( [ 'status' => 'all' === $slug ? '' : $slug ] + $this->view_arguments() );
 			$current        = $slug === $this->view ? ' class="current" aria-current="page"' : '';
 			$views[ $slug ] = '<a href="' . esc_url( $url ) . '"' . $current . '>' . esc_html( $label ) . ' <span class="count">(' . esc_html( number_format_i18n( $totals[ $slug ] ) ) . ')</span></a>';
 		}
@@ -244,15 +310,12 @@ class Entries_List_Table extends \WP_List_Table {
 	}
 
 	/**
-	 * The form filter above the table.
+	 * Form, search and date controls in the GET form above the list.
 	 *
-	 * @param string $which top or bottom.
 	 * @return void
 	 */
-	protected function extra_tablenav( $which ) {
-		if ( 'top' !== $which ) {
-			return;
-		}
+	public function filters() {
+		$this->search_box( __( 'Search entries', 'formwright' ), 'formwright-search' );
 		$titles = $this->form_titles;
 		asort( $titles, SORT_NATURAL | SORT_FLAG_CASE );
 		?>
@@ -264,30 +327,50 @@ class Entries_List_Table extends \WP_List_Table {
 					<option value="<?php echo esc_attr( $form_id ); ?>"<?php selected( $this->form, $form_id ); ?>><?php echo esc_html( self::form_label( $title ) ); ?></option>
 				<?php endforeach; ?>
 			</select>
+			<?php
+			add_filter( 'pre_months_dropdown_query', [ $this, 'entry_months' ] );
+			try {
+				$this->months_dropdown( Form_Library::POST_TYPE );
+			} finally {
+				remove_filter( 'pre_months_dropdown_query', [ $this, 'entry_months' ] );
+			}
+			?>
+			<label for="formwright-date-from"><?php esc_html_e( 'From', 'formwright' ); ?></label>
+			<input type="date" id="formwright-date-from" name="from" value="<?php echo esc_attr( $this->filters['from'] ?? '' ); ?>">
+			<label for="formwright-date-to"><?php esc_html_e( 'To', 'formwright' ); ?></label>
+			<input type="date" id="formwright-date-to" name="to" value="<?php echo esc_attr( $this->filters['to'] ?? '' ); ?>">
 			<?php submit_button( __( 'Filter', 'formwright' ), '', 'filter_action', false, [ 'id' => 'formwright-filter-submit' ] ); ?>
 		</div>
 		<?php
 	}
 
 	/**
-	 * The tablenav without the bulk actions nonce (a GET form needs none and 1.0 has no bulk actions).
+	 * Supply the core months dropdown with the date span of the entries table.
 	 *
-	 * @param string $which top or bottom.
-	 * @return void
+	 * @return object[]
 	 */
-	protected function display_tablenav( $which ) {
-		if ( 'bottom' === $which && ! $this->has_items() ) {
-			return;
+	public function entry_months() {
+		$range = Entries_Repository::date_bounds();
+		if ( empty( $range['first'] ) || empty( $range['last'] ) ) {
+			return [];
 		}
-		?>
-		<div class="tablenav <?php echo esc_attr( $which ); ?>">
-			<?php
-			$this->extra_tablenav( $which );
-			$this->pagination( $which );
-			?>
-			<br class="clear">
-		</div>
-		<?php
+
+		$zone  = wp_timezone();
+		$first = date_create_immutable( $range['first'] . ' UTC' );
+		$last  = date_create_immutable( $range['last'] . ' UTC' );
+		if ( ! $first || ! $last ) {
+			return [];
+		}
+		$first  = $first->setTimezone( $zone )->modify( 'first day of this month midnight' );
+		$last   = $last->setTimezone( $zone )->modify( 'first day of this month midnight' );
+		$months = [];
+		for ( $date = $last; $date >= $first; $date = $date->modify( '-1 month' ) ) {
+			$months[] = (object) [
+				'year'  => $date->format( 'Y' ),
+				'month' => $date->format( 'm' ),
+			];
+		}
+		return $months;
 	}
 
 	/**
@@ -304,7 +387,12 @@ class Entries_List_Table extends \WP_List_Table {
 			}
 		}
 		if ( ! $has_any ) {
-			esc_html_e( 'No entries yet. Add a Form block to any page.', 'formwright' );
+			esc_html_e( 'No entries yet.', 'formwright' );
+			echo ' <a href="https://formwrightplugin.com/learn/01-foundations/first-form-from-a-pattern/">' . esc_html__( 'Create your first form', 'formwright' ) . '</a>';
+			return;
+		}
+		if ( '' === $this->form && isset( $this->filters['s'] ) ) {
+			esc_html_e( 'Choose a form to search its entries.', 'formwright' );
 			return;
 		}
 		esc_html_e( 'No entries found.', 'formwright' );
@@ -420,7 +508,7 @@ class Entries_List_Table extends \WP_List_Table {
 			'view' => '<a href="' . esc_url( Entries_Screen::view_url( $id ) ) . '" aria-label="' . esc_attr( sprintf( /* translators: %d: entry number. */ __( 'View entry #%d', 'formwright' ), $id ) ) . '">' . esc_html__( 'View', 'formwright' ) . '</a>',
 		];
 
-		foreach ( Entries_Screen::available_actions( (string) $item['status'], (bool) $item['starred'] ) as $key => $label ) {
+		foreach ( Entries_Screen::available_actions( (string) $item['status'], (bool) $item['starred'], $id ) as $key => $label ) {
 			$actions[ $key ] = '<a href="' . esc_url( Entries_Screen::action_url( $key, $id ) ) . '" aria-label="' . esc_attr( sprintf( /* translators: 1: action, 2: entry number. */ __( '%1$s entry #%2$d', 'formwright' ), $label, $id ) ) . '">' . esc_html( $label ) . '</a>';
 		}
 		return $this->row_actions( $actions );

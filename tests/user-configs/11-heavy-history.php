@@ -402,10 +402,5 @@ return ( static function () use ( $fw_c11_now, $fw_c11_step, $fw_c11_current ) {
 		],
 		'privacy_email' => 'person0042@example.com',
 		'checks'        => [ 'heavy_history' ],
-		'skip'          => [
-			'S14' => 'pending: R02',
-			'S15' => 'pending: R02',
-			'S16' => 'pending: R02',
-		],
 	];
 } )();

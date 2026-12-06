@@ -1,11 +1,222 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,name,email,note,website,topic,plan,tags,message,marker
+{E1},5f050001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Zoë ünï 漢字 🚀",zoe@example.com,"javascript:alert(1) ‮override",https://example.com/?a=1&b=2#frag,"a,b",pro,"a,b,c
+p|q|r
+it's","Line one &amp; two ""quoted""
+مرحبا بالعالم
+[gallery ids=""1""] {field:x}","{field:x} [gallery ids=""1""]"
+{E2},5f050001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,""">",mallory@example.com,{user:email},,x|y,team,,"{all_fields} {field:other} {user:email} {form:title} {entry:id}","{field:x} [gallery ids=""1""]"
+{E3},5f050001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Zoë ünï 漢字 🚀",zoe@example.com,"javascript:alert(1) ‮override",https://example.com/?a=1&b=2#frag,"a,b",pro,"a,b,c
+p|q|r
+it's","Line one &amp; two ""quoted""
+مرحبا بالعالم
+[gallery ids=""1""] {field:x}","{field:x} [gallery ids=""1""]"
+{E4},5f050001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Zoë ünï 漢字 🚀",zoe@example.com,"javascript:alert(1) ‮override",https://example.com/?a=1&b=2#frag,"a,b",pro,"a,b,c
+p|q|r
+it's","Line one &amp; two ""quoted""
+مرحبا بالعالم
+[gallery ids=""1""] {field:x}","{field:x} [gallery ids=""1""]"
+{E5},5f050001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Zoë ünï 漢字 🚀",zoe@example.com,"javascript:alert(1) ‮override",https://example.com/?a=1&b=2#frag,"a,b",pro,"a,b,c
+p|q|r
+it's","Line one &amp; two ""quoted""
+مرحبا بالعالم
+[gallery ids=""1""] {field:x}","{field:x} [gallery ids=""1""]"
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "name",
+        "email",
+        "note",
+        "website",
+        "topic",
+        "plan",
+        "tags",
+        "message",
+        "marker"
+    ],
+    "entries": [
+        {
+            "id": "{E1}",
+            "form_id": "5f050001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "zoe@example.com"
+                ],
+                "marker": [
+                    "{field:x} [gallery ids=\"1\"]"
+                ],
+                "message": [
+                    "Line one &amp; two \"quoted\"\nمرحبا بالعالم\n[gallery ids=\"1\"] {field:x}"
+                ],
+                "name": [
+                    "Zoë ünï 漢字 🚀"
+                ],
+                "note": [
+                    "javascript:alert(1) ‮override"
+                ],
+                "plan": [
+                    "pro"
+                ],
+                "tags": [
+                    "a,b,c",
+                    "p|q|r",
+                    "it's"
+                ],
+                "topic": [
+                    "a,b"
+                ],
+                "website": [
+                    "https://example.com/?a=1&b=2#frag"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f050001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "mallory@example.com"
+                ],
+                "marker": [
+                    "{field:x} [gallery ids=\"1\"]"
+                ],
+                "message": [
+                    "{all_fields} {field:other} {user:email} {form:title} {entry:id}"
+                ],
+                "name": [
+                    "\">"
+                ],
+                "note": [
+                    "{user:email}"
+                ],
+                "plan": [
+                    "team"
+                ],
+                "topic": [
+                    "x|y"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f050001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "zoe@example.com"
+                ],
+                "marker": [
+                    "{field:x} [gallery ids=\"1\"]"
+                ],
+                "message": [
+                    "Line one &amp; two \"quoted\"\nمرحبا بالعالم\n[gallery ids=\"1\"] {field:x}"
+                ],
+                "name": [
+                    "Zoë ünï 漢字 🚀"
+                ],
+                "note": [
+                    "javascript:alert(1) ‮override"
+                ],
+                "plan": [
+                    "pro"
+                ],
+                "tags": [
+                    "a,b,c",
+                    "p|q|r",
+                    "it's"
+                ],
+                "topic": [
+                    "a,b"
+                ],
+                "website": [
+                    "https://example.com/?a=1&b=2#frag"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f050001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "zoe@example.com"
+                ],
+                "marker": [
+                    "{field:x} [gallery ids=\"1\"]"
+                ],
+                "message": [
+                    "Line one &amp; two \"quoted\"\nمرحبا بالعالم\n[gallery ids=\"1\"] {field:x}"
+                ],
+                "name": [
+                    "Zoë ünï 漢字 🚀"
+                ],
+                "note": [
+                    "javascript:alert(1) ‮override"
+                ],
+                "plan": [
+                    "pro"
+                ],
+                "tags": [
+                    "a,b,c",
+                    "p|q|r",
+                    "it's"
+                ],
+                "topic": [
+                    "a,b"
+                ],
+                "website": [
+                    "https://example.com/?a=1&b=2#frag"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "5f050001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "zoe@example.com"
+                ],
+                "marker": [
+                    "{field:x} [gallery ids=\"1\"]"
+                ],
+                "message": [
+                    "Line one &amp; two \"quoted\"\nمرحبا بالعالم\n[gallery ids=\"1\"] {field:x}"
+                ],
+                "name": [
+                    "Zoë ünï 漢字 🚀"
+                ],
+                "note": [
+                    "javascript:alert(1) ‮override"
+                ],
+                "plan": [
+                    "pro"
+                ],
+                "tags": [
+                    "a,b,c",
+                    "p|q|r",
+                    "it's"
+                ],
+                "topic": [
+                    "a,b"
+                ],
+                "website": [
+                    "https://example.com/?a=1&b=2#frag"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

@@ -1,11 +1,165 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,name,email,message
+3,5f020001-0000-4000-8000-000000000001,"2026-11-10 08:45:00",read,1,"Nikola Tesla",nikola@example.net,"Invoice question: who do I send it to?"
+2,5f020001-0000-4000-8000-000000000001,"2026-11-15 14:05:00",read,0,"Marie Curie",marie@example.org,"Thanks for the quick reply last time."
+1,5f020001-0000-4000-8000-000000000001,"2026-11-18 09:30:00",new,0,"Henry Ford",henry@example.com,"Can I book a visit for next week?"
+{E1},5f020001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,"Do you deliver on Saturdays?"
+{E2},5f020001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Grace Hopper",grace@example.org,"Please call me back about my order."
+{E3},5f020001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,"Do you deliver on Saturdays?"
+{E4},5f020001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,"Do you deliver on Saturdays?"
+{E5},5f020001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,"Do you deliver on Saturdays?"
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "name",
+        "email",
+        "message"
+    ],
+    "entries": [
+        {
+            "id": 3,
+            "form_id": "5f020001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-10 08:45:00",
+            "status": "read",
+            "starred": true,
+            "values": {
+                "email": [
+                    "nikola@example.net"
+                ],
+                "message": [
+                    "Invoice question: who do I send it to?"
+                ],
+                "name": [
+                    "Nikola Tesla"
+                ]
+            }
+        },
+        {
+            "id": 2,
+            "form_id": "5f020001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-15 14:05:00",
+            "status": "read",
+            "starred": false,
+            "values": {
+                "email": [
+                    "marie@example.org"
+                ],
+                "message": [
+                    "Thanks for the quick reply last time."
+                ],
+                "name": [
+                    "Marie Curie"
+                ]
+            }
+        },
+        {
+            "id": 1,
+            "form_id": "5f020001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-18 09:30:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "henry@example.com"
+                ],
+                "message": [
+                    "Can I book a visit for next week?"
+                ],
+                "name": [
+                    "Henry Ford"
+                ]
+            }
+        },
+        {
+            "id": "{E1}",
+            "form_id": "5f020001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Do you deliver on Saturdays?"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f020001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "grace@example.org"
+                ],
+                "message": [
+                    "Please call me back about my order."
+                ],
+                "name": [
+                    "Grace Hopper"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f020001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Do you deliver on Saturdays?"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f020001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Do you deliver on Saturdays?"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "5f020001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Do you deliver on Saturdays?"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

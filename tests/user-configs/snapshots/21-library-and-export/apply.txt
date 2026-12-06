@@ -1,0 +1,84 @@
+== site ==
+home = http://example.org
+siteurl = http://example.org
+stylesheet = fw-test-classic
+template = fw-test-classic
+timezone_string =
+permalink_structure = /%postname%/
+WPLANG =
+
+== options ==
+formwright_db_version = 1
+formwright_installed = a:2:{s:7:"version";s:5:"1.1.0";s:4:"time";i:1795082400;}
+
+== posts ==
+-- library (formwright_form/publish, slug library, title library)
+<!-- wp:formwright/form {"formId":"5f210001-0000-4000-8000-000000000001","title":"Library contact","autoresponder":{"enabled":true,"toField":"email","subject":"Thank you, {field:name}","body":"We received your message: {field:message}","format":"plain"}} -->
+<!-- wp:formwright/field-text {"name":"name","label":"Name","required":true} /-->
+
+<!-- wp:formwright/field-email {"name":"email","label":"Email","required":true} /-->
+
+<!-- wp:formwright/field-textarea {"name":"message","label":"Message","required":true} /-->
+
+<!-- wp:formwright/submit /-->
+
+<!-- wp:formwright/confirmation -->
+<!-- wp:paragraph -->
+<p>Thank you.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
+-- draft (formwright_form/draft, slug draft, title draft)
+<!-- wp:formwright/form {"formId":"5f210002-0000-4000-8000-000000000001","title":"Library contact","autoresponder":{"enabled":true,"toField":"email","subject":"Thank you, {field:name}","body":"We received your message: {field:message}","format":"plain"}} -->
+<!-- wp:formwright/field-text {"name":"name","label":"Name","required":true} /-->
+
+<!-- wp:formwright/field-email {"name":"email","label":"Email","required":true} /-->
+
+<!-- wp:formwright/field-textarea {"name":"message","label":"Message","required":true} /-->
+
+<!-- wp:formwright/submit /-->
+
+<!-- wp:formwright/confirmation -->
+<!-- wp:paragraph -->
+<p>Thank you.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
+-- private (formwright_form/private, slug private, title private)
+<!-- wp:formwright/form {"formId":"5f210003-0000-4000-8000-000000000001","title":"Library contact","autoresponder":{"enabled":true,"toField":"email","subject":"Thank you, {field:name}","body":"We received your message: {field:message}","format":"plain"}} -->
+<!-- wp:formwright/field-text {"name":"name","label":"Name","required":true} /-->
+
+<!-- wp:formwright/field-email {"name":"email","label":"Email","required":true} /-->
+
+<!-- wp:formwright/field-textarea {"name":"message","label":"Message","required":true} /-->
+
+<!-- wp:formwright/submit /-->
+
+<!-- wp:formwright/confirmation -->
+<!-- wp:paragraph -->
+<p>Thank you.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
+-- trash (formwright_form/trash, slug trash, title trash)
+<!-- wp:formwright/form {"formId":"5f210004-0000-4000-8000-000000000001","title":"Library contact","autoresponder":{"enabled":true,"toField":"email","subject":"Thank you, {field:name}","body":"We received your message: {field:message}","format":"plain"}} -->
+<!-- wp:formwright/field-text {"name":"name","label":"Name","required":true} /-->
+
+<!-- wp:formwright/field-email {"name":"email","label":"Email","required":true} /-->
+
+<!-- wp:formwright/field-textarea {"name":"message","label":"Message","required":true} /-->
+
+<!-- wp:formwright/submit /-->
+
+<!-- wp:formwright/confirmation -->
+<!-- wp:paragraph -->
+<p>Thank you.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->
+-- classic (page/publish, slug classic, title classic)
+[formwright id="900001"]
+-- block (page/publish, slug block, title block)
+<!-- wp:formwright/form-ref {"ref":900001} /-->
+-- by-uuid (page/publish, slug by-uuid, title by-uuid)
+[formwright id="5f210001-0000-4000-8000-000000000001"]

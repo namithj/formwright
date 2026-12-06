@@ -1,11 +1,144 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,name,email,company,department,message
+{E1},5f060001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@bigco.example,BigCo,sales,"We need a new site.
+Budget is flexible."
+{E2},5f060001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@bigco.example,BigCo,support,"A second enquiry from the same address."
+{E3},5f060001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@bigco.example,BigCo,sales,"We need a new site.
+Budget is flexible."
+{E4},5f060001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@bigco.example,BigCo,sales,"We need a new site.
+Budget is flexible."
+{E5},5f060001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@bigco.example,BigCo,sales,"We need a new site.
+Budget is flexible."
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "name",
+        "email",
+        "company",
+        "department",
+        "message"
+    ],
+    "entries": [
+        {
+            "id": "{E1}",
+            "form_id": "5f060001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "company": [
+                    "BigCo"
+                ],
+                "department": [
+                    "sales"
+                ],
+                "email": [
+                    "ada@bigco.example"
+                ],
+                "message": [
+                    "We need a new site.\nBudget is flexible."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f060001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "company": [
+                    "BigCo"
+                ],
+                "department": [
+                    "support"
+                ],
+                "email": [
+                    "ada@bigco.example"
+                ],
+                "message": [
+                    "A second enquiry from the same address."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f060001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "company": [
+                    "BigCo"
+                ],
+                "department": [
+                    "sales"
+                ],
+                "email": [
+                    "ada@bigco.example"
+                ],
+                "message": [
+                    "We need a new site.\nBudget is flexible."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f060001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "company": [
+                    "BigCo"
+                ],
+                "department": [
+                    "sales"
+                ],
+                "email": [
+                    "ada@bigco.example"
+                ],
+                "message": [
+                    "We need a new site.\nBudget is flexible."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "5f060001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "company": [
+                    "BigCo"
+                ],
+                "department": [
+                    "sales"
+                ],
+                "email": [
+                    "ada@bigco.example"
+                ],
+                "message": [
+                    "We need a new site.\nBudget is flexible."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

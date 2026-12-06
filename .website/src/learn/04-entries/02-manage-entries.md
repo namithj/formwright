@@ -41,4 +41,4 @@ Use a different disposable entry if you deleted the first one. Open the entry to
 
 ## Going further
 
-[Review how to filter the Entries screen](/learn/04-entries/entries-screen/) if you are working with submissions from several forms.
+[Apply an action to several entries at once](/learn/04-entries/filter-and-export-entries/#try-it-yourself) using the bulk actions menu.

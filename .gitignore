@@ -13,8 +13,11 @@
 /tests/e2e/.state/
 .DS_Store
 .ai
+/.youtube/
 
 # Track placeholders so that empty directories stay in the repo.
 !.gitkeep
 /dist/
 /artifacts/
+
+/tests/user-configs/snapshots/_previous/

@@ -186,7 +186,7 @@ class Source_Loader {
 			'post_id'   => (int) $post->ID,
 			'post_type' => (string) $post->post_type,
 			'status'    => (string) $post->post_status,
-			'viewable'  => is_post_type_viewable( $post->post_type ) && is_post_status_viewable( $post->post_status ),
+			'viewable'  => ( Form_Library::POST_TYPE === $post->post_type || is_post_type_viewable( $post->post_type ) ) && is_post_status_viewable( $post->post_status ),
 			'password'  => '' !== (string) $post->post_password,
 			'date_gmt'  => (string) $post->post_date_gmt,
 		];

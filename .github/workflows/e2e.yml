@@ -52,7 +52,7 @@ jobs:
           - { name: 'Configs 01–05', kind: 'configs', configs: '01 02 03 04 05' }
           - { name: 'Configs 06–10', kind: 'configs', configs: '06 07 08 09 10' }
           - { name: 'Configs 11–15', kind: 'configs', configs: '11 12 13 14 15' }
-          - { name: 'Configs 16–20', kind: 'configs', configs: '16 17 18 20' }
+          - { name: 'Configs 16–21', kind: 'configs', configs: '16 17 18 20 21' }
     env:
       WP_ENV_PHP_VERSION: ${{ matrix.env.php }}
       WP_ENV_CORE: ${{ matrix.env.core }}

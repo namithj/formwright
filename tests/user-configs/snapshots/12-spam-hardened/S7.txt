@@ -1,11 +1,141 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,name,email,message,question
+{E1},5f120001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,"I would like to ask about your opening hours.",
+{E2},5f120002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,,ada@example.com,,"Is the shop open on bank holidays?"
+{E3},5f120001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,"I would like to ask about your opening hours.",
+{E4},5f120001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,"I would like to ask about your opening hours.",
+{E5},5f120002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,,ada@example.com,,"Is the shop open on bank holidays?"
+{E6},5f120001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,"I would like to ask about your opening hours.",
+{E16},5f120001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,"I would like to ask about your opening hours.",
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "name",
+        "email",
+        "message",
+        "question"
+    ],
+    "entries": [
+        {
+            "id": "{E1}",
+            "form_id": "5f120001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "I would like to ask about your opening hours."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f120002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "question": [
+                    "Is the shop open on bank holidays?"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f120001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "I would like to ask about your opening hours."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f120001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "I would like to ask about your opening hours."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "5f120002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "question": [
+                    "Is the shop open on bank holidays?"
+                ]
+            }
+        },
+        {
+            "id": "{E6}",
+            "form_id": "5f120001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "I would like to ask about your opening hours."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E16}",
+            "form_id": "5f120001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "I would like to ask about your opening hours."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

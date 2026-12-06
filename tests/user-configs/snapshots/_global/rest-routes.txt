@@ -3,6 +3,7 @@
 /formwright/v1/entries/(?P<id>\d+) DELETE private
 /formwright/v1/entries/(?P<id>\d+) GET private
 /formwright/v1/entries/(?P<id>\d+) PATCH private
+/formwright/v1/entries/export GET private
 /formwright/v1/forms GET private
 /formwright/v1/submit POST public
 /formwright/v1/token GET public

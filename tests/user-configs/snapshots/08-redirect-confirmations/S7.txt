@@ -1,11 +1,166 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,name,email
+{E1},5f080001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada+funnel@example.com
+{E2},5f080002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,,ada+funnel@example.com
+{E3},5f080003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada+funnel@example.com
+{E4},5f080004-0000-4000-8000-000000000004,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada+funnel@example.com
+{E5},5f080001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada+funnel@example.com
+{E6},5f080001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada+funnel@example.com
+{E7},5f080002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,,ada+funnel@example.com
+{E8},5f080003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada+funnel@example.com
+{E9},5f080004-0000-4000-8000-000000000004,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada+funnel@example.com
+{E10},5f080001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada+funnel@example.com
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "name",
+        "email"
+    ],
+    "entries": [
+        {
+            "id": "{E1}",
+            "form_id": "5f080001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada+funnel@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f080002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada+funnel@example.com"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f080003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada+funnel@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f080004-0000-4000-8000-000000000004",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada+funnel@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "5f080001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada+funnel@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E6}",
+            "form_id": "5f080001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada+funnel@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E7}",
+            "form_id": "5f080002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada+funnel@example.com"
+                ]
+            }
+        },
+        {
+            "id": "{E8}",
+            "form_id": "5f080003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada+funnel@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E9}",
+            "form_id": "5f080004-0000-4000-8000-000000000004",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada+funnel@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E10}",
+            "form_id": "5f080001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada+funnel@example.com"
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

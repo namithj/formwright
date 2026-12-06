@@ -152,9 +152,4 @@ JSON
 	],
 	'privacy_email' => 'ada@example.com',
 	'checks'        => [ 'roles' ],
-	'skip'          => [
-		'S14' => 'pending: R02',
-		'S15' => 'pending: R02',
-		'S16' => 'pending: R02',
-	],
 ];

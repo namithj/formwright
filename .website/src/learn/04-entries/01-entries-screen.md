@@ -41,4 +41,4 @@ Send a new test submission with a recognisable name, such as **Practice submissi
 
 ## Going further
 
-[Revisit how to publish and test a submission](/learn/01-foundations/publish-and-test/).
+[Search and export entries](/learn/04-entries/filter-and-export-entries/) when you need to find a submitted value or download a filtered view.

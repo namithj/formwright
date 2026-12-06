@@ -74,6 +74,41 @@ foreach ( $pages as $id => $page ) {
 	);
 }
 
+// Two placements share a single library form on versions that register the library.
+if ( post_type_exists( 'formwright_form' ) ) {
+	foreach ( parse_blocks( fwd_pattern( 'formwright/contact' ) ) as $block ) {
+		if ( 'formwright/form' !== $block['blockName'] ) {
+			continue;
+		}
+
+		$block['attrs']['title'] = 'Workshop enquiries';
+		$library_id            = wp_insert_post(
+			array(
+				'post_type'    => 'formwright_form',
+				'post_status'  => 'publish',
+				'post_title'   => 'Workshop enquiries',
+				'post_content' => wp_slash( serialize_block( $block ) ),
+			)
+		);
+		if ( $library_id > 0 ) {
+			foreach ( array(
+				'Workshop contact' => '<!-- wp:formwright/form-ref {"ref":' . $library_id . '} /-->',
+				'Workshop support' => '<!-- wp:shortcode -->[formwright id="' . $library_id . '"]<!-- /wp:shortcode -->',
+			) as $title => $content ) {
+				wp_insert_post(
+					array(
+						'post_type'    => 'page',
+						'post_status'  => 'publish',
+						'post_title'   => $title,
+						'post_content' => wp_slash( $content ),
+					)
+				);
+			}
+		}
+		break;
+	}
+}
+
 // A newsletter form in the footer template part of the active theme.
 $theme  = get_stylesheet();
 $footer = get_block_file_template( $theme . '//footer', 'wp_template_part' );

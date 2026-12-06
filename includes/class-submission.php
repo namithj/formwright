@@ -202,7 +202,7 @@ class Submission {
 		}
 
 		if ( 'post' === $state['kind'] ) {
-			if ( 'publish' !== $state['status'] ) {
+			if ( 'publish' !== $state['status'] || ( $state['password'] && post_password_required( $state['post_id'] ) ) ) {
 				return false;
 			}
 			return self::shown_by_open_page( $schema );
@@ -220,7 +220,7 @@ class Submission {
 	 * @param array<string, mixed> $state Source_Loader state of a post.
 	 * @return bool
 	 */
-	private static function post_is_open( array $state ) {
+	public static function post_is_open( array $state ) {
 		if ( 'publish' !== $state['status'] || true !== $state['viewable'] ) {
 			return false;
 		}

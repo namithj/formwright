@@ -1,11 +1,287 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,full_name,email,ref_code,phone,website,guests,arrival,room,extras,contact_pref,interests,notes,terms,source_page,submitter
+{E1},5f040001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,ABC-1234,"'+44 20 7946 0000",https://example.com/ada,4,2026-12-24,double,"breakfast
+parking",phone,"food
+hiking","Arriving late.
+Vegetarian meals please.",1,900001,
+{E2},5f040001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Grace Hopper",grace@example.org,,,,2,,single,,,museums,,1,900001,
+{E3},5f040001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,ABC-1234,"'+44 20 7946 0000",https://example.com/ada,4,2026-12-24,double,"breakfast
+parking",phone,"food
+hiking","Arriving late.
+Vegetarian meals please.",1,900001,800001
+{E4},5f040001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,ABC-1234,"'+44 20 7946 0000",https://example.com/ada,4,2026-12-24,double,"breakfast
+parking",phone,"food
+hiking","Arriving late.
+Vegetarian meals please.",1,900001,
+{E5},5f040001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,ABC-1234,"'+44 20 7946 0000",https://example.com/ada,4,2026-12-24,double,"breakfast
+parking",phone,"food
+hiking","Arriving late.
+Vegetarian meals please.",1,900001,
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "full_name",
+        "email",
+        "ref_code",
+        "phone",
+        "website",
+        "guests",
+        "arrival",
+        "room",
+        "extras",
+        "contact_pref",
+        "interests",
+        "notes",
+        "terms",
+        "source_page",
+        "submitter"
+    ],
+    "entries": [
+        {
+            "id": "{E1}",
+            "form_id": "5f040001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "arrival": [
+                    "2026-12-24"
+                ],
+                "contact_pref": [
+                    "phone"
+                ],
+                "email": [
+                    "ada@example.com"
+                ],
+                "extras": [
+                    "breakfast",
+                    "parking"
+                ],
+                "full_name": [
+                    "Ada Lovelace"
+                ],
+                "guests": [
+                    "4"
+                ],
+                "interests": [
+                    "food",
+                    "hiking"
+                ],
+                "notes": [
+                    "Arriving late.\nVegetarian meals please."
+                ],
+                "phone": [
+                    "+44 20 7946 0000"
+                ],
+                "ref_code": [
+                    "ABC-1234"
+                ],
+                "room": [
+                    "double"
+                ],
+                "source_page": [
+                    "900001"
+                ],
+                "terms": [
+                    "1"
+                ],
+                "website": [
+                    "https://example.com/ada"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f040001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "grace@example.org"
+                ],
+                "full_name": [
+                    "Grace Hopper"
+                ],
+                "guests": [
+                    "2"
+                ],
+                "interests": [
+                    "museums"
+                ],
+                "room": [
+                    "single"
+                ],
+                "source_page": [
+                    "900001"
+                ],
+                "terms": [
+                    "1"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f040001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "arrival": [
+                    "2026-12-24"
+                ],
+                "contact_pref": [
+                    "phone"
+                ],
+                "email": [
+                    "ada@example.com"
+                ],
+                "extras": [
+                    "breakfast",
+                    "parking"
+                ],
+                "full_name": [
+                    "Ada Lovelace"
+                ],
+                "guests": [
+                    "4"
+                ],
+                "interests": [
+                    "food",
+                    "hiking"
+                ],
+                "notes": [
+                    "Arriving late.\nVegetarian meals please."
+                ],
+                "phone": [
+                    "+44 20 7946 0000"
+                ],
+                "ref_code": [
+                    "ABC-1234"
+                ],
+                "room": [
+                    "double"
+                ],
+                "source_page": [
+                    "900001"
+                ],
+                "submitter": [
+                    "800001"
+                ],
+                "terms": [
+                    "1"
+                ],
+                "website": [
+                    "https://example.com/ada"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f040001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "arrival": [
+                    "2026-12-24"
+                ],
+                "contact_pref": [
+                    "phone"
+                ],
+                "email": [
+                    "ada@example.com"
+                ],
+                "extras": [
+                    "breakfast",
+                    "parking"
+                ],
+                "full_name": [
+                    "Ada Lovelace"
+                ],
+                "guests": [
+                    "4"
+                ],
+                "interests": [
+                    "food",
+                    "hiking"
+                ],
+                "notes": [
+                    "Arriving late.\nVegetarian meals please."
+                ],
+                "phone": [
+                    "+44 20 7946 0000"
+                ],
+                "ref_code": [
+                    "ABC-1234"
+                ],
+                "room": [
+                    "double"
+                ],
+                "source_page": [
+                    "900001"
+                ],
+                "terms": [
+                    "1"
+                ],
+                "website": [
+                    "https://example.com/ada"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "5f040001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "arrival": [
+                    "2026-12-24"
+                ],
+                "contact_pref": [
+                    "phone"
+                ],
+                "email": [
+                    "ada@example.com"
+                ],
+                "extras": [
+                    "breakfast",
+                    "parking"
+                ],
+                "full_name": [
+                    "Ada Lovelace"
+                ],
+                "guests": [
+                    "4"
+                ],
+                "interests": [
+                    "food",
+                    "hiking"
+                ],
+                "notes": [
+                    "Arriving late.\nVegetarian meals please."
+                ],
+                "phone": [
+                    "+44 20 7946 0000"
+                ],
+                "ref_code": [
+                    "ABC-1234"
+                ],
+                "room": [
+                    "double"
+                ],
+                "source_page": [
+                    "900001"
+                ],
+                "terms": [
+                    "1"
+                ],
+                "website": [
+                    "https://example.com/ada"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

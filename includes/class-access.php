@@ -110,9 +110,10 @@ class Access {
 	 *
 	 * @param string   $cap     One of self::CAPS. Anything else is refused.
 	 * @param int|null $user_id User ID, or null for the current user.
+	 * @param int      $entry_id Entry context for capability filters, when available.
 	 * @return bool
 	 */
-	public static function can( $cap, $user_id = null ) {
+	public static function can( $cap, $user_id = null, $entry_id = 0 ) {
 		if ( ! in_array( $cap, self::CAPS, true ) ) {
 			return false;
 		}
@@ -120,6 +121,6 @@ class Access {
 		if ( $user_id <= 0 ) {
 			return false;
 		}
-		return user_can( $user_id, $cap );
+		return $entry_id > 0 ? user_can( $user_id, $cap, $entry_id ) : user_can( $user_id, $cap );
 	}
 }

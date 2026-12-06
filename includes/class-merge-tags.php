@@ -337,6 +337,9 @@ class Merge_Tags {
 	 * @return string
 	 */
 	private static function url_attribute( $value, array $tags, Submission_Context $ctx, $visitor ) {
+		if ( $visitor && preg_match_all( self::TAG_PATTERN, $value, $matches ) && array_diff( $matches[1], [ 'site:url', 'site:name', 'form:id', 'form:title', 'entry:id', 'entry:date' ] ) ) {
+			return ''; // Only site, form and entry metadata may be substituted into links sent to visitors.
+		}
 		$trimmed = trim( $value );
 
 		if ( 1 === preg_match( '/^\{([a-z][a-z0-9_]*(?::[A-Za-z0-9_-]{1,64})?)\}$/D', $trimmed, $m ) ) {

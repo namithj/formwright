@@ -118,7 +118,12 @@ class Settings_Page {
 		$cmf::register_field_type( Settings_Email_Field::TYPE, Settings_Email_Field::class );
 		$cmf::register_field_type( Settings_Color_Field::TYPE, Settings_Color_Field::class );
 		$cmf::register_field_type( Settings_Image_Field::TYPE, Settings_Image_Field::class );
-		$cmf::register_from_array( [ 'settings_pages' => [ self::page() ] ] );
+		$cmf::register_from_array(
+			[
+				'cpts'           => [ Form_Library::config() ],
+				'settings_pages' => [ self::page() ],
+			]
+		);
 	}
 
 	/**
@@ -296,12 +301,13 @@ class Settings_Page {
 	}
 
 	/**
-	 * The Advanced tab. advanced.delete_on_uninstall stays off the page until 1.1.0 (its default is in Settings).
+	 * The Advanced tab.
 	 *
 	 * @return array<int, array<string, mixed>>
 	 */
 	private static function advanced_fields() {
 		return [
+			self::checkbox( 'advanced.delete_on_uninstall', __( 'Delete Formwright data on uninstall', 'formwright' ), __( 'Deleting the plugin permanently removes its settings, library forms and entries on this site.', 'formwright' ) ),
 			self::checkbox( 'advanced.debug_log', __( 'Write detailed diagnostics to the log', 'formwright' ), __( 'Only for troubleshooting. The log never holds what visitors typed.', 'formwright' ) ),
 		];
 	}

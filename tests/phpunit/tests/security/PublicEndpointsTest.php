@@ -561,7 +561,7 @@ class PublicEndpointsTest extends FW_Submission_Test_Case {
 			}
 		}
 		$this->assertSame( [ 'class-rest-public.php' ], $public );
-		$this->assertSame( [ 'class-rest-entries.php', 'class-rest-public.php' ], $guarded );
+		$this->assertSame( [ 'class-entries-export.php', 'class-rest-entries.php', 'class-rest-public.php' ], $guarded );
 	}
 
 	/**

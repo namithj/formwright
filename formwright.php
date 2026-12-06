@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: Formwright by Smartlogix – Contact Form & Block Form Builder
- * Plugin URI: https://github.com/namithj/formwright
+ * Plugin Name: Formwright by Namith Jawahar – Contact Form & Block Form Builder
+ * Plugin URI: https://formwrightplugin.com/
  * Description: Build contact forms with blocks, right in the editor. Fast, accessible and free.
- * Author: namithjawahar
+ * Author: Namith Jawahar
  * Author URI: https://smartlogix.co.in/
- * Version: 1.0.3
+ * Version: 1.1.0
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Kept in step with the plugin header and the readme Stable tag by
  * bin/set-version.sh, which the release pipeline runs from the pushed tag.
  */
-define( 'FORMWRIGHT_VERSION', '1.0.3' );
+define( 'FORMWRIGHT_VERSION', '1.1.0' );
 
 /**
  * Main plugin file, for plugin_dir_path() / plugin_dir_url() and activation hooks.

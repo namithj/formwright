@@ -1,11 +1,558 @@
-Export does not exist in 1.0.0: no REST route with "export" in its name is registered.
-GET /formwright/v1/entries/export as an administrator:
-status: 404
+== CSV ==
+entry:id,form:id,entry:date,entry:status,entry:starred,name,email,code,message,topics,page_title,plan,visit
+{E1},5f200001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,WELCOME10,"A promo code the hook accepts.",,,,
+{E2},5f200002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E3},5f200009-0000-4000-8000-000000000009,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"A visit in December.",,,,2026-12-12
+{E4},5f200010-0000-4000-8000-000000000010,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"The pro plan, please.",,,pro,
+{E5},5f200003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E6},5f200007-0000-4000-8000-000000000007,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E7},5f200008-0000-4000-8000-000000000008,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E8},5f200005-0000-4000-8000-000000000005,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E9},5f200006-0000-4000-8000-000000000006,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E10},5f200011-0000-4000-8000-000000000011,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,Updates,,
+{E11},5f200012-0000-4000-8000-000000000012,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Two topics.","wp
+php",,,
+{E12},5f200001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,WELCOME10,"A promo code the hook accepts.",,,,
+{E13},5f200001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,WELCOME10,"A promo code the hook accepts.",,,,
+{E14},5f200002-0000-4000-8000-000000000002,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E15},5f200009-0000-4000-8000-000000000009,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"A visit in December.",,,,2026-12-12
+{E16},5f200010-0000-4000-8000-000000000010,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"The pro plan, please.",,,pro,
+{E17},5f200003-0000-4000-8000-000000000003,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E18},5f200007-0000-4000-8000-000000000007,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E19},5f200008-0000-4000-8000-000000000008,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E20},5f200005-0000-4000-8000-000000000005,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E21},5f200006-0000-4000-8000-000000000006,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,,,
+{E22},5f200011-0000-4000-8000-000000000011,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Hello from the power site.",,Updates,,
+{E23},5f200012-0000-4000-8000-000000000012,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,,"Two topics.","wp
+php",,,
+{E24},5f200001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,WELCOME10,"A promo code the hook accepts.",,,,
+{E32},5f200001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,WELCOME10,"A promo code the hook accepts.",,,,
+{E33},5f200001-0000-4000-8000-000000000001,"2026-11-19 10:00:00",new,0,"Ada Lovelace",ada@example.com,WELCOME10,"A promo code the hook accepts.",,,,
+
+== JSON ==
 {
-    "code": "rest_no_route",
-    "message": "No route was found matching the URL and request method.",
-    "data": {
-        "status": 404
-    }
+    "columns": [
+        "name",
+        "email",
+        "code",
+        "message",
+        "topics",
+        "page_title",
+        "plan",
+        "visit"
+    ],
+    "entries": [
+        {
+            "id": "{E1}",
+            "form_id": "5f200001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "code": [
+                    "WELCOME10"
+                ],
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "A promo code the hook accepts."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E2}",
+            "form_id": "5f200002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E3}",
+            "form_id": "5f200009-0000-4000-8000-000000000009",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "A visit in December."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ],
+                "visit": [
+                    "2026-12-12"
+                ]
+            }
+        },
+        {
+            "id": "{E4}",
+            "form_id": "5f200010-0000-4000-8000-000000000010",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "The pro plan, please."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ],
+                "plan": [
+                    "pro"
+                ]
+            }
+        },
+        {
+            "id": "{E5}",
+            "form_id": "5f200003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E6}",
+            "form_id": "5f200007-0000-4000-8000-000000000007",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E7}",
+            "form_id": "5f200008-0000-4000-8000-000000000008",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E8}",
+            "form_id": "5f200005-0000-4000-8000-000000000005",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E9}",
+            "form_id": "5f200006-0000-4000-8000-000000000006",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E10}",
+            "form_id": "5f200011-0000-4000-8000-000000000011",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ],
+                "page_title": [
+                    "Updates"
+                ]
+            }
+        },
+        {
+            "id": "{E11}",
+            "form_id": "5f200012-0000-4000-8000-000000000012",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Two topics."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ],
+                "topics": [
+                    "wp",
+                    "php"
+                ]
+            }
+        },
+        {
+            "id": "{E12}",
+            "form_id": "5f200001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "code": [
+                    "WELCOME10"
+                ],
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "A promo code the hook accepts."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E13}",
+            "form_id": "5f200001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "code": [
+                    "WELCOME10"
+                ],
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "A promo code the hook accepts."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E14}",
+            "form_id": "5f200002-0000-4000-8000-000000000002",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E15}",
+            "form_id": "5f200009-0000-4000-8000-000000000009",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "A visit in December."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ],
+                "visit": [
+                    "2026-12-12"
+                ]
+            }
+        },
+        {
+            "id": "{E16}",
+            "form_id": "5f200010-0000-4000-8000-000000000010",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "The pro plan, please."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ],
+                "plan": [
+                    "pro"
+                ]
+            }
+        },
+        {
+            "id": "{E17}",
+            "form_id": "5f200003-0000-4000-8000-000000000003",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E18}",
+            "form_id": "5f200007-0000-4000-8000-000000000007",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E19}",
+            "form_id": "5f200008-0000-4000-8000-000000000008",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E20}",
+            "form_id": "5f200005-0000-4000-8000-000000000005",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E21}",
+            "form_id": "5f200006-0000-4000-8000-000000000006",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E22}",
+            "form_id": "5f200011-0000-4000-8000-000000000011",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Hello from the power site."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ],
+                "page_title": [
+                    "Updates"
+                ]
+            }
+        },
+        {
+            "id": "{E23}",
+            "form_id": "5f200012-0000-4000-8000-000000000012",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "Two topics."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ],
+                "topics": [
+                    "wp",
+                    "php"
+                ]
+            }
+        },
+        {
+            "id": "{E24}",
+            "form_id": "5f200001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "code": [
+                    "WELCOME10"
+                ],
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "A promo code the hook accepts."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E32}",
+            "form_id": "5f200001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "code": [
+                    "WELCOME10"
+                ],
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "A promo code the hook accepts."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        },
+        {
+            "id": "{E33}",
+            "form_id": "5f200001-0000-4000-8000-000000000001",
+            "created_gmt": "2026-11-19 10:00:00",
+            "status": "new",
+            "starred": false,
+            "values": {
+                "code": [
+                    "WELCOME10"
+                ],
+                "email": [
+                    "ada@example.com"
+                ],
+                "message": [
+                    "A promo code the hook accepts."
+                ],
+                "name": [
+                    "Ada Lovelace"
+                ]
+            }
+        }
+    ]
 }
-From R02 this file holds the CSV and JSON bytes of an export.

@@ -16,7 +16,15 @@ import { createHigherOrderComponent } from '@wordpress/compose';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { useEffect } from '@wordpress/element';
 import { BlockControls, InspectorControls } from '@wordpress/block-editor';
-import { Notice, PanelBody, ToolbarButton } from '@wordpress/components';
+import {
+	Notice,
+	PanelBody,
+	SelectControl,
+	TextControl,
+	TextareaControl,
+	ToggleControl,
+	ToolbarButton,
+} from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { STORE_NAME, registerEditorStore } from './store';
 import { repairName } from './field-name';
@@ -99,6 +107,106 @@ function UnpublishedNotice() {
 }
 
 /**
+ * The autoresponder inspector for the current form.
+ *
+ * @param {Object}                  props               Form block props.
+ * @param {string}                  props.clientId      Form block client ID.
+ * @param {Object}                  props.attributes    Form attributes.
+ * @param {(attrs: Object) => void} props.setAttributes Attribute setter.
+ * @return {Element} Autoresponder controls.
+ */
+function AutoresponderPanel( { clientId, attributes, setAttributes } ) {
+	const reply = attributes.autoresponder || {};
+	const emailFields = useSelect(
+		( select ) => {
+			const editor = select( 'core/block-editor' );
+			return editor
+				.getClientIdsOfDescendants( [ clientId ] )
+				.filter(
+					( id ) =>
+						'formwright/field-email' === editor.getBlockName( id )
+				)
+				.map( ( id ) => editor.getBlockAttributes( id ) )
+				.filter( ( field ) => field?.name )
+				.map( ( { name, label } ) => ( {
+					value: name,
+					label: label ? `${ label } (${ name })` : name,
+				} ) );
+		},
+		[ clientId ]
+	);
+	const set = ( key ) => ( value ) =>
+		setAttributes( { autoresponder: { ...reply, [ key ]: value } } );
+
+	return (
+		<InspectorControls>
+			<PanelBody
+				title={ __( 'Autoresponder', 'formwright' ) }
+				initialOpen={ false }
+			>
+				<ToggleControl
+					label={ __( 'Send an automatic reply', 'formwright' ) }
+					checked={ true === reply.enabled }
+					onChange={ set( 'enabled' ) }
+				/>
+				{ reply.enabled && (
+					<>
+						<SelectControl
+							label={ __( 'Send to', 'formwright' ) }
+							help={ __(
+								'Choose the email field the visitor fills in.',
+								'formwright'
+							) }
+							value={ reply.toField || '' }
+							options={ [
+								{
+									value: '',
+									label: __(
+										'Select an email field',
+										'formwright'
+									),
+								},
+								...emailFields,
+							] }
+							onChange={ set( 'toField' ) }
+						/>
+						<TextControl
+							label={ __( 'Subject', 'formwright' ) }
+							value={ reply.subject || '' }
+							onChange={ set( 'subject' ) }
+						/>
+						<TextareaControl
+							label={ __( 'Message', 'formwright' ) }
+							help={ __(
+								'Use merge tags such as {form:title} and {field:name}.',
+								'formwright'
+							) }
+							value={ reply.body || '' }
+							onChange={ set( 'body' ) }
+						/>
+						<SelectControl
+							label={ __( 'Format', 'formwright' ) }
+							value={ reply.format || 'html' }
+							options={ [
+								{
+									value: 'html',
+									label: __( 'HTML', 'formwright' ),
+								},
+								{
+									value: 'plain',
+									label: __( 'Plain text', 'formwright' ),
+								},
+							] }
+							onChange={ set( 'format' ) }
+						/>
+					</>
+				) }
+			</PanelBody>
+		</InspectorControls>
+	);
+}
+
+/**
  * Repairs the name of the selected field block once the author stops typing.
  *
  * @param {Object}                  props               Block edit props.
@@ -135,6 +243,9 @@ addFilter(
 				return (
 					<>
 						{ props.isSelected && <UnpublishedNotice /> }
+						{ props.isSelected && (
+							<AutoresponderPanel { ...props } />
+						) }
 						<BlockEdit { ...props } />
 						{ props.isSelected && (
 							<PreviewConfirmationToggle

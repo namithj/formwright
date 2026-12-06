@@ -513,6 +513,35 @@ class MailTest extends FW_Submission_Test_Case {
 	}
 
 	/**
+	 * The autoresponder uses the same spam and recipient limits as notifications.
+	 */
+	public function test_autoresponder_follows_admin_mail_and_reuses_visitor_limits() {
+		$attrs = [
+			'autoresponder' => [
+				'enabled' => true,
+				'toField' => 'email',
+				'subject' => 'Thanks, {field:name}',
+				'body'    => '<p>{field:message}</p><a href="{field:message}">Follow</a>',
+			],
+		];
+		$body  = [ 'message' => 'https://example.com/?q=<tag>' ];
+
+		Mailer::notify( $this->ctx( $attrs, $body, [ 'is_spam' => true ] ) );
+		$this->assertSame( [], $this->sent() );
+
+		Mailer::notify( $this->ctx( $attrs, $body ) );
+		$sent = $this->sent();
+		$this->assertCount( 2, $sent );
+		$this->assertStringStartsWith( 'New submission:', $sent[0]['subject'] );
+		$this->assertStringStartsWith( 'Thanks,', $sent[1]['subject'] );
+		$this->assertStringContainsString( '&lt;tag&gt;', $sent[1]['body'] );
+		$this->assertStringNotContainsString( 'href="https://example.com/?q=', $sent[1]['body'] );
+
+		Mailer::notify( $this->ctx( $attrs, [ 'email' => strtoupper( $this->good()['email'] ) ] ) );
+		$this->assertCount( 3, $this->sent(), 'Only the admin receives the repeat submission.' );
+	}
+
+	/**
 	 * The address is never stored in a transient name.
 	 *
 	 * @return void

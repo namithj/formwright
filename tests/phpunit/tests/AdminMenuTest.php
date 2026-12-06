@@ -51,12 +51,11 @@ class AdminMenuTest extends WP_UnitTestCase {
 		);
 		$this->assertCount( 1, $top );
 		$this->assertSame( 'Forms', $top[0][0] );
-		$this->assertSame( 'formwright_view_entries', $top[0][1] );
+		$this->assertSame( 'edit_posts', $top[0][1] );
 		$this->assertSame( 'dashicons-feedback', $top[0][6] );
 
 		$items = $submenu['formwright'];
-		$this->assertSame( [ 'Entries', 'formwright_view_entries', 'formwright' ], [ $items[0][0], $items[0][1], $items[0][2] ] );
-		$this->assertCount( 1, $items, 'Admin_Menu adds only Entries; Settings_Page adds Settings.' );
+		$this->assertSame( [ 'All forms', 'Add form', 'Entries' ], array_column( $items, 0 ) );
 		$this->assertStringContainsString( 'formwright', get_plugin_page_hookname( 'formwright', '' ) );
 	}
 
@@ -106,6 +105,6 @@ class AdminMenuTest extends WP_UnitTestCase {
 			},
 			$submenu['formwright']
 		);
-		$this->assertSame( [ 'Entries', 'Settings' ], array_values( array_unique( $titles ) ) );
+		$this->assertSame( [ 'All forms', 'Add form', 'Entries', 'Settings' ], array_values( array_unique( $titles ) ) );
 	}
 }

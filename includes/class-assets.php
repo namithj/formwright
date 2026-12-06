@@ -140,7 +140,7 @@ class Assets {
 		if ( ! $post instanceof \WP_Post || '' === $post->post_content ) {
 			return false;
 		}
-		if ( has_block( Field_Types::FORM_BLOCK, $post->post_content ) ) {
+		if ( has_block( Field_Types::FORM_BLOCK, $post->post_content ) || has_block( Form_Library::BLOCK, $post->post_content ) || has_shortcode( $post->post_content, 'formwright' ) ) {
 			return true;
 		}
 

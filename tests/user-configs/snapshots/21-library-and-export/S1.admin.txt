@@ -1,0 +1,147 @@
+== classic (page) ==
+<p><form class="formwright-form formwright-form--labels-top wp-block-formwright-form" method="post" data-wp-interactive="formwright" data-wp-context="{&quot;formId&quot;:&quot;5f210001-0000-4000-8000-000000000001&quot;,&quot;source&quot;:&quot;post:library&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="formwright-errors-summary" tabindex="-1" hidden></div>
+<div class="formwright-field formwright-field--text formwright-field--required formwright-w-100 wp-block-formwright-field-text"><label class="formwright-label" for="fw-5f210001-name-1">Name<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="text" id="fw-5f210001-name-1" name="fw[name]" required aria-required="true" aria-describedby="fw-5f210001-name-1-error"><p class="formwright-error" id="fw-5f210001-name-1-error" hidden></p></div>
+<div class="formwright-field formwright-field--email formwright-field--required formwright-w-100 wp-block-formwright-field-email"><label class="formwright-label" for="fw-5f210001-email-1">Email<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="email" id="fw-5f210001-email-1" name="fw[email]" required aria-required="true" aria-describedby="fw-5f210001-email-1-error"><p class="formwright-error" id="fw-5f210001-email-1-error" hidden></p></div>
+<div class="formwright-field formwright-field--textarea formwright-field--required formwright-w-100 wp-block-formwright-field-textarea"><label class="formwright-label" for="fw-5f210001-message-1">Message<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><textarea class="formwright-textarea" id="fw-5f210001-message-1" name="fw[message]" rows="4" required aria-required="true" aria-describedby="fw-5f210001-message-1-error"></textarea><p class="formwright-error" id="fw-5f210001-message-1-error" hidden></p></div>
+<div class="formwright-submit wp-block-formwright-submit"><button type="submit" class="formwright-submit__button wp-element-button">Submit</button></div>
+<input type="hidden" name="_fw_form" value="5f210001-0000-4000-8000-000000000001"><input type="hidden" name="_fw_source" value="post:library"><input type="hidden" name="_fw_v" value="{VERSION}"><input type="hidden" name="_fw_token" value="{TOKEN}"><input type="hidden" name="_fw_t" value="{T}"><input type="hidden" name="_fw_i" value="1"><input type="hidden" name="_wpnonce" value="{NONCE}"><div class="formwright-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_fw_hp" value="" tabindex="-1" autocomplete="off"></label></div></form></p>
+-- assets: style formwright-form, module @formwright/view
+-- client state --
+{
+    "state": {
+        "formwright": {
+            "restUrl": "http://example.org/wp-json/",
+            "submitUrl": "http://example.org/wp-json/formwright/v1/submit",
+            "tokenUrl": "http://example.org/wp-json/formwright/v1/token",
+            "ajaxUrl": "http://example.org/wp-admin/admin-ajax.php",
+            "messages": {
+                "required": "This field is required.",
+                "email": "Please enter a valid email address.",
+                "url": "Please enter a valid web address starting with http:// or https://.",
+                "number": "Please enter a number.",
+                "number_min": "Please enter a number that is at least {min}.",
+                "number_max": "Please enter a number that is at most {max}.",
+                "number_step": "Please enter a multiple of {step}.",
+                "date": "Please enter a valid date as YYYY-MM-DD.",
+                "date_min": "Please enter a date on or after {min}.",
+                "date_max": "Please enter a date on or before {max}.",
+                "max_length": "Please use at most {max} characters.",
+                "min_length": "Please use at least {min} characters.",
+                "pattern": "Please match the requested format.",
+                "option": "Please choose one of the available options.",
+                "min_choices": "Please choose at least {min}.",
+                "max_choices": "Please choose at most {max}.",
+                "consent": "Please tick this box to continue.",
+                "invalid": "Please check this field."
+            },
+            "i18n": {
+                "summary": "Please fix the following:",
+                "summaryItem": "%1$s: %2$s",
+                "network": "The form could not be sent. Please check your connection and try again.",
+                "closed": "This form is no longer accepting submissions.",
+                "rateLimited": "Too many attempts. Please wait a moment and try again.",
+                "blocked": "Your submission could not be accepted. Please reload the page and try again."
+            },
+            "nonce": "{NONCE}"
+        }
+    }
+}
+
+== block (page) ==
+<form class="formwright-form formwright-form--labels-top wp-block-formwright-form" method="post" data-wp-interactive="formwright" data-wp-context="{&quot;formId&quot;:&quot;5f210001-0000-4000-8000-000000000001&quot;,&quot;source&quot;:&quot;post:library&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="formwright-errors-summary" tabindex="-1" hidden></div>
+<div class="formwright-field formwright-field--text formwright-field--required formwright-w-100 wp-block-formwright-field-text"><label class="formwright-label" for="fw-5f210001-name-1">Name<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="text" id="fw-5f210001-name-1" name="fw[name]" required aria-required="true" aria-describedby="fw-5f210001-name-1-error"><p class="formwright-error" id="fw-5f210001-name-1-error" hidden></p></div>
+<div class="formwright-field formwright-field--email formwright-field--required formwright-w-100 wp-block-formwright-field-email"><label class="formwright-label" for="fw-5f210001-email-1">Email<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="email" id="fw-5f210001-email-1" name="fw[email]" required aria-required="true" aria-describedby="fw-5f210001-email-1-error"><p class="formwright-error" id="fw-5f210001-email-1-error" hidden></p></div>
+<div class="formwright-field formwright-field--textarea formwright-field--required formwright-w-100 wp-block-formwright-field-textarea"><label class="formwright-label" for="fw-5f210001-message-1">Message<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><textarea class="formwright-textarea" id="fw-5f210001-message-1" name="fw[message]" rows="4" required aria-required="true" aria-describedby="fw-5f210001-message-1-error"></textarea><p class="formwright-error" id="fw-5f210001-message-1-error" hidden></p></div>
+<div class="formwright-submit wp-block-formwright-submit"><button type="submit" class="formwright-submit__button wp-element-button">Submit</button></div>
+<input type="hidden" name="_fw_form" value="5f210001-0000-4000-8000-000000000001"><input type="hidden" name="_fw_source" value="post:library"><input type="hidden" name="_fw_v" value="{VERSION}"><input type="hidden" name="_fw_token" value="{TOKEN}"><input type="hidden" name="_fw_t" value="{T}"><input type="hidden" name="_fw_i" value="1"><input type="hidden" name="_wpnonce" value="{NONCE}"><div class="formwright-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_fw_hp" value="" tabindex="-1" autocomplete="off"></label></div></form>
+-- assets: style formwright-form, module @formwright/view
+-- client state --
+{
+    "state": {
+        "formwright": {
+            "restUrl": "http://example.org/wp-json/",
+            "submitUrl": "http://example.org/wp-json/formwright/v1/submit",
+            "tokenUrl": "http://example.org/wp-json/formwright/v1/token",
+            "ajaxUrl": "http://example.org/wp-admin/admin-ajax.php",
+            "messages": {
+                "required": "This field is required.",
+                "email": "Please enter a valid email address.",
+                "url": "Please enter a valid web address starting with http:// or https://.",
+                "number": "Please enter a number.",
+                "number_min": "Please enter a number that is at least {min}.",
+                "number_max": "Please enter a number that is at most {max}.",
+                "number_step": "Please enter a multiple of {step}.",
+                "date": "Please enter a valid date as YYYY-MM-DD.",
+                "date_min": "Please enter a date on or after {min}.",
+                "date_max": "Please enter a date on or before {max}.",
+                "max_length": "Please use at most {max} characters.",
+                "min_length": "Please use at least {min} characters.",
+                "pattern": "Please match the requested format.",
+                "option": "Please choose one of the available options.",
+                "min_choices": "Please choose at least {min}.",
+                "max_choices": "Please choose at most {max}.",
+                "consent": "Please tick this box to continue.",
+                "invalid": "Please check this field."
+            },
+            "i18n": {
+                "summary": "Please fix the following:",
+                "summaryItem": "%1$s: %2$s",
+                "network": "The form could not be sent. Please check your connection and try again.",
+                "closed": "This form is no longer accepting submissions.",
+                "rateLimited": "Too many attempts. Please wait a moment and try again.",
+                "blocked": "Your submission could not be accepted. Please reload the page and try again."
+            },
+            "nonce": "{NONCE}"
+        }
+    }
+}
+
+== by-uuid (page) ==
+<p><form class="formwright-form formwright-form--labels-top wp-block-formwright-form" method="post" data-wp-interactive="formwright" data-wp-context="{&quot;formId&quot;:&quot;5f210001-0000-4000-8000-000000000001&quot;,&quot;source&quot;:&quot;post:library&quot;,&quot;instance&quot;:1,&quot;ajax&quot;:true,&quot;issued&quot;:498634}" data-wp-init="callbacks.init" data-wp-on--submit="actions.submit" data-wp-on--input="actions.input" data-wp-on--focusout="actions.focusout" data-wp-on-document--visibilitychange="callbacks.visible"><div class="formwright-errors-summary" tabindex="-1" hidden></div>
+<div class="formwright-field formwright-field--text formwright-field--required formwright-w-100 wp-block-formwright-field-text"><label class="formwright-label" for="fw-5f210001-name-1">Name<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="text" id="fw-5f210001-name-1" name="fw[name]" required aria-required="true" aria-describedby="fw-5f210001-name-1-error"><p class="formwright-error" id="fw-5f210001-name-1-error" hidden></p></div>
+<div class="formwright-field formwright-field--email formwright-field--required formwright-w-100 wp-block-formwright-field-email"><label class="formwright-label" for="fw-5f210001-email-1">Email<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><input class="formwright-input" type="email" id="fw-5f210001-email-1" name="fw[email]" required aria-required="true" aria-describedby="fw-5f210001-email-1-error"><p class="formwright-error" id="fw-5f210001-email-1-error" hidden></p></div>
+<div class="formwright-field formwright-field--textarea formwright-field--required formwright-w-100 wp-block-formwright-field-textarea"><label class="formwright-label" for="fw-5f210001-message-1">Message<span class="formwright-required" aria-hidden="true">*</span><span class="formwright-sr-only"> (required)</span></label><textarea class="formwright-textarea" id="fw-5f210001-message-1" name="fw[message]" rows="4" required aria-required="true" aria-describedby="fw-5f210001-message-1-error"></textarea><p class="formwright-error" id="fw-5f210001-message-1-error" hidden></p></div>
+<div class="formwright-submit wp-block-formwright-submit"><button type="submit" class="formwright-submit__button wp-element-button">Submit</button></div>
+<input type="hidden" name="_fw_form" value="5f210001-0000-4000-8000-000000000001"><input type="hidden" name="_fw_source" value="post:library"><input type="hidden" name="_fw_v" value="{VERSION}"><input type="hidden" name="_fw_token" value="{TOKEN}"><input type="hidden" name="_fw_t" value="{T}"><input type="hidden" name="_fw_i" value="1"><input type="hidden" name="_wpnonce" value="{NONCE}"><div class="formwright-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_fw_hp" value="" tabindex="-1" autocomplete="off"></label></div></form></p>
+-- assets: style formwright-form, module @formwright/view
+-- client state --
+{
+    "state": {
+        "formwright": {
+            "restUrl": "http://example.org/wp-json/",
+            "submitUrl": "http://example.org/wp-json/formwright/v1/submit",
+            "tokenUrl": "http://example.org/wp-json/formwright/v1/token",
+            "ajaxUrl": "http://example.org/wp-admin/admin-ajax.php",
+            "messages": {
+                "required": "This field is required.",
+                "email": "Please enter a valid email address.",
+                "url": "Please enter a valid web address starting with http:// or https://.",
+                "number": "Please enter a number.",
+                "number_min": "Please enter a number that is at least {min}.",
+                "number_max": "Please enter a number that is at most {max}.",
+                "number_step": "Please enter a multiple of {step}.",
+                "date": "Please enter a valid date as YYYY-MM-DD.",
+                "date_min": "Please enter a date on or after {min}.",
+                "date_max": "Please enter a date on or before {max}.",
+                "max_length": "Please use at most {max} characters.",
+                "min_length": "Please use at least {min} characters.",
+                "pattern": "Please match the requested format.",
+                "option": "Please choose one of the available options.",
+                "min_choices": "Please choose at least {min}.",
+                "max_choices": "Please choose at most {max}.",
+                "consent": "Please tick this box to continue.",
+                "invalid": "Please check this field."
+            },
+            "i18n": {
+                "summary": "Please fix the following:",
+                "summaryItem": "%1$s: %2$s",
+                "network": "The form could not be sent. Please check your connection and try again.",
+                "closed": "This form is no longer accepting submissions.",
+                "rateLimited": "Too many attempts. Please wait a moment and try again.",
+                "blocked": "Your submission could not be accepted. Please reload the page and try again."
+            },
+            "nonce": "{NONCE}"
+        }
+    }
+}
+

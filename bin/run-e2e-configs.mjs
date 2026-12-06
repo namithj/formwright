@@ -53,7 +53,9 @@ function run( command, args, options = {} ) {
  */
 function wp( ...args ) {
 	if ( localPath ) {
-		return run( 'wp', [ `--path=${ localPath }`, ...args ] );
+		return run( 'wp', [ `--path=${ localPath }`, ...args ], {
+			cwd: localPath,
+		} );
 	}
 	return run( 'npx', [ 'wp-env', 'run', 'tests-cli', 'wp', ...args ] );
 }

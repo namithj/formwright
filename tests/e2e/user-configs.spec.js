@@ -155,6 +155,13 @@ test.describe( `User config ${ slug || '(FW_CONFIG not set)' }`, () => {
 	// S12.
 	// ---------------------------------------------------------------------
 	for ( const record of records ) {
+		if (
+			'21-library-and-export' === slug &&
+			record.hasForms &&
+			! record.hasBlocks
+		) {
+			continue; // Bare shortcodes belong to the Classic Editor fixture; S13 checks their public pages.
+		}
 		test( `S12 editor validity and lossless save: ${ record.kind } (${ record.source }) #${ record.id } "${ record.title }"`, async ( {
 			admin,
 			editor,

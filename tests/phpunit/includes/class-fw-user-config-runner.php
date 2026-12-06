@@ -4,7 +4,7 @@
  *
  * Implemented: the harness self-check ("apply"), S1 (front-end render of every form location), S2 (valid
  * submissions over REST), S3 (invalid submissions), S4 (no-JS posts), S5 (spam and abuse), S6 (entries REST),
- * S7 (no export route in 1.0.0), S8 (settings REST, no write), S9 (privacy exporter and eraser), S10 (schema and
+ * S7 (CSV and JSON export), S8 (settings REST, no write), S9 (privacy exporter and eraser), S10 (schema and
  * registry), S11 (migrations), and the config-specific checks a config lists in "checks". Every other scenario
  * must be listed in the config's "skip" or the run fails: a scenario that is neither implemented nor skipped is
  * a gap in the safety net. S12 and S13 are Playwright-only.
@@ -42,7 +42,7 @@ class FW_User_Config_Runner {
 	/**
 	 * Scenarios in run order. S12 and S13 run in the browser (tests/e2e), not here.
 	 */
-	const ORDER = [ 'apply', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S14', 'S15', 'S16' ];
+	const ORDER = [ 'apply', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11' ];
 
 	/**
 	 * Scenarios this release implements.
@@ -52,7 +52,7 @@ class FW_User_Config_Runner {
 	/**
 	 * Config-specific checks a config may list in "checks", run after S11.
 	 */
-	const CHECKS = [ 'retention', 'patterns', 'resave', 'entry_details', 'spam_off', 'heavy_history', 'source_states', 'roles', 'global_styles', 'hooks', 'multisite' ];
+	const CHECKS = [ 'retention', 'patterns', 'resave', 'entry_details', 'spam_off', 'heavy_history', 'source_states', 'roles', 'global_styles', 'hooks', 'multisite', 'library' ];
 
 	/**
 	 * The client address and user agent every request is made from.
@@ -192,6 +192,9 @@ class FW_User_Config_Runner {
 			}
 			FW_User_Config_Loader::apply( $config, $this->variant );
 			$this->prepare();
+			if ( '11-heavy-history' === $this->slug ) {
+				$this->check_export_scale();
+			}
 
 			foreach ( self::ORDER as $scenario ) {
 				if ( isset( $config['skip'][ $scenario ] ) ) {
@@ -232,6 +235,160 @@ class FW_User_Config_Runner {
 			'failures' => $this->failures,
 			'checks'   => $this->checks,
 		];
+	}
+
+	/**
+	 * Run one stage of a compatibility test with the actual stored site.
+	 *
+	 * @param array  $config Loaded config.
+	 * @param string $phase  Previous, upgraded, downgraded or mutated.
+	 * @param string $dir    Directory for the cached HTML and fixture IDs.
+	 * @return array{outputs:array,failures:array,checks:int}
+	 */
+	public function upgrade( array $config, $phase, $dir ) {
+		$this->slug   = $config['slug'];
+		$this->config = $config;
+		$file         = $dir . '/' . $this->slug . '.json';
+
+		if ( 'previous' === $phase ) {
+			FW_User_Config_Loader::apply( $config );
+			$this->prepare();
+			$this->begin_scenario();
+			$this->scenario_s1();
+			$cached = [];
+			foreach ( FW_User_Config_Loader::ids() as $key => $post_id ) {
+				$cached[ $key ] = $this->render_location( $post_id )['html'] ?? '';
+			}
+			foreach ( $config['renders'] ?? [] as $spec ) {
+				$cached[ $spec['name'] ] = $this->render_extra( $spec )['html'] ?? '';
+			}
+			$state = [
+				'posts' => FW_User_Config_Loader::ids(),
+				'users' => FW_User_Config_Loader::user_ids(),
+				'html'  => $cached,
+			];
+			file_put_contents( $file, wp_json_encode( $state ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test-owned cache fixture.
+		} else {
+			$state = json_decode( file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Test-owned cache fixture.
+			FW_User_Config_Loader::resume( $config, $state );
+			Migrations::maybe_run();
+			$this->prepare();
+			if ( 'upgraded' === $phase ) {
+				foreach ( [ 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11' ] as $scenario ) {
+					$this->begin_scenario();
+					$this->{'scenario_' . strtolower( $scenario )}();
+				}
+			} elseif ( 'downgraded' === $phase ) {
+				foreach ( [ 'S1', 'S2', 'S6' ] as $scenario ) {
+					$this->begin_scenario();
+					$this->{'scenario_' . strtolower( $scenario )}();
+				}
+			}
+			if ( 'upgraded' === $phase || 'mutated' === $phase ) {
+				$this->begin_scenario();
+				$this->submit_cached( $state['html'] );
+			}
+			if ( '02-minimal-contact' === $this->slug && 'upgraded' === $phase ) {
+				$library          = wp_insert_post(
+					[
+						'post_type'    => Formwright\Form_Library::POST_TYPE,
+						'post_status'  => 'publish',
+						'post_title'   => 'R02 library form',
+						'post_content' => '<!-- wp:formwright/form /-->',
+					]
+				);
+				$state['library'] = $library;
+				$state['embed']   = wp_insert_post(
+					[
+						'post_type'    => 'page',
+						'post_status'  => 'publish',
+						'post_title'   => 'R02 library placement',
+						'post_content' => '<!-- wp:formwright/form-ref {"ref":' . $library . '} /-->' . "\n" . '[formwright id="' . $library . '"]',
+					]
+				);
+				file_put_contents( $file, wp_json_encode( $state ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test-owned cache fixture.
+			}
+			if ( 'downgraded' === $phase && isset( $state['library'], $state['embed'] ) ) {
+				$this->expect( 'formwright_form' === get_post_type( $state['library'] ) && ! post_type_exists( 'formwright_form' ), 'S16: the downgraded release did not leave the library post intact.' );
+				$html = $this->render_location( $state['embed'] )['html'] ?? '';
+				$this->expect( false === strpos( $html, '<form' ) && false !== strpos( $html, '[formwright id=' ), 'S16: the old build did not leave the shortcode as text.' );
+			}
+		}
+		wp_set_current_user( 0 );
+		return [
+			'outputs'  => $this->outputs,
+			'failures' => $this->failures,
+			'checks'   => $this->checks,
+		];
+	}
+
+	/**
+	 * Submit actual hidden inputs from the previous version over both transports.
+	 *
+	 * @param string[] $html Cached guest renders.
+	 */
+	private function submit_cached( array $html ) {
+		$controls = [];
+		foreach ( $html as $markup ) {
+			$tags = new WP_HTML_Tag_Processor( $markup );
+			$form = [];
+			while ( $tags->next_tag( [ 'tag_name' => 'input' ] ) ) {
+				$name = $tags->get_attribute( 'name' );
+				if ( '_fw_form' === $name ) {
+					$form = [];
+				}
+				if ( is_string( $name ) && 0 === strpos( $name, '_fw_' ) ) {
+					$form[ $name ] = (string) $tags->get_attribute( 'value' );
+				}
+				if ( isset( $form['_fw_form'], $form['_fw_source'], $form['_fw_token'], $form['_fw_t'], $form['_fw_hp'], $form['_fw_v'] ) ) {
+					$controls[ $form['_fw_form'] . '|' . $form['_fw_source'] ] = $form;
+				}
+			}
+		}
+		$this->capture_exits();
+		try {
+			foreach ( $this->live_forms() as $form ) {
+				$name = $this->payload_names( $form, 'valid' )[0] ?? '';
+				if ( '' === $name ) {
+					continue;
+				}
+				$input = $controls[ $form['form_id'] . '|' . $form['source'] ] ?? null;
+				$this->expect( null !== $input, 'S15: missing cached HTML controls for ' . $form['key'] );
+				if ( null === $input ) {
+					continue;
+				}
+				$input['fw'] = FW_VALUES( $name );
+				Clock::freeze( FW_User_Config_Loader::FROZEN_TIME + 30 );
+				$schema = Schema_Resolver::resolve( $form['form_id'], $form['source'] );
+				$token  = Render_Token::verify( $input['_fw_token'], $form['form_id'], $form['source'], [ $schema->hash ] );
+				$this->expect( 'valid' === $token['state'], 'S15: cached render token refused for ' . $form['key'] );
+				$this->reset_limits();
+				$rest_time = false === Settings::get_value( 'spam.js_token' ) ? $input['_fw_t'] : 'js.30000';
+				$response  = $this->rest( 'POST', '/formwright/v1/submit', array_replace( $input, [ '_fw_t' => $rest_time ] ) );
+				$this->expect( 200 === $response['status'] && 'success' === ( $response['data']['status'] ?? '' ), 'S15: cached REST submission refused for ' . $form['key'] );
+
+				$this->reset_limits();
+				$url = $form['page_id'] ? get_permalink( $form['page_id'] ) : home_url( '/' );
+				$this->test->fw_go_to( $url );
+				$_SERVER['REQUEST_METHOD'] = 'POST';
+				$_SERVER['REQUEST_URI']    = (string) wp_parse_url( $url, PHP_URL_PATH );
+				$_POST                     = wp_slash( $input );
+				try {
+					Nojs_Handler::maybe_handle();
+					$this->expect( false, 'S15: cached no-JS submission did not redirect for ' . $form['key'] );
+				} catch ( FW_Test_Redirect $exit ) {
+					$key    = $this->result_key( $exit );
+					$result = '' !== $key ? get_transient( Nojs_Handler::TRANSIENT_PREFIX . $key ) : null;
+					$this->expect( 303 === $exit->status && ( '' === $key || true === ( $result['state']['success'] ?? false ) ), 'S15: cached no-JS submission failed for ' . $form['key'] );
+				} catch ( FW_Test_Die $exit ) {
+					$this->expect( false, 'S15: cached no-JS submission stopped for ' . $form['key'] . ' with ' . $exit->status );
+				}
+			}
+		} finally {
+			$this->release_exits();
+			$_SERVER['REQUEST_METHOD'] = 'GET';
+			$_POST                     = [];
+		}
 	}
 
 	/**
@@ -1822,24 +1979,123 @@ class FW_User_Config_Runner {
 	}
 
 	/**
-	 * S7: there is no export in 1.0.0; this becomes the CSV and JSON bytes in R02.
+	 * Config 21: verify the same library form is the owner on every embed, including no-JS.
+	 */
+	private function check_library() {
+		$posts = FW_User_Config_Loader::ids();
+		$ref   = 'post:' . $posts['library'];
+		$out   = '';
+		foreach ( [ 'classic', 'block' ] as $page ) {
+			$location = $this->render_location( $posts[ $page ] );
+			$this->expect( null !== $location && false !== strpos( $location['html'], 'value="' . $ref . '"' ), $page . ' lost the library source.' );
+			$out .= $this->block( $page, $this->text( FW_Normaliser::html( $location['html'] ) ) . "\n" );
+		}
+		foreach ( [ 'draft', 'private', 'trash' ] as $status ) {
+			$shortcode = '[formwright id="' . $posts[ $status ] . '"]';
+			$block     = '<!-- wp:formwright/form-ref {"ref":' . $posts[ $status ] . '} /-->';
+			$this->expect( '' === do_shortcode( $shortcode ) && '' === trim( do_blocks( $block ) ), $status . ' rendered for the guest.' );
+			wp_set_current_user( $this->admin_id() );
+			$this->expect( false !== strpos( do_shortcode( $shortcode ), 'cannot receive submissions' ) && false !== strpos( do_blocks( $block ), 'cannot receive submissions' ), $status . ' was not previewable by an editor.' );
+			wp_set_current_user( 0 );
+			$id       = parse_blocks( get_post_field( 'post_content', $posts[ $status ] ) )[0]['attrs']['formId'];
+			$response = $this->rest(
+				'GET',
+				'/formwright/v1/token',
+				[
+					'formId' => $id,
+					'source' => 'post:' . $posts[ $status ],
+				]
+			);
+			$this->expect( 403 === $response['status'] && 'closed' === ( $response['data']['status'] ?? '' ), $status . ' is accepting submissions.' );
+		}
+		$this->output( 'check-library.txt', $out );
+	}
+
+	/**
+	 * Count the 5,000 seeded rows while consuming and discarding each output chunk.
+	 */
+	private function check_export_scale() {
+		$rows        = 0;
+		$test_stream = static function ( $chunk ) use ( &$rows ) {
+			$rows += preg_match_all( '/"id":\d+/', $chunk );
+			return '';
+		};
+		if ( function_exists( 'memory_reset_peak_usage' ) ) {
+			memory_reset_peak_usage(); // phpcs:ignore PHPCompatibility.FunctionUse.NewFunctions.memory_reset_peak_usageFound -- Guarded on PHP 8.2+.
+		}
+		$memory = memory_get_usage();
+		$start  = microtime( true );
+		ob_start( $test_stream, 4096 );
+		$output = fopen( 'php://output', 'wb' );
+		Formwright\Entries_Export::write(
+			$output,
+			[
+				'format' => 'json',
+				'status' => 'all',
+			]
+		);
+		fclose( $output ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Test-owned output stream.
+		ob_end_flush();
+		$elapsed = microtime( true ) - $start;
+		$this->expect( 5000 === $rows && $elapsed < 30, 'S7: expected 5,000 rows in under 30 seconds, got ' . $rows . ' rows.' );
+		if ( function_exists( 'memory_reset_peak_usage' ) ) {
+			$this->expect( memory_get_peak_usage() - $memory < 8 * 1024 * 1024, 'S7: streaming 5,000 entries used more than 8 MiB of working memory.' );
+		}
+	}
+
+	/**
+	 * S7: download CSV and JSON through the REST server's streaming callback.
 	 */
 	private function scenario_s7() {
-		$found = [];
-		foreach ( array_keys( rest_get_server()->get_routes() ) as $route ) {
-			if ( 0 === strpos( $route, '/formwright' ) && false !== stripos( $route, 'export' ) ) {
-				$found[] = $route;
+		$route = '/formwright/v1/entries/export';
+		$guest = $this->rest( 'GET', $route );
+		$this->expect( 401 === $guest['status'], 'S7: export must require authentication.' );
+
+		$out = '';
+		wp_set_current_user( $this->admin_id() );
+		foreach ( [ 'csv', 'json' ] as $format ) {
+			$request = new WP_REST_Request( 'GET', $route );
+			$args    = [
+				'format' => $format,
+				'order'  => 'asc',
+			];
+			$large   = '11-heavy-history' === $this->slug;
+			if ( $large ) {
+				$args += [
+					'status' => 'all',
+					'to'     => '2026-11-18',
+				];
+			}
+			$request->set_query_params( $args );
+			$response = rest_do_request( $request );
+			$start    = microtime( true );
+			ob_start();
+			$served = Formwright\Entries_Export::serve( false, $response, $request );
+			$bytes  = (string) ob_get_clean();
+			$this->expect( $served && 200 === $response->get_status(), 'S7: could not stream ' . $format . '.' );
+			$this->expect( microtime( true ) - $start < 30, 'S7: export exceeded 30 seconds.' );
+			if ( $large ) {
+				// Keep the full history out of Git. A byte-level digest still covers every row.
+				$out .= $this->block( strtoupper( $format ), strlen( $bytes ) . " bytes\nSHA-256 " . hash( 'sha256', $bytes ) . "\n" );
+				continue;
+			}
+			if ( 'json' === $format ) {
+				$decoded = json_decode( $bytes );
+				$this->expect( is_object( $decoded ) && isset( $decoded->entries ), 'S7: export was not valid JSON.' );
+				$out .= $this->block( 'JSON', $this->json( $decoded ) );
+			} else {
+				$bytes = preg_replace_callback(
+					'/^([0-9]+),/m',
+					function ( $match ) {
+						return $this->entry_label( (int) $match[1] ) . ',';
+					},
+					$bytes
+				);
+				$out  .= $this->block( 'CSV', $this->text( $bytes ) );
 			}
 		}
-		$response = $this->rest( 'GET', '/formwright/v1/entries/export', [], $this->admin_id() );
-		$this->expect( ! $found, 'S7: a Formwright route with "export" in its name exists: ' . implode( ', ', $found ) );
-		$this->expect( 404 === $response['status'], 'S7: /formwright/v1/entries/export answers ' . $response['status'] . ', not 404.' );
-		$this->output(
-			'S7.txt',
-			"Export does not exist in 1.0.0: no REST route with \"export\" in its name is registered.\n"
-			. "GET /formwright/v1/entries/export as an administrator:\n" . $this->describe( $response )
-			. "From R02 this file holds the CSV and JSON bytes of an export.\n"
-		);
+		wp_set_current_user( 0 );
+		$this->output( 'S7.txt', rtrim( $out ) . "\n" );
 	}
 
 	/**

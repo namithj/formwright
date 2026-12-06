@@ -25,6 +25,7 @@ status: 200
         "general_retention_days": 0,
         "privacy_exporter": true,
         "privacy_eraser": true,
+        "advanced_delete_on_uninstall": false,
         "advanced_debug_log": false
     }
 }
@@ -56,6 +57,7 @@ status: 200
         "general_retention_days": 0,
         "privacy_exporter": true,
         "privacy_eraser": true,
+        "advanced_delete_on_uninstall": false,
         "advanced_debug_log": false
     }
 }
@@ -87,6 +89,7 @@ status: 200
         "general_retention_days": 0,
         "privacy_exporter": true,
         "privacy_eraser": true,
+        "advanced_delete_on_uninstall": false,
         "advanced_debug_log": false
     }
 }

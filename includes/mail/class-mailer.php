@@ -57,7 +57,7 @@ class Mailer {
 	}
 
 	/**
-	 * The notifications to send: the default one, then the enabled items of the form.
+	 * The notifications to send: the default one, the enabled items of the form, then the autoresponder.
 	 *
 	 * @param Submission_Context $ctx Submission.
 	 * @return array<int, array<string, mixed>>
@@ -93,6 +93,20 @@ class Mailer {
 				continue;
 			}
 			$list[] = $row;
+		}
+
+		$reply = $attr['autoresponder'] ?? [];
+		$field = $reply['toField'] ?? null;
+		if ( true === ( $reply['enabled'] ?? false ) && Field_Types::is_valid_name( $field ) && 'email' === ( $ctx->form->field( $field )['type'] ?? '' ) && isset( $ctx->values[ $field ] ) && '' !== $ctx->values[ $field ] ) {
+			$list[] = array_replace(
+				Field_Types::notification_defaults(),
+				[
+					'to'      => '{field:' . $field . '}',
+					'subject' => is_string( $reply['subject'] ?? null ) ? $reply['subject'] : '',
+					'body'    => is_string( $reply['body'] ?? null ) ? $reply['body'] : '',
+					'format'  => $reply['format'] ?? 'html',
+				]
+			);
 		}
 
 		return $list;

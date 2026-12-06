@@ -16,12 +16,12 @@ Installing adds the plugin to WordPress. Activating makes the Form block availab
 ## Step by step
 
 1. Sign in to a WordPress site where you can install plugins. Formwright needs WordPress 6.8 or newer and PHP 7.4 or newer.
-2. In the dashboard, choose **Plugins → Add Plugin**. Search for **Formwright** and look for **Formwright by Smartlogix – Contact Form & Block Form Builder**. Choose **Install Now**, then **Activate**.
+2. In the dashboard, choose **Plugins → Add Plugin**. Search for **Formwright** and look for **Formwright by Namith Jawahar – Contact Form & Block Form Builder**. Choose **Install Now**, then **Activate**.
 3. For a ZIP install, get `formwright.zip` from the [latest release](https://github.com/namithj/formwright/releases/latest). On **Plugins → Add Plugin**, choose **Upload Plugin**, select the ZIP, and choose **Install Now**. When WordPress finishes, choose **Activate Plugin**.
 4. Open **Plugins → Installed Plugins**. Find the Formwright row. The **Deactivate** action and the **Forms** menu confirm that the plugin is active.
 
 <figure>
-  <img src="/assets/img/screenshots/learn/foundations-plugin-active.webp" width="1280" height="900" loading="lazy" alt="The Installed Plugins screen shows Plugin activated above the list, a Deactivate action under Formwright, and Forms in the dashboard menu.">
+  <img src="/assets/img/screenshots/learn/foundations-plugin-active.webp" width="1076" height="93" loading="lazy" alt="The Installed Plugins row shows Formwright version 1.1.0 and its Deactivate action.">
   <figcaption>WordPress shows a Deactivate action for an active plugin.</figcaption>
 </figure>
 

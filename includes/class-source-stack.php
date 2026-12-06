@@ -273,6 +273,24 @@ class Source_Stack {
 	}
 
 	/**
+	 * Render a single embedded form with its owner's source and ordinal.
+	 *
+	 * @param string               $ref     Owner source.
+	 * @param array<string, mixed> $block   Parsed form block.
+	 * @param int                  $ordinal Position in the owner's document.
+	 * @return string
+	 */
+	public static function render_embed( $ref, array $block, $ordinal ) {
+		self::push( 'formwright/embed', $ref );
+		self::$frames[ count( self::$frames ) - 1 ]['next'] = $ordinal - 1;
+		try {
+			return render_block( $block );
+		} finally {
+			self::pop( 'formwright/embed' );
+		}
+	}
+
+	/**
 	 * Push a frame. A null reference repeats the source below.
 	 *
 	 * @param string      $name Frame name.

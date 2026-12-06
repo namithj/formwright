@@ -109,6 +109,7 @@ class Entries_Screen {
 		$args   = is_array( $args ) ? $args : [];
 		$args[] = 'fw_undo';
 		$args[] = 'fw_to';
+		$args[] = 'fw_bulk';
 		return $args;
 	}
 
@@ -120,6 +121,11 @@ class Entries_Screen {
 	public static function load() {
 		self::$table = null;
 		self::$entry = null;
+
+		if ( ! Access::can( 'formwright_view_entries' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to view entries.', 'formwright' ), '', [ 'response' => 403 ] );
+		}
+		self::run_bulk();
 
 		$action = self::request_action();
 
@@ -142,6 +148,9 @@ class Entries_Screen {
 	 * @return void
 	 */
 	public static function render() {
+		if ( ! Access::can( 'formwright_view_entries' ) ) {
+			return;
+		}
 		if ( null !== self::$entry ) {
 			self::render_view( self::$entry );
 			return;
@@ -173,7 +182,7 @@ class Entries_Screen {
 				return '' !== (string) $value;
 			}
 		);
-		return add_query_arg( array_merge( [ 'page' => self::PAGE ], $args ), admin_url( 'admin.php' ) );
+		return add_query_arg( array_merge( [ 'page' => self::PAGE ], urlencode_deep( $args ) ), admin_url( 'admin.php' ) );
 	}
 
 	/**
@@ -232,11 +241,12 @@ class Entries_Screen {
 	 *
 	 * @param string $status  Entry status (new, read, spam, trash).
 	 * @param bool   $starred Whether it is starred.
+	 * @param int    $entry_id Entry ID when checking a row.
 	 * @return array<string, string>
 	 */
-	public static function available_actions( $status, $starred ) {
+	public static function available_actions( $status, $starred, $entry_id = 0 ) {
 		$out  = [];
-		$edit = Access::can( 'formwright_edit_entries' );
+		$edit = Access::can( 'formwright_edit_entries', null, $entry_id );
 
 		if ( $edit ) {
 			if ( 'new' === $status ) {
@@ -257,7 +267,7 @@ class Entries_Screen {
 				$out['trash'] = __( 'Trash', 'formwright' );
 			}
 		}
-		if ( 'trash' === $status && Access::can( 'formwright_delete_entries' ) ) {
+		if ( 'trash' === $status && Access::can( 'formwright_delete_entries', null, $entry_id ) ) {
 			$out['delete'] = __( 'Delete permanently', 'formwright' );
 		}
 		return $out;
@@ -372,7 +382,7 @@ class Entries_Screen {
 	private static function run_action( $action ) {
 		$id = self::request_entry();
 
-		if ( ! Access::can( self::ACTIONS[ $action ] ) ) {
+		if ( ! Access::can( self::ACTIONS[ $action ], null, $id ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'formwright' ), '', [ 'response' => 403 ] );
 		}
 		check_admin_referer( self::nonce_action( $action, $id ) );
@@ -384,43 +394,11 @@ class Entries_Screen {
 
 		$previous = 'read' === $entry['status'] ? 'read' : 'new';
 		$restore  = isset( $_GET['fw_to'] ) && is_string( $_GET['fw_to'] ) && 'read' === sanitize_key( wp_unslash( $_GET['fw_to'] ) ) ? 'read' : 'new';
-		$extra    = [];
-
-		switch ( $action ) {
-			case 'read':
-				Entries_Repository::update( $id, [ 'status' => 'read' ] );
-				break;
-			case 'unread':
-				Entries_Repository::update( $id, [ 'status' => 'new' ] );
-				break;
-			case 'star':
-				Entries_Repository::update( $id, [ 'starred' => true ] );
-				break;
-			case 'unstar':
-				Entries_Repository::update( $id, [ 'starred' => false ] );
-				break;
-			case 'spam':
-				Entries_Repository::update( $id, [ 'status' => 'spam' ] );
-				$extra = [
-					'fw_undo' => $id,
-					'fw_to'   => $previous,
-				];
-				break;
-			case 'trash':
-				Entries_Repository::update( $id, [ 'status' => 'trash' ] );
-				$extra = [
-					'fw_undo' => $id,
-					'fw_to'   => $previous,
-				];
-				break;
-			case 'unspam':
-			case 'untrash':
-				Entries_Repository::update( $id, [ 'status' => $restore ] );
-				break;
-			case 'delete':
-				Entries_Repository::delete( $id );
-				break;
-		}
+		self::apply_action( $action, $id, $restore );
+		$extra = in_array( $action, [ 'spam', 'trash' ], true ) ? [
+			'fw_undo' => $id,
+			'fw_to'   => $previous,
+		] : [];
 
 		$stay = isset( $_GET['from'] ) && is_string( $_GET['from'] ) && 'view' === sanitize_key( wp_unslash( $_GET['from'] ) ) && ! in_array( $action, [ 'trash', 'delete' ], true );
 		if ( $stay ) {
@@ -430,6 +408,62 @@ class Entries_Screen {
 		}
 		wp_safe_redirect( $target );
 		exit;
+	}
+
+	/**
+	 * Process one nonce-protected bulk request and redirect to the same list.
+	 */
+	private static function run_bulk(): void {
+		if ( ! isset( $_POST['entry_ids'] ) || ! is_array( $_POST['entry_ids'] ) ) {
+			return;
+		}
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Action name is read before checking the bulk nonce.
+		$action = isset( $_POST['action'] ) && is_string( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : '';
+		if ( '-1' === $action || '' === $action ) {
+			$action = isset( $_POST['action2'] ) && is_string( $_POST['action2'] ) ? sanitize_key( wp_unslash( $_POST['action2'] ) ) : '';
+		}
+		// phpcs:enable
+		if ( ! isset( self::ACTIONS[ $action ] ) ) {
+			return;
+		}
+		check_admin_referer( 'bulk-entries' );
+
+		$changed = 0;
+		foreach ( array_unique( array_map( 'intval', array_filter( wp_unslash( $_POST['entry_ids'] ), 'is_scalar' ) ) ) as $id ) {
+			if ( ! Access::can( self::ACTIONS[ $action ], null, $id ) ) {
+				continue;
+			}
+			$entry = Entries_Repository::get( $id );
+			if ( null !== $entry && isset( self::available_actions( $entry['status'], (bool) $entry['starred'], $id )[ $action ] ) && self::apply_action( $action, $id, 'new', $entry['status'] ) ) {
+				++$changed;
+			}
+		}
+
+		wp_safe_redirect( self::list_url( [ 'fw_bulk' => $changed ] + self::back_args() ) );
+		exit;
+	}
+
+	/**
+	 * Apply a validated entry action.
+	 *
+	 * @param string $action Action key.
+	 * @param int    $id     Entry ID.
+	 * @param string      $restore Status used for undo.
+	 * @param string|null $expected_status Status the bulk request selected.
+	 * @return bool Whether the write succeeded.
+	 */
+	private static function apply_action( $action, $id, $restore = 'new', $expected_status = null ) {
+		$changes = [
+			'read'    => [ 'status' => 'read' ],
+			'unread'  => [ 'status' => 'new' ],
+			'star'    => [ 'starred' => true ],
+			'unstar'  => [ 'starred' => false ],
+			'spam'    => [ 'status' => 'spam' ],
+			'trash'   => [ 'status' => 'trash' ],
+			'unspam'  => [ 'status' => $restore ],
+			'untrash' => [ 'status' => $restore ],
+		];
+		return 'delete' === $action ? Entries_Repository::delete( $id, $expected_status ) : Entries_Repository::update( $id, $changes[ $action ], $expected_status );
 	}
 
 	/**
@@ -447,7 +481,7 @@ class Entries_Screen {
 			return [];
 		}
 		$args = [];
-		foreach ( [ 'status', 'form', 'orderby', 'order', 'paged' ] as $key ) {
+		foreach ( [ 'status', 'form', 'orderby', 'order', 'paged', 's', 'm', 'from', 'to' ] as $key ) {
 			if ( isset( $query[ $key ] ) && is_string( $query[ $key ] ) ) {
 				$args[ $key ] = $query[ $key ];
 			}
@@ -461,6 +495,12 @@ class Entries_Screen {
 	 * @return string HTML.
 	 */
 	private static function notice() {
+		$count = isset( $_GET['fw_bulk'] ) && is_string( $_GET['fw_bulk'] ) ? absint( $_GET['fw_bulk'] ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Displays a numeric result.
+		if ( null !== $count ) {
+			/* translators: %s: number of entries updated. */
+			$text = sprintf( _n( '%s entry updated.', '%s entries updated.', $count, 'formwright' ), number_format_i18n( $count ) );
+			return '<div class="notice notice-info is-dismissible"><p>' . esc_html( $text ) . '</p></div>';
+		}
 		$code = isset( $_GET['message'] ) && is_string( $_GET['message'] ) ? sanitize_key( wp_unslash( $_GET['message'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Shows a fixed message; nothing is changed.
 		$text = [
 			'read'    => __( 'Entry marked as read.', 'formwright' ),
@@ -500,6 +540,19 @@ class Entries_Screen {
 		?>
 		<div class="wrap formwright-entries">
 			<h1 class="wp-heading-inline"><?php esc_html_e( 'Entries', 'formwright' ); ?></h1>
+			<?php if ( Access::can( 'formwright_export_entries' ) ) : ?>
+				<?php
+				$filters = array_filter(
+					$table->query_filters(),
+					static function ( $value ) {
+						return '' !== $value && false !== $value;
+					}
+				);
+				$url     = add_query_arg( urlencode_deep( $filters ) + [ '_wpnonce' => wp_create_nonce( 'wp_rest' ) ], rest_url( Rest_Public::REST_NAMESPACE . Entries_Export::ROUTE ) );
+				?>
+				<a class="page-title-action" href="<?php echo esc_url( add_query_arg( 'format', 'csv', $url ) ); ?>"><?php esc_html_e( 'Export CSV', 'formwright' ); ?></a>
+				<a class="page-title-action" href="<?php echo esc_url( add_query_arg( 'format', 'json', $url ) ); ?>"><?php esc_html_e( 'Export JSON', 'formwright' ); ?></a>
+			<?php endif; ?>
 			<hr class="wp-header-end">
 			<?php echo wp_kses_post( self::notice() ); ?>
 			<?php $table->views(); ?>
@@ -509,8 +562,11 @@ class Entries_Screen {
 				foreach ( $table->kept_arguments() as $name => $value ) {
 					echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
 				}
-				$table->display();
+				$table->filters();
 				?>
+			</form>
+			<form method="post" action="<?php echo esc_url( self::list_url( $table->view_arguments() ) ); ?>">
+				<?php $table->display(); ?>
 			</form>
 		</div>
 		<?php
