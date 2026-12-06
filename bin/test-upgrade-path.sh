@@ -19,6 +19,10 @@ fi
 unzip -q "$zip" -d "$tmp/previous"
 previous="$tmp/previous/formwright/formwright.php"
 test -f "$previous"
+# The previous build's Composer autoloader classes are named from the same lock hash as this checkout's dev
+# vendor/, which the test bootstrap has already loaded: rename them so both builds can load in one process.
+grep -rlE 'Composer(AutoloaderInit|StaticInit)[0-9a-f]{32}' "$tmp/previous/formwright" --include='*.php' \
+	| xargs -r sed -i -E 's/(Composer(AutoloaderInit|StaticInit)[0-9a-f]{32})/\1FwPrevious/g'
 
 FW_UPGRADE_CACHE="$repo/tests/user-configs/snapshots/_previous"
 mkdir -p "$FW_UPGRADE_CACHE"

@@ -817,8 +817,8 @@ class AdminEntriesScreenTest extends FW_Admin_Test_Case {
 				'entry'  => $link,
 			]
 		);
-		// esc_url() writes `&#038;`; whether wp_kses_post() normalises it to `&amp;` depends on the WP version (7.1 does, 6.8 doesn't).
-		$this->assertMatchesRegularExpression( '#<a href="https://example\.com/path\?a=b&(?:amp|\#038);c=d" rel="noopener noreferrer" target="_blank">https://example\.com/path\?a=b&amp;c=d</a>#', $view );
+		// esc_url() writes `&#038;`; wp_kses_post() may normalise it, depending on the WP version (7.1: `&amp;`, 6.8: unchanged, 7.3 trunk: `&#38;`).
+		$this->assertMatchesRegularExpression( '#<a href="https://example\.com/path\?a=b&(?:amp|\#0?38);c=d" rel="noopener noreferrer" target="_blank">https://example\.com/path\?a=b&amp;c=d</a>#', $view );
 		$this->assertStringContainsString( '<a href="mailto:link@example.com">link@example.com</a>', $view );
 	}
 
