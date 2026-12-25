@@ -14,11 +14,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      wordpress_72_final:
-        description: 'Test the final WordPress 7.2 build in the release candidate cell'
-        type: boolean
-        default: false
 
 concurrency:
   group: tests-${{ github.event.pull_request.number || github.ref }}
@@ -38,9 +33,6 @@ jobs:
       matrix:
         php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
         wp: ['6.8', 'latest', 'trunk']
-        include:
-          - php: '8.4'
-            wp: '7.2-RC4'
         exclude:
           # WordPress 6.8 does not support PHP 8.5.
           - php: '8.5'
@@ -104,11 +96,7 @@ jobs:
       # throwaway copy in the runner's temp folder.
       - name: Install WordPress core
         run: |
-          version="${{ matrix.wp }}"
-          if [[ "$version" == 7.2-RC4 && "${{ inputs.wordpress_72_final }}" == true ]]; then
-            version=7.2
-          fi
-          WP_PATH="$(bash bin/install-wp-core.sh "$version" "${RUNNER_TEMP}/wordpress")"
+          WP_PATH="$(bash bin/install-wp-core.sh "${{ matrix.wp }}" "${RUNNER_TEMP}/wordpress")"
           echo "WP_TESTS_ABSPATH=${WP_PATH}" >> "${GITHUB_ENV}"
 
       - name: Wait for MySQL

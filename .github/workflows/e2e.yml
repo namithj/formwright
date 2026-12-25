@@ -18,11 +18,10 @@ name: E2E
 # Two cells: the lowest supported WordPress and PHP, and the latest of both.
 # The first cell is the floor of the plugin header: PHP 7.4 and WordPress 6.8.
 
+# Manual only: the browser tests cost many runner minutes, so the release gate runs them locally with
+# bin/e2e-gate.sh (npm run test:e2e:gate), and bin/git-hooks/pre-push refuses a v* tag without a pass.
+# Run this workflow by hand for the PHP 7.4 cell, which the local gate cannot cover.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

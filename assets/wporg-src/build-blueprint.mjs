@@ -28,7 +28,12 @@ const blueprint = {
 			},
 			options: { activate: true },
 		},
-		{ step: 'activateTheme', themeFolderName: 'twentytwentyfive' },
+		// Installed, not just activated: Playground ships only the current default theme (not this one since WordPress 7.2).
+		{
+			step: 'installTheme',
+			themeData: { resource: 'wordpress.org/themes', slug: 'twentytwentyfive' },
+			options: { activate: true },
+		},
 		{ step: 'setSiteOptions', options: { blogname: 'Formwright demo' } },
 		{ step: 'runPHP', code },
 	],

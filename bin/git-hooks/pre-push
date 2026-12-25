@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#
+# Release gate: a v* tag is pushed only when bin/e2e-gate.sh passed on the tagged commit.
+#
+# Enable once per clone:  git config core.hooksPath bin/git-hooks
+#
+# Branch pushes are not affected. The browser tests no longer run on GitHub; this hook is their gate.
+
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+zero='0000000000000000000000000000000000000000'
+blocked=0
+
+while read -r local_ref local_sha _remote_ref _remote_sha; do
+	[[ "$local_ref" == refs/tags/v* ]] || continue
+	[[ "$local_sha" == "$zero" ]] && continue # Deleting a tag.
+	commit="$(git rev-parse "${local_sha}^{commit}")"
+	if [[ ! -f "$root/.cache/e2e-gate/${commit}.txt" ]]; then
+		echo "pre-push: ${local_ref#refs/tags/} points at ${commit:0:7}, which has no passing E2E gate." >&2
+		echo "pre-push: check out that commit and run bin/e2e-gate.sh (npm run test:e2e:gate), then push the tag again." >&2
+		blocked=1
+	fi
+done
+
+exit "$blocked"

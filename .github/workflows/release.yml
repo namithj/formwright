@@ -20,8 +20,10 @@ name: Release
 # a release repository and a push there is public and awkward to undo, so it is
 # run by hand from deploy.yml, behind an approval.
 #
-# The full test matrix (tests.yml, e2e.yml) runs on the commit before the tag is
-# cut; this workflow only re-runs the cheap gates that protect the artifact.
+# The full test matrix runs on the commit before the tag is cut: tests.yml in CI,
+# and the browser tests locally through bin/e2e-gate.sh, which the pre-push hook
+# (bin/git-hooks) requires for a v* tag (e2e.yml is manual only). This workflow
+# only re-runs the cheap gates that protect the artifact.
 
 on:
   push:

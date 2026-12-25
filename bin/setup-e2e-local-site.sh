@@ -12,7 +12,7 @@
 # It downloads WordPress into <dir>, writes a wp-config.php with the clock constant (FORMWRIGHT_TEST_NOW), installs core, and
 # links in this plugin, the three fixture themes and the clock mu-plugin (tests/e2e/mu/fw-test-clock.php). Then:
 #
-#   cd <dir> && wp server --host=localhost --port=8889 &            # serve it
+#   php -S localhost:8889 -t <dir> bin/e2e-router.php &             # serve it (`wp server` 404s the symlinked plugin)
 #   FW_E2E_WP_PATH=<dir> npm run test:e2e:configs                  # S12 and S13 for every config
 #   FW_E2E_NOW_FILE=$PWD/tests/e2e/.state/now WP_BASE_URL=http://localhost:8889 npx playwright test   # the other specs
 #
@@ -54,4 +54,4 @@ done
 ln -sfn "${PLUGIN}/tests/e2e/mu/fw-test-clock.php" wp-content/mu-plugins/fw-test-clock.php
 wp plugin activate formwright
 wp rewrite structure '/%postname%/' --hard
-echo "Site ready in ${DIR}. Serve it with: cd ${DIR} && wp server --host=localhost --port=$(printf '%s' "${BASE_URL}" | sed -E 's#.*:([0-9]+).*#\1#')"
+echo "Site ready in ${DIR}. Serve it with: php -S localhost:$(printf '%s' "${BASE_URL}" | sed -E 's#.*:([0-9]+).*#\1#') -t ${DIR} ${PLUGIN}/bin/e2e-router.php"

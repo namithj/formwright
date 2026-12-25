@@ -14,7 +14,7 @@
  *   wp-env (CI, needs Docker, a running `npx wp-env start`): the default. WP_BASE_URL defaults to http://localhost:8889.
  *   a local WordPress (no Docker): set FW_E2E_WP_PATH to the folder of a WordPress install that has the plugin,
  *     the three fixture themes and the clock mu-plugin linked in (bin/setup-e2e-local-site.sh builds one), that is
- *     served at WP_BASE_URL (for example `wp server --port=8889` run in that folder) and uses its own database. The script
+ *     served at WP_BASE_URL (for example `php -S localhost:8889 -t <folder> bin/e2e-router.php`) and uses its own database. The script
  *     resets that database for every config, so never point it at a site you care about.
  *
  * The plugin's clock stands still at 2026-11-19T10:00:00Z (the config time) while a config runs: the script writes it to

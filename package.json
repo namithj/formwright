@@ -11,6 +11,7 @@
 		"test": "wp-scripts test-unit-js",
 		"test:e2e": "playwright test",
 		"test:e2e:configs": "node bin/run-e2e-configs.mjs",
+		"test:e2e:gate": "bash bin/e2e-gate.sh",
 		"perf:budget": "node bin/check-perf-budget.mjs",
 		"wp-env": "wp-env"
 	},
