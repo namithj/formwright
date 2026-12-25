@@ -38,7 +38,15 @@ entry:
     "updated_gmt": "2026-11-19 10:00:00"
 }
   value email[0] = "camille@example.fr"
-log mail/info 5f130002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E1}","notification":0,"to":["commandes@boutique-soleil.example"]}
+meta:
+{
+    "entry_id": "{E1}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f130002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E1}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["commandes@boutique-soleil.example"],"subject":"Nouvelle demande : Lettre d’information","headers":["From: Boutique Soleil <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: commandes@boutique-soleil.example
 subject: Nouvelle demande : Lettre d’information
@@ -99,8 +107,24 @@ entry:
   value email[0] = "camille@example.fr"
   value message[0] = "Livraison avant Noël, merci."
   value nom[0] = "Camille Durand"
-log mail/info 5f130001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E2}","notification":0,"to":["commandes@boutique-soleil.example"]}
-log mail/info 5f130001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E2}","notification":1,"to":["logistique@boutique-soleil.example"]}
+meta:
+{
+    "entry_id": "{E2}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+meta:
+{
+    "entry_id": "{E2}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:0\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f130001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E2}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["commandes@boutique-soleil.example"],"subject":"Nouvelle demande : Demande de livraison","headers":["From: Boutique Soleil <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
+log mail/info 5f130001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E2}","notification":1,"key":"custom:0","kind":"notification","visitor":false,"to":["logistique@boutique-soleil.example"],"subject":"Livraison demandée par Camille Durand le 19/11/2026 15:30","headers":["From: Boutique Soleil <wordpress@example.org>","Reply-To: camille@example.fr","Content-Type: text/plain; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: commandes@boutique-soleil.example
 subject: Nouvelle demande : Demande de livraison
@@ -151,7 +175,15 @@ entry:
     "updated_gmt": "2026-11-19 10:00:00"
 }
   value email[0] = "camille@example.fr"
-log mail/info 5f130002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E3}","notification":0,"to":["commandes@boutique-soleil.example"]}
+meta:
+{
+    "entry_id": "{E3}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f130002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E3}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["commandes@boutique-soleil.example"],"subject":"Nouvelle demande : Lettre d’information","headers":["From: Boutique Soleil <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: commandes@boutique-soleil.example
 subject: Nouvelle demande : Lettre d’information

@@ -75,6 +75,10 @@ class Plugin {
 		Settings_Page::init();
 		Privacy::init();
 		Mail_Notice::init();
+		Mail_Failure_Notice::init();
+		Mail_Test::init();
+		Mail_Resend::init();
+		Entry_Notes::init();
 
 		// Priority 5: the block builder registers its blocks on init and must see our configs first.
 		add_action( 'init', [ $this, 'register_blocks' ], 5 );

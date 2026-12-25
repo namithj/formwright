@@ -306,6 +306,7 @@ class Entries_List_Table extends \WP_List_Table {
 			$current        = $slug === $this->view ? ' class="current" aria-current="page"' : '';
 			$views[ $slug ] = '<a href="' . esc_url( $url ) . '"' . $current . '>' . esc_html( $label ) . ' <span class="count">(' . esc_html( number_format_i18n( $totals[ $slug ] ) ) . ')</span></a>';
 		}
+		$views['mail-log'] = '<a href="' . esc_url( Entries_Screen::list_url( [ 'view' => 'mail-log' ] ) ) . '">' . esc_html__( 'Mail log', 'formwright' ) . '</a>';
 		return $views;
 	}
 

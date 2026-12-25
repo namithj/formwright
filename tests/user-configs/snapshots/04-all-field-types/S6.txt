@@ -68,7 +68,31 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 11,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Everything",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Everything",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "admin@example.org",
+                "visitor": false,
+                "external": false
+            }
+        ],
+        "entries": 5,
+        "last_entry": "2026-11-19T10:00:00Z"
     }
 ]
 
@@ -521,7 +545,23 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Everything",
         "link": "http://example.org/everything/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "admin@example.org"
+            ],
+            "subject": "New submission: Kitchen sink",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E5} {"status":"read"} ==
@@ -725,7 +765,23 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Everything",
         "link": "http://example.org/everything/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "admin@example.org"
+            ],
+            "subject": "New submission: Kitchen sink",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E5} {"starred":true} ==

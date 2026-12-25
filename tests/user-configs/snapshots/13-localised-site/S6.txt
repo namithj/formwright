@@ -108,7 +108,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 2,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Demande de livraison",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Demande de livraison",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "commandes@boutique-soleil.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "logistique@boutique-soleil.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 5,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f130002-0000-4000-8000-000000000002",
@@ -118,7 +147,31 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 11,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Lettre d’information",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Lettre d’information",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "commandes@boutique-soleil.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 4,
+        "last_entry": "2026-11-19T10:00:00Z"
     }
 ]
 
@@ -468,7 +521,23 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Lettre d’information",
         "link": "http://example.org/lettre/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "commandes@boutique-soleil.example"
+            ],
+            "subject": "Nouvelle demande : Lettre d’information",
+            "error": "",
+            "date_display": "19/11/2026 15:30"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E6} {"status":"read"} ==
@@ -500,7 +569,23 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Lettre d’information",
         "link": "http://example.org/lettre/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "commandes@boutique-soleil.example"
+            ],
+            "subject": "Nouvelle demande : Lettre d’information",
+            "error": "",
+            "date_display": "19/11/2026 15:30"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E6} {"starred":true} ==

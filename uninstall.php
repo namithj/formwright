@@ -24,11 +24,10 @@ function formwright_uninstall_site() {
 	do {
 		$ids = get_posts(
 			[
-				'post_type'        => Formwright\Form_Library::POST_TYPE,
-				'post_status'      => array_keys( get_post_stati() ),
-				'posts_per_page'   => 100,
-				'fields'           => 'ids',
-				'suppress_filters' => true,
+				'post_type'      => Formwright\Form_Library::POST_TYPE,
+				'post_status'    => array_keys( get_post_stati() ),
+				'posts_per_page' => 100,
+				'fields'         => 'ids',
 			]
 		);
 		foreach ( $ids as $id ) {

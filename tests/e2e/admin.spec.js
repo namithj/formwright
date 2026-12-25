@@ -162,7 +162,7 @@ test.describe( 'Forms admin: Entries', () => {
 		await clearEntries( requestUtils );
 	} );
 
-	test( 'the Forms menu links to the library and Entries is a list table', async ( {
+	test( 'the Forms menu links to All forms and Entries is a list table', async ( {
 		admin,
 		page,
 	} ) => {
@@ -174,6 +174,10 @@ test.describe( 'Forms admin: Entries', () => {
 			'#toplevel_page_formwright .wp-submenu li:not(.wp-submenu-head) a'
 		);
 		await expect( submenu.first() ).toHaveText( 'All forms' );
+		await expect( submenu.first() ).toHaveAttribute(
+			'href',
+			/page=formwright-forms$/
+		);
 		await expect( submenu.filter( { hasText: 'Entries' } ) ).toHaveCount(
 			1
 		);
@@ -185,6 +189,12 @@ test.describe( 'Forms admin: Entries', () => {
 		).toBeVisible();
 		await expect( page.locator( 'table.wp-list-table' ) ).toBeVisible();
 		await expect( page.locator( '.subsubsub' ) ).toContainText( 'All' );
+
+		await submenu.first().click();
+		await expect(
+			page.getByRole( 'heading', { name: 'All forms', level: 1 } )
+		).toBeVisible();
+		await expect( page.locator( 'table.wp-list-table' ) ).toBeVisible();
 	} );
 
 	test( 'shows the empty state', async ( { page, admin, requestUtils } ) => {

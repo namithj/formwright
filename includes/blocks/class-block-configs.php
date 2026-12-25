@@ -263,7 +263,7 @@ class Block_Configs {
 							'name'        => 'redirectUrl',
 							'type'        => 'url',
 							'label'       => __( 'Or an address (http or https)', 'formwright' ),
-							'conditional' => self::when_all( [ self::rule( 'confirmationType', '==', 'redirect' ) ] ),
+							'conditional' => self::own_control(),
 						],
 						[
 							'name'    => 'labelPosition',
@@ -312,6 +312,7 @@ class Block_Configs {
 					'type'         => 'panel',
 					'title'        => __( 'Notifications', 'formwright' ),
 					'initial_open' => true,
+					'conditional'  => self::own_control(),
 					'fields'       => [
 						[
 							'name'        => 'useDefaultNotification',
@@ -452,6 +453,17 @@ class Block_Configs {
 				],
 			],
 		];
+	}
+
+	/**
+	 * A condition that never holds: the builder registers the attribute but shows no control of its own, because
+	 * the editor script has one with a merge-tag picker (src/editor/notifications.js). Declaring the fields keeps
+	 * the attribute schema and the order of the attributes in saved markup.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function own_control() {
+		return self::when_all( [ self::rule( 'formId', '==', 'formwright-own-control' ) ] );
 	}
 
 	/**

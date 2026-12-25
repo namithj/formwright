@@ -45,6 +45,8 @@ class SettingsTest extends FW_Storage_Test_Case {
 					'footer_text'             => '',
 					'visitor_mail_daily_cap'  => 100,
 					'visitor_mail_hourly_cap' => 200,
+					'log_bodies'              => false,
+					'failure_banner'          => true,
 				],
 				'spam'     => [
 					'honeypot'              => true,
@@ -107,6 +109,8 @@ class SettingsTest extends FW_Storage_Test_Case {
 			'formwright_email_footer_text',
 			'formwright_email_visitor_mail_daily_cap',
 			'formwright_email_visitor_mail_hourly_cap',
+			'formwright_email_log_bodies',
+			'formwright_email_failure_banner',
 			'formwright_spam_honeypot',
 			'formwright_spam_min_seconds',
 			'formwright_spam_js_token',

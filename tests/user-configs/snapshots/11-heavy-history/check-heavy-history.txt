@@ -126,7 +126,9 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Contact",
         "link": "http://example.org/contact/"
     },
-    "user": null
+    "user": null,
+    "mails": [],
+    "notes": []
 }
 -- entry 601 --
 status: 200
@@ -193,7 +195,9 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Contact",
         "link": "http://example.org/contact/"
     },
-    "user": null
+    "user": null,
+    "mails": [],
+    "notes": []
 }
 -- entry 1301 --
 status: 200
@@ -260,7 +264,9 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Contact",
         "link": "http://example.org/contact/"
     },
-    "user": null
+    "user": null,
+    "mails": [],
+    "notes": []
 }
 -- entry 2001 --
 status: 200
@@ -327,6 +333,8 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Contact",
         "link": "http://example.org/contact/"
     },
-    "user": null
+    "user": null,
+    "mails": [],
+    "notes": []
 }
 

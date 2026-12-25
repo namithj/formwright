@@ -18,6 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * schema snapshot the entry was validated against, so a field that was an email field then still counts after the
  * form changed) or when the entry's user_id is the user with that address. The exporter and the eraser are
  * registered while privacy.exporter and privacy.eraser are on.
+ *
+ * The exporter lists an entry's notes with it, then the mail log rows sent to the address. The eraser deletes the
+ * log rows of every entry it erases (a subject or body can hold what the person typed) and the rows that name the
+ * address anywhere.
  */
 class Privacy {
 
@@ -30,6 +34,11 @@ class Privacy {
 	 * Entries exported or erased per call.
 	 */
 	const PER_PAGE = 50;
+
+	/**
+	 * Export group of the mail log.
+	 */
+	const LOG_GROUP = 'formwright-mail-log';
 
 	/**
 	 * Hook the tools.
@@ -82,9 +91,11 @@ class Privacy {
 	 * @return array{data:array<int, array<string, mixed>>, done:bool}
 	 */
 	public static function export( $email, $page = 1 ) {
-		$page  = max( 1, (int) $page );
-		$ids   = self::entry_ids( (string) $email );
-		$slice = array_slice( $ids, ( $page - 1 ) * self::PER_PAGE, self::PER_PAGE );
+		$page   = max( 1, (int) $page );
+		$ids    = self::entry_ids( (string) $email );
+		$logs   = self::sent_to( trim( (string) $email ) );
+		$offset = ( $page - 1 ) * self::PER_PAGE;
+		$slice  = array_slice( $ids, $offset, self::PER_PAGE );
 
 		$data = [];
 		foreach ( $slice as $id ) {
@@ -100,9 +111,39 @@ class Privacy {
 			];
 		}
 
+		// Entries first, then the mail log rows, PER_PAGE items per call over both.
+		$room = self::PER_PAGE - count( $slice );
+		foreach ( $room > 0 ? array_slice( $logs, max( 0, $offset - count( $ids ) ), $room ) : [] as $row ) {
+			$context = json_decode( (string) $row['context'], true );
+			$result  = [
+				'accepted' => __( 'Accepted by WordPress mail', 'formwright' ),
+				'failed'   => __( 'Failed', 'formwright' ),
+				'skipped'  => __( 'Not sent', 'formwright' ),
+			];
+			$data[]  = [
+				'group_id'    => self::LOG_GROUP,
+				'group_label' => __( 'Formwright mail log', 'formwright' ),
+				'item_id'     => 'formwright-mail-' . (int) $row['id'],
+				'data'        => [
+					[
+						'name'  => __( 'Date (UTC)', 'formwright' ),
+						'value' => (string) $row['created_gmt'],
+					],
+					[
+						'name'  => __( 'Subject', 'formwright' ),
+						'value' => esc_html( (string) ( $context['subject'] ?? '' ) ),
+					],
+					[
+						'name'  => __( 'Result', 'formwright' ),
+						'value' => $result[ Mail_Log::result( (string) $row['level'], (array) $context ) ],
+					],
+				],
+			];
+		}
+
 		return [
 			'data' => $data,
-			'done' => count( $ids ) <= $page * self::PER_PAGE,
+			'done' => count( $ids ) + count( $logs ) <= $page * self::PER_PAGE,
 		];
 	}
 
@@ -115,14 +156,16 @@ class Privacy {
 	 */
 	public static function erase( $email, $page = 1 ) {
 		unset( $page );
-		$email   = (string) $email;
-		$ids     = self::entry_ids( $email );
-		$removed = Entries_Repository::delete_many( array_slice( $ids, 0, self::PER_PAGE ) );
-		$done    = count( $ids ) <= self::PER_PAGE;
+		$email = (string) $email;
+		$ids   = self::entry_ids( $email );
+		$batch = array_slice( $ids, 0, self::PER_PAGE );
+		// Before the entries go: a later call could no longer tell which rows were theirs.
+		$log_rows = self::erase_entry_mail_log( $batch );
+		$removed  = Entries_Repository::delete_many( $batch );
+		$done     = count( $ids ) <= self::PER_PAGE;
 
-		$log_rows = 0;
 		if ( $done ) {
-			$log_rows = self::erase_mail_log( $email );
+			$log_rows += self::erase_mail_log( $email );
 		}
 
 		$messages = [];
@@ -187,7 +230,36 @@ class Privacy {
 	}
 
 	/**
-	 * Delete the mail log rows whose recipients include an address.
+	 * Delete the mail log rows of some entries.
+	 *
+	 * @param int[] $entry_ids Entry IDs (at most PER_PAGE).
+	 * @return int Rows deleted.
+	 */
+	private static function erase_entry_mail_log( array $entry_ids ) {
+		global $wpdb;
+
+		if ( ! $entry_ids ) {
+			return 0;
+		}
+		$likes = [];
+		foreach ( $entry_ids as $id ) {
+			$likes[] = '%' . $wpdb->esc_like( '"entry":' . (int) $id . ',' ) . '%';
+			$likes[] = '%' . $wpdb->esc_like( '"entry":' . (int) $id . '}' ) . '%';
+		}
+
+		$delete = [];
+		foreach ( self::mail_rows( 'context', $likes ) as $row ) {
+			$context = json_decode( (string) $row['context'], true );
+			if ( is_array( $context ) && in_array( (int) ( $context['entry'] ?? 0 ), $entry_ids, true ) ) {
+				$delete[] = (int) $row['id'];
+			}
+		}
+		return self::delete_log_rows( $delete );
+	}
+
+	/**
+	 * Delete the mail log rows that name an address: as a recipient or in a header, or inside the subject, body
+	 * or error.
 	 *
 	 * @param string $email Email address.
 	 * @return int Rows deleted.
@@ -195,25 +267,86 @@ class Privacy {
 	private static function erase_mail_log( $email ) {
 		global $wpdb;
 
-		$table = esc_sql( Database::table( 'log' ) );
-		$like  = '%' . $wpdb->esc_like( $email ) . '%';
-
-		$suppress = $wpdb->suppress_errors();
-		$rows     = $wpdb->get_results( $wpdb->prepare( "SELECT id, context FROM {$table} WHERE type = 'mail' AND (context LIKE %s OR message LIKE %s)", $like, $like ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table; name built from $wpdb->prefix.
+		if ( '' === trim( $email ) || ! is_email( trim( $email ) ) ) {
+			return 0;
+		}
+		$email = trim( $email );
+		$whole = '/(?<![A-Za-z0-9._%+-])' . preg_quote( $email, '/' ) . '(?![A-Za-z0-9_-]|\.[A-Za-z0-9])/i';
 
 		$delete = [];
-		foreach ( is_array( $rows ) ? $rows : [] as $row ) {
+		foreach ( self::mail_rows( 'context', [ '%' . $wpdb->esc_like( $email ) . '%' ] ) as $row ) {
 			$context = json_decode( (string) $row['context'], true );
-			if ( is_array( $context ) && self::lists_address( $context, $email ) ) {
+			if ( ! is_array( $context ) ) {
+				continue;
+			}
+			$text = implode( "\n", array_filter( [ $context['subject'] ?? '', $context['body'] ?? '', $context['error'] ?? '' ], 'is_string' ) );
+			if ( self::lists_address( $context, $email ) || 1 === preg_match( $whole, $text ) ) {
 				$delete[] = (int) $row['id'];
 			}
 		}
+		return self::delete_log_rows( $delete );
+	}
 
-		$deleted = 0;
-		if ( $delete ) {
-			$marks   = implode( ', ', array_fill( 0, count( $delete ), '%d' ) );
-			$deleted = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE id IN ({$marks})", $delete ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Own table; IDs are placeholders.
+	/**
+	 * The mail log rows sent to an address, oldest first.
+	 *
+	 * @param string $email Email address.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function sent_to( $email ) {
+		global $wpdb;
+
+		if ( '' === $email || ! is_email( $email ) ) {
+			return [];
 		}
+		return array_values(
+			array_filter(
+				self::mail_rows( 'context', [ '%' . $wpdb->esc_like( $email ) . '%' ] ),
+				static function ( $row ) use ( $email ) {
+					$context = json_decode( (string) $row['context'], true );
+					return is_array( $context ) && isset( $context['to'] ) && self::lists_address( $context['to'], $email );
+				}
+			)
+		);
+	}
+
+	/**
+	 * Mail log rows whose column matches one of some LIKE patterns, oldest first.
+	 *
+	 * @param string   $column Column name.
+	 * @param string[] $likes  Escaped LIKE patterns.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function mail_rows( $column, array $likes ) {
+		global $wpdb;
+
+		$where = implode( ' OR ', array_fill( 0, count( $likes ), '%i LIKE %s' ) );
+		$args  = [ Database::table( 'log' ) ];
+		foreach ( $likes as $like ) {
+			array_push( $args, $column, $like );
+		}
+		$suppress = $wpdb->suppress_errors();
+		$rows     = $wpdb->get_results( $wpdb->prepare( "SELECT id, level, context, created_gmt FROM %i WHERE type = 'mail' AND ({$where}) ORDER BY id ASC", $args ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Own table; one argument per placeholder.
+		$wpdb->suppress_errors( $suppress );
+
+		return is_array( $rows ) ? $rows : [];
+	}
+
+	/**
+	 * Delete log rows by ID.
+	 *
+	 * @param int[] $ids Row IDs.
+	 * @return int Rows deleted.
+	 */
+	private static function delete_log_rows( array $ids ) {
+		global $wpdb;
+
+		if ( ! $ids ) {
+			return 0;
+		}
+		$marks    = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
+		$suppress = $wpdb->suppress_errors();
+		$deleted  = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM %i WHERE id IN ({$marks})", array_merge( [ Database::table( 'log' ) ], $ids ) ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table; IDs are placeholders.
 		$wpdb->suppress_errors( $suppress );
 
 		return $deleted;
@@ -239,7 +372,7 @@ class Privacy {
 			return false;
 		}
 		foreach ( explode( ',', $node ) as $part ) {
-			$part = trim( $part );
+			$part = trim( (string) preg_replace( '/^\s*(?:reply-to|cc|bcc|from)\s*:/i', '', $part ) );
 			if ( 1 === preg_match( '/<([^>]+)>$/', $part, $found ) ) {
 				$part = $found[1];
 			}
@@ -288,6 +421,13 @@ class Privacy {
 				'value' => (string) $entry['user_agent'],
 			];
 		}
+		foreach ( Entry_Notes::for_entry( (int) $entry['id'] ) as $note ) {
+			$rows[] = [
+				/* translators: %s: date and time. */
+				'name'  => sprintf( __( 'Note (%s UTC)', 'formwright' ), $note['date_gmt'] ),
+				'value' => ( '' !== $note['author'] ? $note['author'] . ': ' : '' ) . $note['text'],
+			];
+		}
 		return $rows;
 	}
 
@@ -320,7 +460,10 @@ class Privacy {
 		} else {
 			$text .= '<p>' . __( 'Entries are kept until the site owner deletes them.', 'formwright' ) . '</p>';
 		}
-		$text .= '<p>' . __( 'The form can email a notification of your message to the site owner. Delivery records (the time and the recipients, never your message) are kept for 30 days.', 'formwright' ) . '</p>';
+		$text .= '<p>' . __( 'The form can email a notification of your message to the site owner. Delivery records (the time, the recipients and the subject) are kept for 30 days.', 'formwright' ) . '</p>';
+		if ( true === Settings::get_value( 'email.log_bodies' ) ) {
+			$text .= '<p>' . __( 'Those records also keep the text of each email, which can include what you typed.', 'formwright' ) . '</p>';
+		}
 		$text .= '<p>' . __( 'To protect the form against spam, the form uses a hidden field and a timing check, and your requests are counted for a short time using a hashed form of your IP address. No data is sent to an external service.', 'formwright' ) . '</p>';
 		$text .= '<p>' . __( 'You can ask the site owner for a copy of the entries that contain your email address, or to erase them.', 'formwright' ) . '</p>';
 		return $text;

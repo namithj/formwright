@@ -170,6 +170,8 @@ class Entry_Presenter {
 			'fields'       => self::fields( $schema, $entry['values'] ),
 			'source'       => self::source( (string) $entry['source'] ),
 			'user'         => self::user( (int) $entry['user_id'] ),
+			'mails'        => self::mails( (int) $entry['id'] ),
+			'notes'        => self::notes( (int) $entry['id'] ),
 		];
 		if ( ! empty( $entry['ip'] ) ) {
 			$detail['ip'] = (string) $entry['ip'];
@@ -178,6 +180,40 @@ class Entry_Presenter {
 			$detail['user_agent'] = (string) $entry['user_agent'];
 		}
 		return $detail;
+	}
+
+	/**
+	 * The emails sent or attempted for an entry. No headers and no bodies.
+	 *
+	 * @param int $entry_id Entry ID.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function mails( $entry_id ) {
+		return array_map(
+			static function ( $mail ) {
+				$mail['date_display'] = self::display( $mail['date_gmt'] );
+				$mail['date_gmt']     = self::iso( $mail['date_gmt'] );
+				return $mail;
+			},
+			Mail_Refs::for_entry( $entry_id )
+		);
+	}
+
+	/**
+	 * The internal notes of an entry, as plain text.
+	 *
+	 * @param int $entry_id Entry ID.
+	 * @return array<int, array<string, string>>
+	 */
+	private static function notes( $entry_id ) {
+		return array_map(
+			static function ( $note ) {
+				$note['date_display'] = self::display( $note['date_gmt'] );
+				$note['date_gmt']     = self::iso( $note['date_gmt'] );
+				return $note;
+			},
+			Entry_Notes::for_entry( $entry_id )
+		);
 	}
 
 	/**

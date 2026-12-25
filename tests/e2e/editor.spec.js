@@ -464,6 +464,58 @@ test.describe( 'Formwright editor', () => {
 		);
 	} );
 
+	test( 'the merge-tag picker inserts at the caret and leaves other rows alone', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		const form = await newPostWithForm( { admin, editor, page } );
+		const api = editorApi( page );
+		// A row as an older release may have stored it, with a key of its own.
+		const stored = { to: 'a@example.org', extra: 'keep' };
+		await page.evaluate(
+			( [ clientId, row ] ) =>
+				window.wp.data
+					.dispatch( 'core/block-editor' )
+					.updateBlockAttributes( clientId, {
+						notifications: [ row, { subject: 'Hi !' } ],
+					} ),
+			[ form.clientId, stored ]
+		);
+		await api.select( form.clientId );
+		await editor.openDocumentSettingsSidebar();
+
+		const sidebar = page.getByRole( 'region', { name: 'Editor settings' } );
+		const second = sidebar.getByRole( 'group', { name: 'Notification 2' } );
+		const subject = second.getByRole( 'textbox', { name: 'Subject' } );
+		await subject.focus();
+		await subject.evaluate( ( input ) => input.setSelectionRange( 3, 3 ) );
+		await second
+			.getByRole( 'button', { name: 'Insert merge tag into Subject' } )
+			.click();
+		await page.getByRole( 'menuitem', { name: /Name \(name\)/ } ).click();
+		await expect( subject ).toHaveValue( 'Hi {field:name}!' );
+
+		await second
+			.getByRole( 'button', { name: 'Insert merge tag into To' } )
+			.click();
+		const recipientTags = page
+			.getByRole( 'menu', { name: 'Insert merge tag into To' } )
+			.getByRole( 'menuitem' );
+		await expect( recipientTags ).toHaveCount( 1 );
+		await recipientTags.click();
+
+		const { notifications } = await api.attributes( form.clientId );
+		expect( notifications ).toEqual( [
+			stored,
+			{ subject: 'Hi {field:name}!', to: '{field:email}' },
+		] );
+		// The caret is after the inserted tag, ready to type on.
+		await expect(
+			second.getByRole( 'textbox', { name: 'To', exact: true } )
+		).toBeFocused();
+	} );
+
 	test( 'the six patterns are in the Forms category and insert as forms', async ( {
 		admin,
 		editor,

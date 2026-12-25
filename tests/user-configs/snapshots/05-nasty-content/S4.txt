@@ -27,7 +27,15 @@ entry:
   value tags[2] = "it's"
   value topic[0] = "a,b"
   value website[0] = "https://example.com/?a=1&b=2#frag"
-log mail/info 5f050001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E4}","notification":0,"to":["owner@example.org"]}
+meta:
+{
+    "entry_id": "{E4}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f050001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E4}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["owner@example.org"],"subject":"New submission: Nasty & <b>\"quoted\"</b> ünï 漢字 🚀","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: owner@example.org
 subject: New submission: Nasty & <b>"quoted"</b> ünï 漢字 🚀

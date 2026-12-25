@@ -384,6 +384,23 @@ class Entries_Repository {
 	}
 
 	/**
+	 * Date of the newest entry per form, spam and trash left out.
+	 *
+	 * @return array<string, string> Form ID => "Y-m-d H:i:s" (UTC).
+	 */
+	public static function last_by_form() {
+		global $wpdb;
+
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT form_id, MAX(created_gmt) AS last_entry FROM %i WHERE status IN (%s, %s) GROUP BY form_id', Database::table( 'entries' ), 'new', 'read' ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Own table.
+
+		$last = [];
+		foreach ( is_array( $rows ) ? $rows : [] as $row ) {
+			$last[ (string) $row['form_id'] ] = (string) $row['last_entry'];
+		}
+		return $last;
+	}
+
+	/**
 	 * Entry counts per form and status, with the number of starred entries, in one query.
 	 *
 	 * @return array<string, array<string, array{total:int, starred:int}>> Form ID => status => counts (statuses with no entry are absent).

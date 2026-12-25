@@ -1,0 +1,31 @@
+== site ==
+home = http://example.org
+siteurl = http://example.org
+stylesheet = fw-test-block
+template = fw-test-block
+timezone_string =
+permalink_structure = /%postname%/
+WPLANG =
+
+== options ==
+formwright_db_version = 1
+formwright_email_failure_banner = 1
+formwright_email_log_bodies = 0
+formwright_email_notification_to = owner@mail-site.example
+formwright_installed = a:2:{s:7:"version";s:5:"1.2.0";s:4:"time";i:1795082400;}
+
+== posts ==
+-- contact (page/publish, slug contact, title Contact)
+<!-- wp:formwright/form {"formId":"5f220001-0000-4000-8000-000000000001","title":"Contact","notifications":[{"enabled":true,"to":"team@mail-site.example","subject":"Message from {field:name}","body":"{all_fields}"}],"autoresponder":{"enabled":true,"toField":"email","subject":"Thank you, {field:name}","body":"We will reply soon.","format":"plain"}} -->
+<!-- wp:formwright/field-text {"name":"name","label":"Name","required":true} /-->
+
+<!-- wp:formwright/field-email {"name":"email","label":"Email","required":true,"autocomplete":"email"} /-->
+
+<!-- wp:formwright/submit /-->
+
+<!-- wp:formwright/confirmation -->
+<!-- wp:paragraph -->
+<p>Thank you.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:formwright/confirmation -->
+<!-- /wp:formwright/form -->

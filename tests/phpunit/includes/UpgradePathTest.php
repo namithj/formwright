@@ -28,7 +28,7 @@ class UpgradePathTest extends WP_UnitTestCase {
 		$dir   = getenv( 'FW_UPGRADE_CACHE' );
 		$slug  = getenv( 'FW_UPGRADE_CONFIG' );
 		$this->assertTrue( defined( 'FORMWRIGHT_USER_CONFIGS_BOOTSTRAP' ) && $phase && $dir && $slug );
-		$this->assertSame( in_array( $phase, [ 'previous', 'downgraded' ], true ) ? '1.0.3' : '1.1.0', FORMWRIGHT_VERSION );
+		$this->assertSame( getenv( in_array( $phase, [ 'previous', 'downgraded' ], true ) ? 'FW_PREVIOUS_VERSION' : 'FW_UPGRADE_VERSION' ), FORMWRIGHT_VERSION );
 
 		$config = FW_User_Config_Loader::load( $slug );
 		$runner = new FW_User_Config_Runner( $this );

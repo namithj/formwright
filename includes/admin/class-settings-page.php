@@ -247,6 +247,14 @@ class Settings_Page {
 			self::html_text( 'email.footer_text', __( 'Email footer', 'formwright' ), __( 'Basic formatting is allowed.', 'formwright' ) ),
 			self::number( 'email.visitor_mail_daily_cap', __( 'Emails to visitors per form, per day', 'formwright' ), __( 'A limit on mail sent to addresses visitors typed. The entry is always saved.', 'formwright' ) ),
 			self::number( 'email.visitor_mail_hourly_cap', __( 'Emails to visitors on the whole site, per hour', 'formwright' ) ),
+			self::checkbox( 'email.failure_banner', __( 'Warn me when an email fails', 'formwright' ), __( 'Shows a notice on the Formwright screens for 24 hours after a failed email.', 'formwright' ) ),
+			self::checkbox( 'email.log_bodies', __( 'Keep the message text in the mail log', 'formwright' ), __( 'Off by default: the text can contain what visitors typed. Log rows are deleted after 30 days.', 'formwright' ) ),
+			[
+				'name'    => 'email_test_send',
+				'type'    => 'custom_html',
+				'label'   => __( 'Test email', 'formwright' ),
+				'content' => '<p><button type="button" class="button formwright-test-send">' . esc_html__( 'Send a test email', 'formwright' ) . '</button></p><p class="description">' . esc_html__( 'Sends one email to your own address with the saved settings. Save your changes first.', 'formwright' ) . '</p>',
+			],
 		];
 	}
 
@@ -308,7 +316,7 @@ class Settings_Page {
 	private static function advanced_fields() {
 		return [
 			self::checkbox( 'advanced.delete_on_uninstall', __( 'Delete Formwright data on uninstall', 'formwright' ), __( 'Deleting the plugin permanently removes its settings, library forms and entries on this site.', 'formwright' ) ),
-			self::checkbox( 'advanced.debug_log', __( 'Write detailed diagnostics to the log', 'formwright' ), __( 'Only for troubleshooting. The log never holds what visitors typed.', 'formwright' ) ),
+			self::checkbox( 'advanced.debug_log', __( 'Write detailed diagnostics to the log', 'formwright' ), __( 'Only for troubleshooting. The extra rows never hold what visitors typed.', 'formwright' ) ),
 		];
 	}
 

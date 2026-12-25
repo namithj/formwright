@@ -105,6 +105,16 @@ class Form_Library {
 	}
 
 	/**
+	 * The shortcode of a library form.
+	 *
+	 * @param int $id Library post ID.
+	 * @return string
+	 */
+	public static function shortcode_text( $id ) {
+		return '[formwright id="' . (int) $id . '"]';
+	}
+
+	/**
 	 * Print selectable shortcode text.
 	 *
 	 * @param string $column Column name.
@@ -112,8 +122,7 @@ class Form_Library {
 	 */
 	public static function shortcode_column( $column, $id ): void {
 		if ( 'shortcode' === $column ) {
-			$shortcode = '[formwright id="' . $id . '"]';
-			printf( '<input type="text" class="regular-text" readonly aria-label="%s" value="%s">', esc_attr__( 'Form shortcode', 'formwright' ), esc_attr( $shortcode ) );
+			printf( '<input type="text" class="regular-text" readonly aria-label="%s" value="%s">', esc_attr__( 'Form shortcode', 'formwright' ), esc_attr( self::shortcode_text( $id ) ) );
 		}
 	}
 

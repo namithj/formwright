@@ -46,10 +46,34 @@ entry:
   value email[0] = "ada@bigco.example"
   value message[0] = "We need a new site.\nBudget is flexible."
   value name[0] = "Ada Lovelace"
-log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E1}","notification":0,"to":["sales@agency.example","leads@agency.example","manager@agency.example","ops@agency.example","archive@agency.example"]}
-log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E1}","notification":1,"to":["ada@bigco.example"]}
-log mail/warning 5f060001-0000-4000-8000-000000000001: 1 recipient entries were not usable addresses and were dropped. {"entry":"{E1}","notification":2}
-log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E1}","notification":2,"to":["support@agency.example"]}
+meta:
+{
+    "entry_id": "{E1}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:0\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+meta:
+{
+    "entry_id": "{E1}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:1\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+meta:
+{
+    "entry_id": "{E1}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:2\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E1}","notification":0,"key":"custom:0","kind":"notification","visitor":false,"to":["sales@agency.example","leads@agency.example","manager@agency.example","ops@agency.example","archive@agency.example"],"subject":"New lead: Ada Lovelace","headers":["From: Agency Leads <leads@agency.example>","Reply-To: ada@bigco.example","Cc: manager@agency.example, ops@agency.example","Bcc: archive@agency.example","Content-Type: text/html; charset=UTF-8"]}
+log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E1}","notification":1,"key":"custom:1","kind":"notification","visitor":true,"to":["ada@bigco.example"],"subject":"Thanks Ada Lovelace, we got your enquiry","headers":["From: Agency Leads <leads@agency.example>","Reply-To: sales@agency.example","Content-Type: text/html; charset=UTF-8"]}
+log mail/warning 5f060001-0000-4000-8000-000000000001: 1 recipient entries were not usable addresses and were dropped. {"entry":"{E1}","notification":2,"key":"custom:2","kind":"notification","visitor":false}
+log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E1}","notification":2,"key":"custom:2","kind":"notification","visitor":false,"to":["support@agency.example"],"subject":"Lead from BigCo","headers":["From: Agency Leads <leads@agency.example>","Content-Type: text/plain; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: sales@agency.example, leads@agency.example
 subject: New lead: Ada Lovelace
@@ -136,10 +160,26 @@ entry:
   value email[0] = "ada@bigco.example"
   value message[0] = "A second enquiry from the same address."
   value name[0] = "Ada Lovelace"
-log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E2}","notification":0,"to":["sales@agency.example","leads@agency.example","manager@agency.example","ops@agency.example","archive@agency.example"]}
+meta:
+{
+    "entry_id": "{E2}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:0\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+meta:
+{
+    "entry_id": "{E2}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:2\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E2}","notification":0,"key":"custom:0","kind":"notification","visitor":false,"to":["sales@agency.example","leads@agency.example","manager@agency.example","ops@agency.example","archive@agency.example"],"subject":"New lead: Ada Lovelace","headers":["From: Agency Leads <leads@agency.example>","Reply-To: ada@bigco.example","Cc: manager@agency.example, ops@agency.example","Bcc: archive@agency.example","Content-Type: text/html; charset=UTF-8"]}
 log mail/info 5f060001-0000-4000-8000-000000000001: A mail to a visitor-supplied address was skipped: one was sent to it from this form in the last 10 minutes. {"limit":"address"}
-log mail/warning 5f060001-0000-4000-8000-000000000001: 1 recipient entries were not usable addresses and were dropped. {"entry":"{E2}","notification":2}
-log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E2}","notification":2,"to":["support@agency.example"]}
+log mail/warning 5f060001-0000-4000-8000-000000000001: 1 recipient entries were not usable addresses and were dropped. {"entry":"{E2}","notification":2,"key":"custom:2","kind":"notification","visitor":false}
+log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E2}","notification":2,"key":"custom:2","kind":"notification","visitor":false,"to":["support@agency.example"],"subject":"Lead from BigCo","headers":["From: Agency Leads <leads@agency.example>","Content-Type: text/plain; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: sales@agency.example, leads@agency.example
 subject: New lead: Ada Lovelace
@@ -196,10 +236,26 @@ entry:
   value email[0] = "ada@bigco.example"
   value message[0] = "We need a new site.\nBudget is flexible."
   value name[0] = "Ada Lovelace"
-log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E3}","notification":0,"to":["sales@agency.example","leads@agency.example","manager@agency.example","ops@agency.example","archive@agency.example"]}
+meta:
+{
+    "entry_id": "{E3}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:0\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+meta:
+{
+    "entry_id": "{E3}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:2\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E3}","notification":0,"key":"custom:0","kind":"notification","visitor":false,"to":["sales@agency.example","leads@agency.example","manager@agency.example","ops@agency.example","archive@agency.example"],"subject":"New lead: Ada Lovelace","headers":["From: Agency Leads <leads@agency.example>","Reply-To: ada@bigco.example","Cc: manager@agency.example, ops@agency.example","Bcc: archive@agency.example","Content-Type: text/html; charset=UTF-8"]}
 log mail/info 5f060001-0000-4000-8000-000000000001: A mail to a visitor-supplied address was skipped: one was sent to it from this form in the last 10 minutes. {"limit":"address"}
-log mail/warning 5f060001-0000-4000-8000-000000000001: 1 recipient entries were not usable addresses and were dropped. {"entry":"{E3}","notification":2}
-log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E3}","notification":2,"to":["support@agency.example"]}
+log mail/warning 5f060001-0000-4000-8000-000000000001: 1 recipient entries were not usable addresses and were dropped. {"entry":"{E3}","notification":2,"key":"custom:2","kind":"notification","visitor":false}
+log mail/info 5f060001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E3}","notification":2,"key":"custom:2","kind":"notification","visitor":false,"to":["support@agency.example"],"subject":"Lead from BigCo","headers":["From: Agency Leads <leads@agency.example>","Content-Type: text/plain; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: sales@agency.example, leads@agency.example
 subject: New lead: Ada Lovelace

@@ -20,8 +20,24 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "A promo code the hook accepts."
   value name[0] = "Ada Lovelace"
-log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E13}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
-log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E13}","notification":1,"to":["dev@power-site.example"]}
+meta:
+{
+    "entry_id": "{E13}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+meta:
+{
+    "entry_id": "{E13}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:0\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E13}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Hero contact","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
+log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E13}","notification":1,"key":"custom:0","kind":"notification","visitor":false,"to":["dev@power-site.example"],"subject":"[power] Hello from the hook: Ada Lovelace","headers":["From: Power Site <forms@power-site.example>","Reply-To: ada@example.com","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Hero contact
@@ -117,7 +133,15 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "Hello from the power site."
   value name[0] = "Ada Lovelace"
-log mail/info 5f200002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E14}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
+meta:
+{
+    "entry_id": "{E14}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E14}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Newsletter (no JavaScript)","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Newsletter (no JavaScript)
@@ -204,7 +228,15 @@ entry:
   value message[0] = "A visit in December."
   value name[0] = "Ada Lovelace"
   value visit[0] = "2026-12-12"
-log mail/info 5f200009-0000-4000-8000-000000000009: Notification sent. {"entry":"{E15}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
+meta:
+{
+    "entry_id": "{E15}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200009-0000-4000-8000-000000000009: Notification sent. {"entry":"{E15}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Visit booking","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Visit booking
@@ -293,7 +325,15 @@ entry:
   value message[0] = "The pro plan, please."
   value name[0] = "Ada Lovelace"
   value plan[0] = "pro"
-log mail/info 5f200010-0000-4000-8000-000000000010: Notification sent. {"entry":"{E16}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
+meta:
+{
+    "entry_id": "{E16}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200010-0000-4000-8000-000000000010: Notification sent. {"entry":"{E16}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Plan chooser","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Plan chooser
@@ -381,7 +421,15 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "Hello from the power site."
   value name[0] = "Ada Lovelace"
-log mail/info 5f200003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E17}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
+meta:
+{
+    "entry_id": "{E17}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E17}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Quiet form","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Quiet form
@@ -447,7 +495,7 @@ result page (uncacheable, headers: Expires: Wed, 11 Jan 1984 05:00:00 GMT | Cach
 -- valid --
 redirect 303 Location: http://example.org/faq/?fw_result={RESULT}
 left behind:
-log mail/info 5f200004-0000-4000-8000-000000000004: Notification sent. {"entry":0,"notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
+log mail/info 5f200004-0000-4000-8000-000000000004: Notification sent. {"entry":0,"notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Anonymous poll (no JavaScript)","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Anonymous poll (no JavaScript)
@@ -530,8 +578,24 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "Hello from the power site."
   value name[0] = "Ada Lovelace"
-log mail/info 5f200007-0000-4000-8000-000000000007: Notification sent. {"entry":"{E18}","notification":0,"to":["sales@power-site.example"]}
-log mail/info 5f200007-0000-4000-8000-000000000007: Notification sent. {"entry":"{E18}","notification":1,"to":["archive@power-site.example"]}
+meta:
+{
+    "entry_id": "{E18}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:0\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+meta:
+{
+    "entry_id": "{E18}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:1\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200007-0000-4000-8000-000000000007: Notification sent. {"entry":"{E18}","notification":0,"key":"custom:0","kind":"notification","visitor":false,"to":["sales@power-site.example"],"subject":"[power] Pricing question from Ada Lovelace","headers":["From: Power Site <forms@power-site.example>","Reply-To: ada@example.com","Content-Type: text/plain; charset=UTF-8","X-Power-User: 1"]}
+log mail/info 5f200007-0000-4000-8000-000000000007: Notification sent. {"entry":"{E18}","notification":1,"key":"custom:1","kind":"notification","visitor":false,"to":["archive@power-site.example"],"subject":"[power] Archive: Two notifications","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: sales@power-site.example
 subject: [power] Pricing question from Ada Lovelace
@@ -626,7 +690,15 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "Hello from the power site."
   value name[0] = "Ada Lovelace"
-log mail/info 5f200008-0000-4000-8000-000000000008: Notification sent. {"entry":"{E19}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
+meta:
+{
+    "entry_id": "{E19}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200008-0000-4000-8000-000000000008: Notification sent. {"entry":"{E19}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Stored although the site does not store","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Stored although the site does not store
@@ -709,7 +781,15 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "Hello from the power site."
   value name[0] = "Ada Lovelace"
-log mail/info 5f200005-0000-4000-8000-000000000005: Notification sent. {"entry":"{E20}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
+meta:
+{
+    "entry_id": "{E20}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200005-0000-4000-8000-000000000005: Notification sent. {"entry":"{E20}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Redirect form","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Redirect form
@@ -781,7 +861,15 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "Hello from the power site."
   value name[0] = "Ada Lovelace"
-log mail/info 5f200006-0000-4000-8000-000000000006: Notification sent. {"entry":"{E21}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
+meta:
+{
+    "entry_id": "{E21}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200006-0000-4000-8000-000000000006: Notification sent. {"entry":"{E21}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Spam protection off","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Spam protection off
@@ -865,7 +953,15 @@ entry:
   value message[0] = "Hello from the power site."
   value name[0] = "Ada Lovelace"
   value page_title[0] = "Updates"
-log mail/info 5f200011-0000-4000-8000-000000000011: Notification sent. {"entry":"{E22}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
+meta:
+{
+    "entry_id": "{E22}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200011-0000-4000-8000-000000000011: Notification sent. {"entry":"{E22}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Where did you read this?","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Where did you read this?
@@ -955,7 +1051,15 @@ entry:
   value name[0] = "Ada Lovelace"
   value topics[0] = "wp"
   value topics[1] = "php"
-log mail/info 5f200012-0000-4000-8000-000000000012: Notification sent. {"entry":"{E23}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
+meta:
+{
+    "entry_id": "{E23}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200012-0000-4000-8000-000000000012: Notification sent. {"entry":"{E23}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Topics","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Topics

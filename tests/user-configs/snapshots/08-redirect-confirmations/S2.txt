@@ -40,7 +40,15 @@ entry:
 }
   value email[0] = "ada+funnel@example.com"
   value name[0] = "Ada Lovelace"
-log mail/info 5f080001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E1}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E1}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f080001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E1}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Funnel A (page)","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Funnel A (page)
@@ -91,7 +99,15 @@ entry:
     "updated_gmt": "2026-11-19 10:00:00"
 }
   value email[0] = "ada+funnel@example.com"
-log mail/info 5f080002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E2}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E2}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f080002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E2}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Funnel B (external)","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Funnel B (external)
@@ -144,7 +160,15 @@ entry:
 }
   value email[0] = "ada+funnel@example.com"
   value name[0] = "Ada Lovelace"
-log mail/info 5f080003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E3}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E3}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f080003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E3}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Funnel C (deleted page)","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Funnel C (deleted page)
@@ -197,7 +221,15 @@ entry:
 }
   value email[0] = "ada+funnel@example.com"
   value name[0] = "Ada Lovelace"
-log mail/info 5f080004-0000-4000-8000-000000000004: Notification sent. {"entry":"{E4}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E4}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f080004-0000-4000-8000-000000000004: Notification sent. {"entry":"{E4}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Funnel D (javascript)","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Funnel D (javascript)
@@ -237,7 +269,15 @@ entry:
 }
   value email[0] = "ada+funnel@example.com"
   value name[0] = "Ada Lovelace"
-log mail/info 5f080001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E5}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E5}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f080001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E5}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Funnel A (page)","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Funnel A (page)

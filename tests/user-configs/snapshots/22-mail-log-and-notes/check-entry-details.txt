@@ -1,0 +1,135 @@
+== GET /entries/1 ==
+status: 404
+{
+    "code": "formwright_entry_not_found",
+    "message": "No such entry.",
+    "data": {
+        "status": 404
+    }
+}
+
+== GET /entries/2 ==
+status: 200
+cache-control: no-store, no-cache, must-revalidate, max-age=0
+{
+    "id": 2,
+    "form_id": "5f220001-0000-4000-8000-000000000001",
+    "form_title": "Contact",
+    "date_gmt": "2026-11-18T10:00:00Z",
+    "date_display": "November 18, 2026 10:00 am",
+    "status": "read",
+    "starred": false,
+    "fields": [
+        {
+            "name": "name",
+            "label": "Name",
+            "type": "text",
+            "values": [
+                {
+                    "value": "Grace Hopper",
+                    "is_link": false,
+                    "is_email": false
+                }
+            ]
+        },
+        {
+            "name": "email",
+            "label": "Email",
+            "type": "email",
+            "values": [
+                {
+                    "value": "grace@example.com",
+                    "is_link": false,
+                    "is_email": true
+                }
+            ]
+        }
+    ],
+    "source": {
+        "title": "Contact",
+        "link": "http://example.org/contact/"
+    },
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-18T10:00:01Z",
+            "key": "custom:0",
+            "kind": "notification",
+            "sent": false,
+            "expired": false,
+            "to": [
+                "team@mail-site.example"
+            ],
+            "subject": "Message from Grace Hopper",
+            "error": "wp_mail_failed SMTP connect() failed.",
+            "date_display": "November 18, 2026 10:00 am"
+        }
+    ],
+    "notes": []
+}
+
+== GET /entries/3 ==
+status: 200
+cache-control: no-store, no-cache, must-revalidate, max-age=0
+{
+    "id": 3,
+    "form_id": "5f220001-0000-4000-8000-000000000001",
+    "form_title": "Contact",
+    "date_gmt": "2026-10-01T10:00:00Z",
+    "date_display": "October 1, 2026 10:00 am",
+    "status": "read",
+    "starred": false,
+    "fields": [
+        {
+            "name": "name",
+            "label": "Name",
+            "type": "text",
+            "values": [
+                {
+                    "value": "Old Sender",
+                    "is_link": false,
+                    "is_email": false
+                }
+            ]
+        },
+        {
+            "name": "email",
+            "label": "Email",
+            "type": "email",
+            "values": [
+                {
+                    "value": "old@example.com",
+                    "is_link": false,
+                    "is_email": true
+                }
+            ]
+        }
+    ],
+    "source": {
+        "title": "Contact",
+        "link": "http://example.org/contact/"
+    },
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-10-01T10:00:01Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": true,
+            "to": [],
+            "subject": "",
+            "error": "",
+            "date_display": "October 1, 2026 10:00 am"
+        }
+    ],
+    "notes": [
+        {
+            "date_gmt": "2026-10-02T09:00:00Z",
+            "author": "fw-admin",
+            "text": "Kept from before the log was pruned.",
+            "date_display": "October 2, 2026 9:00 am"
+        }
+    ]
+}
+

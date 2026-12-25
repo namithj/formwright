@@ -2010,7 +2010,8 @@ eraser: Formwright entries
         "items_removed": true,
         "items_retained": false,
         "messages": [
-            "Removed 50 Formwright entries."
+            "Removed 50 Formwright entries.",
+            "Removed 32 rows from the Formwright mail log."
         ],
         "done": false
     },
@@ -2030,7 +2031,7 @@ before:
     "entries with the address": 52,
     "entries": 53,
     "value rows": 201,
-    "mail log rows naming it": 0
+    "mail log rows naming it": 7
 }
 after:
 {

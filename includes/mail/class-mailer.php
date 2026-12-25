@@ -26,6 +26,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - From is the settings (or the site name and wordpress@domain), never the visitor. Reply-To is a bare
  *   validated address. Header values carry no CR or LF.
  * - Nothing is thrown out of notify().
+ * - Every notification has a stable key: "default", "custom:{index of the stored row}" or "autoresponder".
+ * - Every attempt is written to the mail log with its key, kind (notification, resend or test), recipients,
+ *   subject and headers; the body only while email.log_bodies is on. A sent or failed attempt for a stored
+ *   entry also leaves a reference on the entry (Mail_Refs).
  */
 class Mailer {
 
@@ -47,20 +51,114 @@ class Mailer {
 			return;
 		}
 
-		foreach ( $list as $index => $notification ) {
+		foreach ( $list as $index => $item ) {
 			try {
-				self::send_one( $notification, $index, $ctx );
+				self::send_one( $item['n'], $index, $item['key'], $ctx );
 			} catch ( \Throwable $e ) {
-				self::log_exception( $e, $ctx );
+				self::log_exception( $e, $ctx, $item['key'] );
 			}
 		}
+	}
+
+	/**
+	 * Send one notification of the form again, built from the form's current settings.
+	 *
+	 * Permissions and the entry's state are the caller's job (Mail_Resend).
+	 *
+	 * @param Submission_Context $ctx     The stored submission.
+	 * @param string             $key     Notification key.
+	 * @param int                $user_id Acting user.
+	 * @return string sent, failed, held (visitor limits), norecipient, stopped (by a filter) or nokey (missing or switched off).
+	 */
+	public static function resend( Submission_Context $ctx, $key, $user_id ) {
+		if ( $ctx->is_spam ) {
+			return 'nokey';
+		}
+		try {
+			foreach ( self::notifications( $ctx ) as $index => $item ) {
+				if ( $item['key'] === $key ) {
+					return self::send_one( $item['n'], $index, $key, $ctx, 'resend', (int) $user_id );
+				}
+			}
+		} catch ( \Throwable $e ) {
+			self::log_exception( $e, $ctx, $key, 'resend', (int) $user_id );
+			return 'failed';
+		}
+		return 'nokey';
+	}
+
+	/**
+	 * Who a notification of the form would go to now: To, Cc and Bcc, before the visitor limits and the mail filter.
+	 *
+	 * @param Submission_Context $ctx The stored submission.
+	 * @param string             $key Notification key.
+	 * @return string[] Empty when the form has no such active notification or it has no usable recipient.
+	 */
+	public static function recipients_now( Submission_Context $ctx, $key ) {
+		foreach ( self::notifications( $ctx ) as $item ) {
+			if ( $item['key'] !== $key ) {
+				continue;
+			}
+			$found = [];
+			foreach ( [ 'to', 'cc', 'bcc' ] as $field ) {
+				foreach ( self::recipients( (string) $item['n'][ $field ], $ctx )['addresses'] as $address ) {
+					$found += [ strtolower( $address ) => $address ];
+				}
+			}
+			return array_values( $found );
+		}
+		return [];
+	}
+
+	/**
+	 * Send a test email to a user, through the same From, template and delivery as notifications.
+	 *
+	 * @param \WP_User $user Recipient: the person asking.
+	 * @return bool Whether wp_mail() accepted it.
+	 */
+	public static function send_test( \WP_User $user ) {
+		$subject = __( 'Formwright test email', 'formwright' );
+		$body    = '<p>' . esc_html__( 'This is a test email from Formwright. If you can read it, mail from your site reaches this address.', 'formwright' ) . '</p>';
+		$alt     = Mail_Template::plain_text( $body );
+		if ( true === Settings::get_value( 'email.html_template' ) ) {
+			$body = Mail_Template::wrap( $body );
+		}
+
+		$charset = (string) get_bloginfo( 'charset' );
+		$mail    = [
+			'to'          => [ $user->user_email ],
+			'subject'     => $subject,
+			'message'     => $body,
+			'headers'     => [
+				'From: ' . self::from(),
+				'Content-Type: text/html; charset=' . ( '' !== $charset ? $charset : 'UTF-8' ),
+			],
+			'attachments' => [],
+		];
+
+		$sent = self::deliver( $mail, $alt, $error );
+
+		$context = self::context(
+			[
+				'key'     => 'test',
+				'kind'    => 'test',
+				'visitor' => false,
+				'user'    => (int) $user->ID,
+			],
+			$mail,
+			$mail['to'],
+			$sent ? '' : $error
+		);
+		Log::add( 'mail', $sent ? 'info' : 'error', $sent ? 'Test email sent.' : 'Test email could not be sent: ' . $error, $context );
+
+		return $sent;
 	}
 
 	/**
 	 * The notifications to send: the default one, the enabled items of the form, then the autoresponder.
 	 *
 	 * @param Submission_Context $ctx Submission.
-	 * @return array<int, array<string, mixed>>
+	 * @return array<int, array{key:string, n:array<string, mixed>}>
 	 */
 	private static function notifications( Submission_Context $ctx ) {
 		$list = [];
@@ -72,19 +170,22 @@ class Mailer {
 				$to = (string) get_option( 'admin_email' );
 			}
 			$list[] = [
-				'enabled' => true,
-				'to'      => $to,
-				'cc'      => '',
-				'bcc'     => '',
-				'subject' => __( 'New submission: {form:title}', 'formwright' ),
-				'replyTo' => '',
-				'body'    => '{all_fields}',
-				'format'  => 'html',
+				'key' => 'default',
+				'n'   => [
+					'enabled' => true,
+					'to'      => $to,
+					'cc'      => '',
+					'bcc'     => '',
+					'subject' => __( 'New submission: {form:title}', 'formwright' ),
+					'replyTo' => '',
+					'body'    => '{all_fields}',
+					'format'  => 'html',
+				],
 			];
 		}
 
 		$rows = isset( $attr['notifications'] ) && is_array( $attr['notifications'] ) ? $attr['notifications'] : [];
-		foreach ( $rows as $row ) {
+		foreach ( $rows as $position => $row ) {
 			if ( ! is_array( $row ) ) {
 				continue;
 			}
@@ -92,21 +193,27 @@ class Mailer {
 			if ( empty( $row['enabled'] ) ) {
 				continue;
 			}
-			$list[] = $row;
+			$list[] = [
+				'key' => 'custom:' . (int) $position,
+				'n'   => $row,
+			];
 		}
 
 		$reply = $attr['autoresponder'] ?? [];
 		$field = $reply['toField'] ?? null;
 		if ( true === ( $reply['enabled'] ?? false ) && Field_Types::is_valid_name( $field ) && 'email' === ( $ctx->form->field( $field )['type'] ?? '' ) && isset( $ctx->values[ $field ] ) && '' !== $ctx->values[ $field ] ) {
-			$list[] = array_replace(
-				Field_Types::notification_defaults(),
-				[
-					'to'      => '{field:' . $field . '}',
-					'subject' => is_string( $reply['subject'] ?? null ) ? $reply['subject'] : '',
-					'body'    => is_string( $reply['body'] ?? null ) ? $reply['body'] : '',
-					'format'  => $reply['format'] ?? 'html',
-				]
-			);
+			$list[] = [
+				'key' => 'autoresponder',
+				'n'   => array_replace(
+					Field_Types::notification_defaults(),
+					[
+						'to'      => '{field:' . $field . '}',
+						'subject' => is_string( $reply['subject'] ?? null ) ? $reply['subject'] : '',
+						'body'    => is_string( $reply['body'] ?? null ) ? $reply['body'] : '',
+						'format'  => $reply['format'] ?? 'html',
+					]
+				),
+			];
 		}
 
 		return $list;
@@ -115,22 +222,33 @@ class Mailer {
 	/**
 	 * Build and send one notification.
 	 *
-	 * @param array<string, mixed> $n     Notification.
-	 * @param int                  $index Position in the list (for the log).
-	 * @param Submission_Context   $ctx   Submission.
-	 * @return void
+	 * @param array<string, mixed> $n       Notification.
+	 * @param int                  $index   Position in the list (for the log).
+	 * @param string               $key     Notification key.
+	 * @param Submission_Context   $ctx     Submission.
+	 * @param string               $kind    notification or resend.
+	 * @param int                  $user_id Acting user of a resend.
+	 * @return string sent, failed, held, norecipient or stopped.
 	 */
-	private static function send_one( array $n, $index, Submission_Context $ctx ) {
+	private static function send_one( array $n, $index, $key, Submission_Context $ctx, $kind = 'notification', $user_id = 0 ) {
 		$form_id = $ctx->form->form_id;
 		$ref     = [
 			'entry'        => $ctx->entry_id,
 			'notification' => $index,
+			'key'          => $key,
+			'kind'         => $kind,
+			'visitor'      => false,
 		];
+		if ( 'notification' !== $kind ) {
+			$ref['user'] = (int) $user_id;
+		}
 
 		// Recipients.
 		$to  = self::recipients( (string) $n['to'], $ctx );
 		$cc  = self::recipients( (string) $n['cc'], $ctx );
 		$bcc = self::recipients( (string) $n['bcc'], $ctx );
+
+		$ref['visitor'] = [] !== $to['visitor'] || [] !== $cc['visitor'] || [] !== $bcc['visitor'];
 
 		$dropped = $to['dropped'] + $cc['dropped'] + $bcc['dropped'];
 		if ( $dropped > 0 ) {
@@ -161,7 +279,7 @@ class Mailer {
 
 		if ( [] === $seen ) {
 			Log::add( 'mail', 'warning', 'A notification was skipped: it has no usable recipient.', $ref, $form_id );
-			return;
+			return 'norecipient';
 		}
 
 		// Visitor-addressed mail: the limits decide per recipient.
@@ -182,7 +300,7 @@ class Mailer {
 				}
 			}
 			if ( [] === $lists['to'] && [] === $lists['cc'] && [] === $lists['bcc'] ) {
-				return; // Every recipient was held back; Mail_Limits logged why.
+				return 'held'; // Every recipient was held back; Mail_Limits logged why.
 			}
 		}
 
@@ -250,8 +368,8 @@ class Mailer {
 		 */
 		$mail = apply_filters( 'formwright_before_send_mail', $mail, $ctx, $n );
 		if ( ! is_array( $mail ) || ! isset( $mail['to'], $mail['subject'], $mail['message'] ) ) {
-			Log::add( 'mail', 'info', 'A notification was not sent: a formwright_before_send_mail filter stopped it.', $ref, $form_id );
-			return;
+			Log::add( 'mail', 'info', 'A notification was not sent: a formwright_before_send_mail filter stopped it.', $ref + [ 'subject' => $subject ], $form_id );
+			return 'stopped';
 		}
 		$mail = array_merge(
 			[
@@ -263,12 +381,15 @@ class Mailer {
 
 		$sent = self::deliver( $mail, $alt_body, $error );
 
-		$recipients = array_merge( (array) $mail['to'], $lists['cc'], $lists['bcc'] );
+		// What was actually passed to wp_mail(): the filter may have changed every list.
+		$recipients = self::addresses_of( $mail );
+		$context    = self::context( $ref, $mail, $recipients, $sent ? '' : $error );
 		if ( $sent ) {
-			Log::add( 'mail', 'info', 'Notification sent.', $ref + [ 'to' => array_values( $recipients ) ], $form_id );
+			$log_id = Log::add( 'mail', 'info', 'Notification sent.', $context, $form_id );
 		} else {
-			Log::add( 'mail', 'error', 'Notification could not be sent: ' . $error, $ref + [ 'to' => array_values( $recipients ) ], $form_id );
+			$log_id = Log::add( 'mail', 'error', 'Notification could not be sent: ' . $error, $context, $form_id );
 		}
+		Mail_Refs::add( $ctx->entry_id, (int) $log_id, $key, $kind, $sent, $user_id );
 
 		/**
 		 * Fires after a notification was handed to wp_mail().
@@ -283,6 +404,70 @@ class Mailer {
 		 * @param Submission_Context $context The submission.
 		 */
 		do_action( 'formwright_mail_sent', $sent, $mail, $ctx );
+
+		return $sent ? 'sent' : 'failed';
+	}
+
+	/**
+	 * The log context of an attempt: identifiers, recipients, subject, headers, the error, and the body only
+	 * when the owner turned that on.
+	 *
+	 * @param array<string, mixed> $ref        Identifiers.
+	 * @param array<string, mixed> $mail       The mail as passed to wp_mail().
+	 * @param string[]             $recipients Recipients of the mail.
+	 * @param string               $error      Failure message, '' when it was accepted.
+	 * @return array<string, mixed>
+	 */
+	private static function context( array $ref, array $mail, array $recipients, $error ) {
+		$context = $ref + [
+			'to'      => array_values( $recipients ),
+			'subject' => (string) $mail['subject'],
+			'headers' => self::header_lines( $mail['headers'] ?? [] ),
+		];
+		if ( '' !== $error ) {
+			$context['error'] = $error;
+		}
+		if ( true === Settings::get_value( 'email.log_bodies' ) ) {
+			$context['body'] = (string) $mail['message'];
+		}
+		return $context;
+	}
+
+	/**
+	 * Headers as a list of lines (wp_mail() accepts a string or an array).
+	 *
+	 * @param mixed $headers Headers.
+	 * @return string[]
+	 */
+	private static function header_lines( $headers ) {
+		$lines = is_array( $headers ) ? $headers : preg_split( '/\r\n|\r|\n/', (string) $headers );
+		return array_values( array_filter( array_map( 'strval', array_filter( (array) $lines, 'is_scalar' ) ), [ self::class, 'not_empty' ] ) );
+	}
+
+	/**
+	 * Every To, Cc and Bcc recipient of a mail.
+	 *
+	 * @param array<string, mixed> $mail The mail.
+	 * @return string[]
+	 */
+	private static function addresses_of( array $mail ) {
+		$lists = is_array( $mail['to'] ) ? array_values( array_filter( $mail['to'], 'is_scalar' ) ) : explode( ',', (string) $mail['to'] );
+		foreach ( self::header_lines( $mail['headers'] ?? [] ) as $line ) {
+			if ( 1 === preg_match( '/^\s*b?cc\s*:(.*)$/i', $line, $found ) ) {
+				$lists = array_merge( $lists, explode( ',', $found[1] ) );
+			}
+		}
+		return array_values( array_filter( array_map( 'trim', array_map( 'strval', $lists ) ), [ self::class, 'not_empty' ] ) );
+	}
+
+	/**
+	 * Whether a string holds anything ("0" does).
+	 *
+	 * @param string $text Text.
+	 * @return bool
+	 */
+	private static function not_empty( $text ) {
+		return '' !== $text;
 	}
 
 	/**
@@ -408,11 +593,25 @@ class Mailer {
 	/**
 	 * Log an exception (class only: its message can hold visitor data).
 	 *
-	 * @param \Throwable         $e   Exception.
-	 * @param Submission_Context $ctx Submission.
+	 * @param \Throwable         $e       Exception.
+	 * @param Submission_Context $ctx     Submission.
+	 * @param string             $key     Notification key, when one notification failed.
+	 * @param string             $kind    notification or resend.
+	 * @param int                $user_id Acting user of a resend.
 	 * @return void
 	 */
-	private static function log_exception( \Throwable $e, Submission_Context $ctx ) {
-		Log::add( 'mail', 'error', 'A notification failed: ' . get_class( $e ), [ 'entry' => $ctx->entry_id ], $ctx->form->form_id );
+	private static function log_exception( \Throwable $e, Submission_Context $ctx, $key = '', $kind = 'notification', $user_id = 0 ) {
+		$context = [ 'entry' => $ctx->entry_id ];
+		if ( '' !== $key ) {
+			$context += [
+				'key'   => $key,
+				'kind'  => $kind,
+				'error' => get_class( $e ),
+			];
+		}
+		$log_id = Log::add( 'mail', 'error', 'A notification failed: ' . get_class( $e ), $context, $ctx->form->form_id );
+		if ( '' !== $key ) {
+			Mail_Refs::add( $ctx->entry_id, (int) $log_id, $key, $kind, false, $user_id );
+		}
 	}
 }

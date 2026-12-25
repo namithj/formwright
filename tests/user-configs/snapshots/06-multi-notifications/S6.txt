@@ -68,7 +68,61 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 12,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Start a project",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Start a project",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "sales@agency.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "leads@agency.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "manager@agency.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@agency.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "archive@agency.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "support@agency.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "",
+                "visitor": true,
+                "external": false
+            }
+        ],
+        "entries": 5,
+        "last_entry": "2026-11-19T10:00:00Z"
     }
 ]
 
@@ -408,6 +462,52 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "link": "http://example.org/start/"
     },
     "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "custom:0",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "sales@agency.example",
+                "leads@agency.example",
+                "manager@agency.example",
+                "ops@agency.example",
+                "archive@agency.example"
+            ],
+            "subject": "New lead: Ada Lovelace",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        },
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "custom:1",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "ada@bigco.example"
+            ],
+            "subject": "Thanks Ada Lovelace, we got your enquiry",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        },
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "custom:2",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "support@agency.example"
+            ],
+            "subject": "Lead from BigCo",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": [],
     "ip": "203.0.113.7",
     "user_agent": "Formwright-Regression/1.0"
 }
@@ -490,6 +590,52 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "link": "http://example.org/start/"
     },
     "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "custom:0",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "sales@agency.example",
+                "leads@agency.example",
+                "manager@agency.example",
+                "ops@agency.example",
+                "archive@agency.example"
+            ],
+            "subject": "New lead: Ada Lovelace",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        },
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "custom:1",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "ada@bigco.example"
+            ],
+            "subject": "Thanks Ada Lovelace, we got your enquiry",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        },
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "custom:2",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "support@agency.example"
+            ],
+            "subject": "Lead from BigCo",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": [],
     "ip": "203.0.113.7",
     "user_agent": "Formwright-Regression/1.0"
 }

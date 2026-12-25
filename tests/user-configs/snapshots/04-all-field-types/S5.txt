@@ -39,7 +39,15 @@ entry:
   value source_page[0] = "900001"
   value terms[0] = "1"
   value website[0] = "https://example.com/ada"
-log mail/info 5f040001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E5}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E5}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f040001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E5}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Kitchen sink","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Kitchen sink

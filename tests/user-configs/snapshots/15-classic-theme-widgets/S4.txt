@@ -18,7 +18,15 @@ entry:
 }
   value day[0] = "2026-12-01"
   value name[0] = "Ada Lovelace"
-log mail/info 5f150003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E5}","notification":0,"to":["webmaster@classic-site.example"]}
+meta:
+{
+    "entry_id": "{E5}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f150003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E5}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["webmaster@classic-site.example"],"subject":"New submission: Book a visit","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: webmaster@classic-site.example
 subject: New submission: Book a visit
@@ -91,7 +99,15 @@ entry:
 }
   value email[0] = "ada@example.com"
   value name[0] = "Ada Lovelace"
-log mail/info 5f150004-0000-4000-8000-000000000004: Notification sent. {"entry":"{E6}","notification":0,"to":["webmaster@classic-site.example"]}
+meta:
+{
+    "entry_id": "{E6}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f150004-0000-4000-8000-000000000004: Notification sent. {"entry":"{E6}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["webmaster@classic-site.example"],"subject":"New submission: Club membership","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: webmaster@classic-site.example
 subject: New submission: Club membership
@@ -151,7 +167,15 @@ entry:
     "updated_gmt": "2026-11-19 10:00:00"
 }
   value email[0] = "ada@example.com"
-log mail/info 5f150001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E7}","notification":0,"to":["webmaster@classic-site.example"]}
+meta:
+{
+    "entry_id": "{E7}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f150001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E7}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["webmaster@classic-site.example"],"subject":"New submission: Sidebar signup","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: webmaster@classic-site.example
 subject: New submission: Sidebar signup

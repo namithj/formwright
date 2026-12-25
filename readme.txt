@@ -2,9 +2,9 @@
 Contributors: namithjawahar
 Tags: contact form, form builder, forms, gutenberg form, block editor
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,7 +105,7 @@ Updates are not meant to. The stored data has a written format that releases mus
 
 = My form emails do not arrive. What should I do? =
 
-First check that the entry appears under Forms, Entries: if it does, the form works and the problem is mail delivery. By default WordPress sends mail through your host's PHP mail, which many hosts and mail providers filter. Install an SMTP or transactional email plugin so your site sends through a proper mail service, and check the recipient under Forms, Settings, Email. Also look in the spam folder. A mail log inside Formwright is planned for version 1.2.
+First check that the entry appears under Forms, Entries: if it does, the form works and the problem is mail delivery. By default WordPress sends mail through your host's PHP mail, which many hosts and mail providers filter. Install an SMTP or transactional email plugin so your site sends through a proper mail service, and check the recipient under Forms, Settings, Email. Also look in the spam folder. The mail log under Forms, Entries shows whether WordPress mail accepted each message; only the recipient can confirm that it arrived.
 
 = Does it work with page caching plugins and CDNs? =
 
@@ -153,6 +153,15 @@ To build the plugin from source:
 6. Notifications and spam protection in one place.
 
 == Changelog ==
+
+= 1.2.0 =
+* See the emails of every entry, whether WordPress mail accepted them, and send one again after fixing the form.
+* A mail log with result and form filters, and a warning on the Formwright screens when an email fails.
+* Send a test email from the email settings.
+* Keep internal notes on an entry; they are printed with it.
+* See every form on the site in one list: where it lives, who gets its email, and how many entries it has.
+* Insert merge tags from a picker.
+* Tested with WordPress 7.2.
 
 = 1.1.0 =
 * Reuse forms from the Forms library with the Form Reference block or the [formwright] shortcode.

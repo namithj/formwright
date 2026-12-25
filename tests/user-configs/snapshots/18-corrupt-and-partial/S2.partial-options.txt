@@ -40,7 +40,15 @@ entry:
 }
   value email[0] = "ada@example.com"
   value name[0] = "Ada Lovelace"
-log mail/info 5f180001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E1}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E1}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f180001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E1}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Control form","headers":["From: Partial Site <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Control form
@@ -95,7 +103,15 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "Which of the two pages did you mean?"
   value name[0] = "Ada Lovelace"
-log mail/info {FORM:copy#1}: Notification sent. {"entry":"{E2}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E2}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info {FORM:copy#1}: Notification sent. {"entry":"{E2}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Shared id","headers":["From: Partial Site <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Shared id
@@ -152,7 +168,15 @@ entry:
   value email-2[0] = "ada@example.com"
   value message[0] = "Two email fields share one name."
   value name[0] = "Ada Lovelace"
-log mail/info 5f180004-0000-4000-8000-000000000004: Notification sent. {"entry":"{E3}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E3}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f180004-0000-4000-8000-000000000004: Notification sent. {"entry":"{E3}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Duplicate field names","headers":["From: Partial Site <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Duplicate field names
@@ -206,7 +230,15 @@ entry:
 }
   value email[0] = "ada@example.com"
   value name[0] = "Ada Lovelace"
-log mail/info 5f180005-0000-4000-8000-000000000005: Notification sent. {"entry":"{E4}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E4}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f180005-0000-4000-8000-000000000005: Notification sent. {"entry":"{E4}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Written by a newer release","headers":["From: Partial Site <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Written by a newer release
@@ -259,7 +291,15 @@ entry:
 }
   value email[0] = "ada@example.com"
   value name[0] = "Ada Lovelace"
-log mail/info {FORM:nameless#1}: Notification sent. {"entry":"{E5}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E5}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info {FORM:nameless#1}: Notification sent. {"entry":"{E5}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Form without an id","headers":["From: Partial Site <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Form without an id
@@ -314,7 +354,15 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "Which of the two pages did you mean?"
   value name[0] = "Ada Lovelace"
-log mail/info 5f180003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E6}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E6}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f180003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E6}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Shared id","headers":["From: Partial Site <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Shared id
@@ -354,7 +402,15 @@ entry:
 }
   value email[0] = "ada@example.com"
   value name[0] = "Ada Lovelace"
-log mail/info 5f180001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E7}","notification":0,"to":["admin@example.org"]}
+meta:
+{
+    "entry_id": "{E7}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f180001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E7}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["admin@example.org"],"subject":"New submission: Control form","headers":["From: Partial Site <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: admin@example.org
 subject: New submission: Control form

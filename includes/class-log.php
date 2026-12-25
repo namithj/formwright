@@ -15,9 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Class Log
  *
  * Rows in {prefix}formwright_log: mail, webhook, error and migration events,
- * pruned after 30 days. It is for diagnostics. It never holds anything a
- * user created (entry values, notes, payment records, C-4.5), so callers pass
- * identifiers and counts in the message and context, never field values.
+ * pruned after 30 days. It is for diagnostics. Nothing a user creates and
+ * expects to keep (notes, payment records) is stored here (C-4.5), and callers
+ * pass identifiers and counts, never field values, with one exception: "mail"
+ * rows are delivery records. They hold the recipients, the subject and the
+ * headers of each mail (which can contain what a visitor typed), and the body
+ * only while the owner turns email.log_bodies on. The privacy eraser removes
+ * them with the entry or address they belong to.
  */
 class Log {
 
@@ -46,7 +50,7 @@ class Log {
 	 * @param string $type    One of self::TYPES.
 	 * @param string $level   One of self::LEVELS (anything else counts as "info").
 	 * @param string $message Short plain-text message. Never user-created data.
-	 * @param array<string, mixed> $context Extra diagnostics, stored as JSON. Never user-created data.
+	 * @param array<string, mixed> $context Extra diagnostics, stored as JSON. Never user-created data, except in mail delivery records (see the class).
 	 * @param string $ref     Optional reference, for example a form ID or a migration name (100 characters at most).
 	 * @return int|false The row ID, or false when nothing was written.
 	 */

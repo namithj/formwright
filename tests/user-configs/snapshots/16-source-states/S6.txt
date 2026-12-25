@@ -58,7 +58,24 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "not_live",
+        "owner": {
+            "type": "post",
+            "title": "Draft page",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+            "hidden": false
+        },
+        "locations": [],
+        "recipients": [
+            {
+                "address": "pages@states.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 0,
+        "last_entry": ""
     },
     {
         "form_id": "5f160004-0000-4000-8000-000000000004",
@@ -68,7 +85,31 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Locked page",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900004&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Locked page",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900004&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "pages@states.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 0,
+        "last_entry": ""
     },
     {
         "form_id": "5f160003-0000-4000-8000-000000000003",
@@ -78,7 +119,24 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "not_live",
+        "owner": {
+            "type": "post",
+            "title": "Private page",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900003&action=edit",
+            "hidden": false
+        },
+        "locations": [],
+        "recipients": [
+            {
+                "address": "pages@states.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 0,
+        "last_entry": ""
     },
     {
         "form_id": "5f160001-0000-4000-8000-000000000001",
@@ -88,7 +146,31 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 11,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Open page",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Open page",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "pages@states.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 4,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f160005-0000-4000-8000-000000000005",
@@ -98,7 +180,24 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "not_live",
+        "owner": {
+            "type": "post",
+            "title": "Scheduled page",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900005&action=edit",
+            "hidden": false
+        },
+        "locations": [],
+        "recipients": [
+            {
+                "address": "pages@states.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 0,
+        "last_entry": ""
     },
     {
         "form_id": "5f160006-0000-4000-8000-000000000006",
@@ -108,7 +207,24 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "not_live",
+        "owner": {
+            "type": "post",
+            "title": "Trashed page",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900006&action=edit",
+            "hidden": false
+        },
+        "locations": [],
+        "recipients": [
+            {
+                "address": "pages@states.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 0,
+        "last_entry": ""
     }
 ]
 
@@ -416,7 +532,23 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Open page",
         "link": "http://example.org/published/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "pages@states.example"
+            ],
+            "subject": "New submission: Published (control)",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E4} {"status":"read"} ==
@@ -460,7 +592,23 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Open page",
         "link": "http://example.org/published/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "pages@states.example"
+            ],
+            "subject": "New submission: Published (control)",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E4} {"starred":true} ==

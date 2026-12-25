@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Test the previous public ZIP and working tree against the same stored site.
+# FW_PREVIOUS_VERSION tests the upgrade from an older public release (for example 1.0.3).
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -12,9 +13,12 @@ export WP_TESTS_ABSPATH="$core"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-zip="${FW_PREVIOUS_ZIP:-$tmp/formwright.1.0.3.zip}"
+export FW_PREVIOUS_VERSION="${FW_PREVIOUS_VERSION:-1.1.0}"
+FW_UPGRADE_VERSION="$(sed -n 's/^ \* Version: *//p' formwright.php)"
+export FW_UPGRADE_VERSION
+zip="${FW_PREVIOUS_ZIP:-$tmp/formwright.zip}"
 if [[ -z "${FW_PREVIOUS_ZIP:-}" ]]; then
-	curl -fsSL --retry 2 https://downloads.wordpress.org/plugin/formwright.1.0.3.zip -o "$zip"
+	curl -fsSL --retry 2 "https://downloads.wordpress.org/plugin/formwright.${FW_PREVIOUS_VERSION}.zip" -o "$zip"
 fi
 unzip -q "$zip" -d "$tmp/previous"
 previous="$tmp/previous/formwright/formwright.php"

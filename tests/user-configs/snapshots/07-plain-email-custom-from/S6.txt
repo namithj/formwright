@@ -58,7 +58,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 11,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Shop",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Shop",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "owner@oldschool.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "shop@oldschool.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 4,
+        "last_entry": "2026-11-19T10:00:00Z"
     }
 ]
 
@@ -343,7 +372,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Shop",
         "link": "http://example.org/shop/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "owner@oldschool.example"
+            ],
+            "subject": "New submission: Shop enquiry",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        },
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "custom:0",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "shop@oldschool.example"
+            ],
+            "subject": "Enquiry from Ada Lovelace",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E4} {"status":"read"} ==
@@ -399,7 +457,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Shop",
         "link": "http://example.org/shop/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "owner@oldschool.example"
+            ],
+            "subject": "New submission: Shop enquiry",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        },
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "custom:0",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "shop@oldschool.example"
+            ],
+            "subject": "Enquiry from Ada Lovelace",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E4} {"starred":true} ==

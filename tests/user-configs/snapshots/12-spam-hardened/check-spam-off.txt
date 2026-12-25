@@ -27,8 +27,16 @@ entry:
 }
   value email[0] = "ada@example.com"
   value question[0] = "Is the shop open on bank holidays?"
+meta:
+{
+    "entry_id": "{E19}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
 log migration/info migration-1: Migration 1 applied. {"from":0,"to":1}
-log mail/info 5f120002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E19}","notification":0,"to":["abuse-desk@example.org"]}
+log mail/info 5f120002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E19}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["abuse-desk@example.org"],"subject":"New submission: Quick question (protection off)","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: abuse-desk@example.org
 subject: New submission: Quick question (protection off)
@@ -66,7 +74,15 @@ entry:
 }
   value email[0] = "ada@example.com"
   value question[0] = "Is the shop open on bank holidays?"
-log mail/info 5f120002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E20}","notification":0,"to":["abuse-desk@example.org"]}
+meta:
+{
+    "entry_id": "{E20}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f120002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E20}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["abuse-desk@example.org"],"subject":"New submission: Quick question (protection off)","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: abuse-desk@example.org
 subject: New submission: Quick question (protection off)
@@ -104,7 +120,15 @@ entry:
 }
   value email[0] = "ada@example.com"
   value question[0] = "Is the shop open on bank holidays?"
-log mail/info 5f120002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E21}","notification":0,"to":["abuse-desk@example.org"]}
+meta:
+{
+    "entry_id": "{E21}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f120002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E21}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["abuse-desk@example.org"],"subject":"New submission: Quick question (protection off)","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: abuse-desk@example.org
 subject: New submission: Quick question (protection off)
@@ -170,7 +194,15 @@ entry:
 }
   value email[0] = "rank@spam.example"
   value question[0] = "Do you want cheap seo services and a free money offer?"
-log mail/info 5f120002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E23}","notification":0,"to":["abuse-desk@example.org"]}
+meta:
+{
+    "entry_id": "{E23}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f120002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E23}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["abuse-desk@example.org"],"subject":"New submission: Quick question (protection off)","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: abuse-desk@example.org
 subject: New submission: Quick question (protection off)

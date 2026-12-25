@@ -218,7 +218,31 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 1200,
             "spam": 311,
             "trash": 300
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Contact",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Contact",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "ops@busy-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2404,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f110002-0000-4000-8000-000000000002",
@@ -228,7 +252,31 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 480,
             "spam": 120,
             "trash": 120
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Newsletter",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Newsletter",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "ops@busy-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 962,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f110003-0000-4000-8000-000000000003",
@@ -238,7 +286,31 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 320,
             "spam": 80,
             "trash": 80
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Survey",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900003&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Survey",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900003&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "ops@busy-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 642,
+        "last_entry": "2026-11-19T10:00:00Z"
     }
 ]
 
@@ -1763,7 +1835,23 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Contact",
         "link": "http://example.org/contact/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "ops@busy-site.example"
+            ],
+            "subject": "New submission: Contact",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E8} {"status":"read"} ==
@@ -1831,7 +1919,23 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Contact",
         "link": "http://example.org/contact/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "ops@busy-site.example"
+            ],
+            "subject": "New submission: Contact",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E8} {"starred":true} ==

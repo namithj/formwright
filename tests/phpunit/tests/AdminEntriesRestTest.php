@@ -397,7 +397,7 @@ class AdminEntriesRestTest extends FW_Admin_Test_Case {
 	}
 
 	/**
-	 * The forms list: minimal fields and counts per status.
+	 * The forms list: the 1.0 fields and counts per status (the 1.2 additions are in FormsScreenTest).
 	 *
 	 * @return void
 	 */
@@ -417,7 +417,7 @@ class AdminEntriesRestTest extends FW_Admin_Test_Case {
 			)
 		);
 		$this->assertCount( 1, $mine );
-		$this->assertSame( [ 'form_id', 'title', 'counts' ], array_keys( $mine[0] ) );
+		$this->assertSame( [ 'form_id', 'title', 'counts' ], array_slice( array_keys( $mine[0] ), 0, 3 ) );
 		$this->assertSame(
 			[
 				'new'   => 1,

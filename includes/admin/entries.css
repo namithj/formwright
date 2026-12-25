@@ -134,6 +134,21 @@ html[dir="rtl"] .formwright-entries tr.unread > :first-child {
 	margin-inline-start: 8px;
 }
 
+.formwright-entry-mails,
+.formwright-entry-notes {
+	margin-block-start: 20px;
+}
+
+.formwright-entry-mails td,
+.formwright-note p,
+.formwright-mail-log .wp-list-table td {
+	overflow-wrap: anywhere;
+}
+
+.formwright-mail-log .column-date {
+	width: 14%;
+}
+
 @media print {
 	#adminmenumain,
 	#wpadminbar,
@@ -143,8 +158,16 @@ html[dir="rtl"] .formwright-entries tr.unread > :first-child {
 	.notice,
 	.formwright-back,
 	#postbox-container-1,
-	.wp-header-end {
+	.wp-header-end,
+	.formwright-resend,
+	.formwright-add-note,
+	.formwright-no-notes {
 		display: none !important;
+	}
+
+	.formwright-entry-mails,
+	.formwright-entry-notes {
+		break-inside: avoid;
 	}
 
 	#wpcontent,
@@ -165,4 +188,27 @@ html[dir="rtl"] .formwright-entries tr.unread > :first-child {
 	.formwright-entry #post-body.columns-2 {
 		margin-inline-end: 0;
 	}
+}
+
+.formwright-forms .column-title,
+.formwright-forms .column-locations,
+.formwright-forms .column-owner {
+	width: 13%;
+}
+
+.formwright-forms .column-shortcode {
+	width: 15em;
+}
+
+.formwright-forms .column-last_entry {
+	width: 8em;
+}
+
+.formwright-forms .column-entries,
+.formwright-forms .column-status {
+	width: 6em;
+}
+
+.formwright-resend-question form {
+	margin: 0 0 10px;
 }

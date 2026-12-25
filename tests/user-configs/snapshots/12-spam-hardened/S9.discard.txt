@@ -262,7 +262,8 @@ eraser: Formwright entries
         "items_removed": true,
         "items_retained": false,
         "messages": [
-            "Removed 7 Formwright entries."
+            "Removed 7 Formwright entries.",
+            "Removed 7 rows from the Formwright mail log."
         ],
         "done": true
     }

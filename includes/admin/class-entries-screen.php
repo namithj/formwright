@@ -19,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * "load-{hook}" so an action runs before any output: every action is a GET link with a nonce of its own
  * (formwright-{action}-entry_{id}), asks Access::can() for the capability it needs, changes the entry through
  * Entries_Repository and redirects back with a "message" query argument that becomes a dismissible notice.
- * Trash and spam notices carry an Undo link.
+ * Trash and spam notices carry an Undo link. The single-entry screen lists the entry's emails (with Resend) and notes;
+ * those two forms post to admin-post.php (Mail_Resend, Entry_Notes). "&view=mail-log" shows the mail log.
  *
  * Visitor values reach the page only through escaping (esc_html, esc_url, esc_attr) after Entry_Presenter::visible_text().
  * Opening a new entry marks it as read when the user may edit entries: the same as most form plugins do, so the unread
@@ -77,6 +78,13 @@ class Entries_Screen {
 	private static $entry = null;
 
 	/**
+	 * The mail log table, when the request asks for the mail log.
+	 *
+	 * @var Mail_Log_List_Table|null
+	 */
+	private static $log_table = null;
+
+	/**
 	 * Hook what does not depend on the screen being shown.
 	 *
 	 * @return void
@@ -119,12 +127,18 @@ class Entries_Screen {
 	 * @return void
 	 */
 	public static function load() {
-		self::$table = null;
-		self::$entry = null;
+		self::$table     = null;
+		self::$entry     = null;
+		self::$log_table = null;
 
 		if ( ! Access::can( 'formwright_view_entries' ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to view entries.', 'formwright' ), '', [ 'response' => 403 ] );
 		}
+		if ( isset( $_GET['view'] ) && 'mail-log' === $_GET['view'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing.
+			self::load_mail_log();
+			return;
+		}
+
 		self::run_bulk();
 
 		$action = self::request_action();
@@ -149,6 +163,10 @@ class Entries_Screen {
 	 */
 	public static function render() {
 		if ( ! Access::can( 'formwright_view_entries' ) ) {
+			return;
+		}
+		if ( null !== self::$log_table ) {
+			self::render_mail_log( self::$log_table );
 			return;
 		}
 		if ( null !== self::$entry ) {
@@ -312,6 +330,49 @@ class Entries_Screen {
 		self::$table = new Entries_List_Table();
 		self::help_tab();
 		self::$table->prepare_items();
+	}
+
+	/**
+	 * Build the mail log table.
+	 *
+	 * @return void
+	 */
+	private static function load_mail_log() {
+		require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+		require_once __DIR__ . '/class-mail-log-list-table.php';
+
+		self::$log_table = new Mail_Log_List_Table();
+		self::$log_table->prepare_items();
+	}
+
+	/**
+	 * Print the mail log screen.
+	 *
+	 * @param Mail_Log_List_Table $table Prepared table.
+	 * @return void
+	 */
+	private static function render_mail_log( Mail_Log_List_Table $table ) {
+		$transport = Mail_Transport::detect();
+		?>
+		<div class="wrap formwright-mail-log">
+			<h1 class="wp-heading-inline"><?php esc_html_e( 'Mail log', 'formwright' ); ?></h1>
+			<hr class="wp-header-end">
+			<p class="formwright-back"><a href="<?php echo esc_url( self::list_url() ); ?>">&larr; <?php esc_html_e( 'Back to Entries', 'formwright' ); ?></a></p>
+			<p><?php esc_html_e( 'Four different things: an entry listed under Entries was stored on your site. "Accepted by WordPress mail" means the message was handed over for sending. "Failed" means sending reported a transport error. Only the recipient can confirm that a message arrived.', 'formwright' ); ?></p>
+			<p><?php esc_html_e( 'Log rows are deleted after 30 days.', 'formwright' ); ?></p>
+			<?php if ( '' === $transport ) : ?>
+				<div class="notice notice-info inline"><p><?php esc_html_e( 'Tip: this site seems to send mail with the server\'s own mail function, which many inboxes reject or file as spam. Sending through an authenticated mail server (SMTP) or a mail service is usually more reliable.', 'formwright' ); ?></p></div>
+			<?php else : ?>
+				<?php /* translators: %s: plugin name, or "another plugin". */ ?>
+				<p><?php echo esc_html( sprintf( __( 'Mail delivery on this site is handled by %s.', 'formwright' ), $transport ) ); ?></p>
+			<?php endif; ?>
+			<form method="get">
+				<input type="hidden" name="page" value="<?php echo esc_attr( self::PAGE ); ?>">
+				<input type="hidden" name="view" value="mail-log">
+				<?php $table->display(); ?>
+			</form>
+		</div>
+		<?php
 	}
 
 	/**
@@ -501,18 +562,36 @@ class Entries_Screen {
 			$text = sprintf( _n( '%s entry updated.', '%s entries updated.', $count, 'formwright' ), number_format_i18n( $count ) );
 			return '<div class="notice notice-info is-dismissible"><p>' . esc_html( $text ) . '</p></div>';
 		}
-		$code = isset( $_GET['message'] ) && is_string( $_GET['message'] ) ? sanitize_key( wp_unslash( $_GET['message'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Shows a fixed message; nothing is changed.
-		$text = [
-			'read'    => __( 'Entry marked as read.', 'formwright' ),
-			'unread'  => __( 'Entry marked as unread.', 'formwright' ),
-			'star'    => __( 'Entry starred.', 'formwright' ),
-			'unstar'  => __( 'Star removed.', 'formwright' ),
-			'spam'    => __( 'Entry marked as spam.', 'formwright' ),
-			'unspam'  => __( 'Entry marked as not spam.', 'formwright' ),
-			'trash'   => __( 'Entry moved to the Trash.', 'formwright' ),
-			'untrash' => __( 'Entry restored from the Trash.', 'formwright' ),
-			'delete'  => __( 'Entry deleted permanently.', 'formwright' ),
+		$code     = isset( $_GET['message'] ) && is_string( $_GET['message'] ) ? sanitize_key( wp_unslash( $_GET['message'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Shows a fixed message; nothing is changed.
+		$text     = [
+			'read'        => __( 'Entry marked as read.', 'formwright' ),
+			'unread'      => __( 'Entry marked as unread.', 'formwright' ),
+			'star'        => __( 'Entry starred.', 'formwright' ),
+			'unstar'      => __( 'Star removed.', 'formwright' ),
+			'spam'        => __( 'Entry marked as spam.', 'formwright' ),
+			'unspam'      => __( 'Entry marked as not spam.', 'formwright' ),
+			'trash'       => __( 'Entry moved to the Trash.', 'formwright' ),
+			'untrash'     => __( 'Entry restored from the Trash.', 'formwright' ),
+			'delete'      => __( 'Entry deleted permanently.', 'formwright' ),
+
+			'note_added'  => __( 'Note added.', 'formwright' ),
+			'resend_sent' => __( 'WordPress accepted the email. Only the recipient can confirm that it arrived.', 'formwright' ),
 		];
+		$problems = [
+			'note_empty'         => __( 'The note was not added: it is empty.', 'formwright' ),
+			'resend_failed'      => __( 'WordPress could not send the email. The mail log has the reason.', 'formwright' ),
+			'resend_held'        => __( 'The email was not sent: a limit on mail to addresses visitors typed in applies (one per address and form in 10 minutes, and daily and hourly caps). Try again later.', 'formwright' ),
+			'resend_norecipient' => __( 'The email was not sent: it has no usable recipient.', 'formwright' ),
+			'resend_stopped'     => __( 'The email was not sent: other code on this site stopped it.', 'formwright' ),
+			'resend_blocked'     => __( 'Spam and trashed entries are never emailed.', 'formwright' ),
+			'resend_noform'      => __( 'The email was not sent: the form of this entry can no longer be found where it was submitted.', 'formwright' ),
+			'resend_nokey'       => __( 'The email was not sent: the form no longer has this notification, or it is switched off.', 'formwright' ),
+			'resend_noentry'     => __( 'There is no such entry. It may have been deleted.', 'formwright' ),
+			'resend_denied'      => __( 'Sorry, you are not allowed to do that.', 'formwright' ),
+		];
+		if ( isset( $problems[ $code ] ) ) {
+			return '<div id="message" class="notice notice-error is-dismissible"><p>' . esc_html( $problems[ $code ] ) . '</p></div>';
+		}
 		if ( ! isset( $text[ $code ] ) ) {
 			return '';
 		}
@@ -610,12 +689,190 @@ class Entries_Screen {
 								<?php endif; ?>
 							</tbody>
 						</table>
+						<?php
+						self::render_mails( $detail );
+						self::render_notes( $detail );
+						?>
 					</div>
 
 					<div id="postbox-container-1" class="postbox-container">
 						<?php self::render_box( $detail ); ?>
 					</div>
 				</div>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * The label of a notification key.
+	 *
+	 * @param string $key default, autoresponder or custom:{index}.
+	 * @return string
+	 */
+	private static function key_label( $key ) {
+		if ( 'default' === $key ) {
+			return __( 'Default notification', 'formwright' );
+		}
+		if ( 'autoresponder' === $key ) {
+			return __( 'Autoresponder', 'formwright' );
+		}
+		/* translators: %d: position of the notification in the form settings. */
+		return sprintf( __( 'Notification %d', 'formwright' ), (int) substr( $key, 7 ) + 1 );
+	}
+
+	/**
+	 * The emails of the entry, each with a Resend button.
+	 *
+	 * @param array<string, mixed> $detail Entry_Presenter::detail().
+	 * @return void
+	 */
+	private static function render_mails( array $detail ) {
+		$id         = (int) $detail['id'];
+		$can_resend = ! in_array( $detail['status'], [ 'spam', 'trash' ], true ) && Access::can( 'formwright_edit_entries', null, $id );
+		?>
+		<div class="postbox formwright-entry-mails">
+			<div class="postbox-header"><h2 class="hndle"><?php esc_html_e( 'Emails sent for this entry', 'formwright' ); ?></h2></div>
+			<div class="inside">
+				<?php if ( ! $detail['mails'] ) : ?>
+					<p><?php esc_html_e( 'No email has been recorded for this entry.', 'formwright' ); ?></p>
+				<?php else : ?>
+					<?php $can_resend && self::render_resend_question( $id ); ?>
+					<table class="widefat striped">
+						<thead>
+							<tr>
+								<th scope="col"><?php esc_html_e( 'Date', 'formwright' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Email', 'formwright' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'To and subject', 'formwright' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Result', 'formwright' ); ?></th>
+								<?php if ( $can_resend ) : ?>
+									<th scope="col" class="formwright-resend"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'formwright' ); ?></span></th>
+								<?php endif; ?>
+							</tr>
+						</thead>
+						<tbody>
+							<?php foreach ( $detail['mails'] as $mail ) : ?>
+								<tr>
+									<td><?php echo esc_html( $mail['date_display'] ); ?></td>
+									<td>
+										<?php echo esc_html( self::key_label( $mail['key'] ) ); ?>
+										<?php if ( 'resend' === $mail['kind'] ) : ?>
+											<br><?php esc_html_e( '(resent)', 'formwright' ); ?>
+										<?php endif; ?>
+									</td>
+									<td>
+										<?php if ( $mail['expired'] ) : ?>
+											<?php esc_html_e( 'Log expired', 'formwright' ); ?>
+										<?php else : ?>
+											<?php echo esc_html( Entry_Presenter::visible_text( implode( ', ', $mail['to'] ) ) ); ?><br>
+											<?php echo esc_html( Entry_Presenter::visible_text( $mail['subject'] ) ); ?>
+										<?php endif; ?>
+									</td>
+									<td>
+										<?php echo $mail['sent'] ? esc_html__( 'Accepted by WordPress mail', 'formwright' ) : esc_html__( 'Failed', 'formwright' ); ?>
+										<?php if ( '' !== $mail['error'] ) : ?>
+											<br><?php echo esc_html( Entry_Presenter::visible_text( $mail['error'] ) ); ?>
+										<?php endif; ?>
+									</td>
+									<?php if ( $can_resend ) : ?>
+										<td class="formwright-resend">
+											<?php self::render_resend_form( $id, $mail['key'], $mail['to'], __( 'Resend', 'formwright' ) ); ?>
+										</td>
+									<?php endif; ?>
+								</tr>
+							<?php endforeach; ?>
+						</tbody>
+					</table>
+				<?php endif; ?>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * A button that sends one email again.
+	 *
+	 * @param int      $id     Entry ID.
+	 * @param string   $key    Notification key.
+	 * @param string[] $shown  Recipients shown next to the button.
+	 * @param string   $button Button text.
+	 * @return void
+	 */
+	private static function render_resend_form( $id, $key, array $shown, $button ) {
+		?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="<?php echo esc_attr( Mail_Resend::ACTION ); ?>">
+			<input type="hidden" name="entry" value="<?php echo esc_attr( (string) $id ); ?>">
+			<input type="hidden" name="key" value="<?php echo esc_attr( $key ); ?>">
+			<input type="hidden" name="shown" value="<?php echo esc_attr( Mail_Resend::fingerprint( $shown ) ); ?>">
+			<?php wp_nonce_field( Mail_Resend::nonce_action( $id, $key ), '_wpnonce', false ); ?>
+			<button type="submit" class="button button-small"><?php echo esc_html( $button ); ?></button>
+		</form>
+		<?php
+	}
+
+	/**
+	 * After Resend, when the email would go to other people than the row showed: ask first.
+	 *
+	 * @param int $id Entry ID.
+	 * @return void
+	 */
+	private static function render_resend_question( $id ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Shows a question; the button it prints has its own nonce.
+		$message = isset( $_GET['message'] ) && is_string( $_GET['message'] ) ? sanitize_key( wp_unslash( $_GET['message'] ) ) : '';
+		$key     = isset( $_GET['fw_key'] ) && is_string( $_GET['fw_key'] ) ? sanitize_text_field( wp_unslash( $_GET['fw_key'] ) ) : '';
+		// phpcs:enable
+		$now = 'resend_confirm' === $message ? Mail_Resend::recipients( $id, $key ) : [];
+		if ( ! $now ) {
+			return;
+		}
+		?>
+		<div class="notice notice-warning inline formwright-resend-question">
+			<p>
+				<?php
+				/* translators: 1: name of the notification, 2: email addresses. */
+				echo esc_html( sprintf( __( 'Nothing was sent yet. With the current form settings, "%1$s" goes to %2$s, which is not what the row shows.', 'formwright' ), self::key_label( $key ), Entry_Presenter::visible_text( implode( ', ', $now ) ) ) );
+				?>
+			</p>
+			<?php self::render_resend_form( $id, $key, $now, __( 'Send to the new recipients', 'formwright' ) ); ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * The notes of the entry and the form that adds one.
+	 *
+	 * @param array<string, mixed> $detail Entry_Presenter::detail().
+	 * @return void
+	 */
+	private static function render_notes( array $detail ) {
+		$id      = (int) $detail['id'];
+		$can_add = Access::can( 'formwright_edit_entries', null, $id );
+		?>
+		<div class="postbox formwright-entry-notes<?php echo $detail['notes'] ? '' : ' formwright-no-notes'; ?>">
+			<div class="postbox-header"><h2 class="hndle"><?php esc_html_e( 'Notes', 'formwright' ); ?></h2></div>
+			<div class="inside">
+				<?php foreach ( $detail['notes'] as $note ) : ?>
+					<div class="formwright-note">
+						<p class="formwright-note-meta">
+							<strong><?php echo esc_html( '' !== $note['author'] ? Entry_Presenter::visible_text( $note['author'] ) : __( 'Deleted user', 'formwright' ) ); ?></strong>,
+							<time datetime="<?php echo esc_attr( $note['date_gmt'] ); ?>"><?php echo esc_html( $note['date_display'] ); ?></time>
+						</p>
+						<p><?php echo wp_kses( nl2br( esc_html( Entry_Presenter::visible_text( $note['text'] ) ) ), [ 'br' => [] ] ); ?></p>
+					</div>
+				<?php endforeach; ?>
+				<?php if ( $can_add ) : ?>
+					<form method="post" class="formwright-add-note" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="<?php echo esc_attr( Entry_Notes::ACTION ); ?>">
+						<input type="hidden" name="entry" value="<?php echo esc_attr( (string) $id ); ?>">
+						<?php wp_nonce_field( Entry_Notes::nonce_action( $id ), '_wpnonce', false ); ?>
+						<p>
+							<label for="formwright-note-text"><?php esc_html_e( 'Add a note (only people who can see entries read it)', 'formwright' ); ?></label>
+							<textarea id="formwright-note-text" name="note" class="large-text" rows="3" maxlength="<?php echo esc_attr( (string) Entry_Notes::MAX_LENGTH ); ?>" required></textarea>
+						</p>
+						<p><button type="submit" class="button"><?php esc_html_e( 'Add note', 'formwright' ); ?></button></p>
+					</form>
+				<?php endif; ?>
 			</div>
 		</div>
 		<?php

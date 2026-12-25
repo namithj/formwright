@@ -218,7 +218,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Faq",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Faq",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 0,
+        "last_entry": ""
     },
     {
         "form_id": "5f200001-0000-4000-8000-000000000001",
@@ -228,7 +257,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 27,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Contact",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Contact",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 6,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f200002-0000-4000-8000-000000000002",
@@ -238,7 +296,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Contact",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Contact",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f200010-0000-4000-8000-000000000010",
@@ -248,7 +335,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Events",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900005&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Events",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900005&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f200003-0000-4000-8000-000000000003",
@@ -258,7 +374,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Faq",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Faq",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f200005-0000-4000-8000-000000000005",
@@ -268,7 +413,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Services",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900003&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Services",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900003&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f200006-0000-4000-8000-000000000006",
@@ -278,7 +452,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Services",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900003&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Services",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900003&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f200008-0000-4000-8000-000000000008",
@@ -288,7 +491,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Pricing",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900004&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Pricing",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900004&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f200012-0000-4000-8000-000000000012",
@@ -298,7 +530,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Updates",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900006&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Updates",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900006&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f200007-0000-4000-8000-000000000007",
@@ -308,7 +569,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Pricing",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900004&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Pricing",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900004&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "sales@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "archive@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f200009-0000-4000-8000-000000000009",
@@ -318,7 +608,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Events",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900005&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Events",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900005&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f200011-0000-4000-8000-000000000011",
@@ -328,7 +647,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Updates",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900006&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Updates",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900006&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "dev@power-site.example",
+                "visitor": false,
+                "external": true
+            },
+            {
+                "address": "ops@power-site.example",
+                "visitor": false,
+                "external": true
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     }
 ]
 
@@ -1183,6 +1531,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "link": "http://example.org/contact/"
     },
     "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "dev@power-site.example",
+                "ops@power-site.example"
+            ],
+            "subject": "[power] New submission: Hero contact",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        },
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "custom:0",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "dev@power-site.example"
+            ],
+            "subject": "[power] Hello from the hook: Ada Lovelace",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": [],
     "ip": "203.0.113.7",
     "user_agent": "Formwright-Regression/1.0"
 }
@@ -1253,6 +1631,36 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "link": "http://example.org/contact/"
     },
     "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "dev@power-site.example",
+                "ops@power-site.example"
+            ],
+            "subject": "[power] New submission: Hero contact",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        },
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "custom:0",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "dev@power-site.example"
+            ],
+            "subject": "[power] Hello from the hook: Ada Lovelace",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": [],
     "ip": "203.0.113.7",
     "user_agent": "Formwright-Regression/1.0"
 }

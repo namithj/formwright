@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Rest_Entries
  *
- * formwright/v1/entries (list), entries/{id} (read, change, delete) and forms (counts for the filters). Every
+ * formwright/v1/entries (list), entries/{id} (read, change, delete) and forms (counts for the filters and the All forms data). Every
  * permission callback asks Access::can() for the capability the action needs: a guest gets 401, a logged-in
  * user without the capability 403. Responses are never cached.
  */
@@ -270,28 +270,40 @@ class Rest_Entries {
 	}
 
 	/**
-	 * GET /forms: the filter list. Minimal on purpose; later releases add to it.
+	 * GET /forms: every indexed form (by title), then forms that only have entries left.
+	 *
+	 * form_id, title and counts are the filter list of 1.0; status, owner, locations, recipients, entries and
+	 * last_entry (1.2) come from Forms_Data, as on the All forms screen.
 	 *
 	 * @return \WP_REST_Response
 	 */
 	public static function list_forms() {
-		global $wpdb;
-
 		$counts = Entries_Repository::counts_by_form();
-		$table  = esc_sql( Database::table( 'forms' ) );
-		// fw-allow-unprepared: no input.
-		$rows = $wpdb->get_results( "SELECT form_id, title FROM {$table} ORDER BY title ASC, form_id ASC", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Own table; no variable input.
+		$page   = Forms_Data::query( [ 'view' => 'any' ] );
 
 		$items = [];
 		$known = [];
-		foreach ( is_array( $rows ) ? $rows : [] as $row ) {
-			$known[ $row['form_id'] ] = true;
-			$items[]                  = self::form_item( (string) $row['form_id'], (string) $row['title'], $counts[ $row['form_id'] ] ?? [] );
+		foreach ( Forms_Data::describe( $page['rows'] ) as $form ) {
+			$known[ $form['form_id'] ] = true;
+			$items[]                   = self::form_item( $form, $counts[ $form['form_id'] ] ?? [] );
 		}
-		foreach ( $counts as $form_id => $by_status ) {
-			if ( ! isset( $known[ $form_id ] ) ) {
-				$items[] = self::form_item( (string) $form_id, '', $by_status );
-			}
+
+		$orphans = array_diff_key( $counts, $known );
+		$last    = $orphans ? Entries_Repository::last_by_form() : [];
+		foreach ( $orphans as $form_id => $by_status ) {
+			$items[] = self::form_item(
+				[
+					'form_id'    => (string) $form_id,
+					'title'      => '',
+					'status'     => Form_Index::STATUS_DELETED,
+					'owner'      => null,
+					'locations'  => [],
+					'recipients' => [],
+					'entries'    => ( $by_status['new'] ?? 0 ) + ( $by_status['read'] ?? 0 ),
+					'last_entry' => $last[ $form_id ] ?? '',
+				],
+				$by_status
+			);
 		}
 
 		$response = new \WP_REST_Response( $items );
@@ -302,20 +314,33 @@ class Rest_Entries {
 	/**
 	 * One item of the forms list.
 	 *
-	 * @param string          $form_id   Effective formId.
-	 * @param string          $title     Form title.
-	 * @param array<string,int> $by_status Counts per status.
+	 * @param array<string, mixed> $form      Forms_Data::describe() item.
+	 * @param array<string, int>   $by_status Counts per status.
 	 * @return array<string, mixed>
 	 */
-	private static function form_item( $form_id, $title, array $by_status ) {
+	private static function form_item( array $form, array $by_status ) {
 		$counts = [];
 		foreach ( Entries_Repository::STATUSES as $status ) {
 			$counts[ $status ] = $by_status[ $status ] ?? 0;
 		}
+		$location = static function ( array $place ) {
+			return [
+				'type'     => $place['type'],
+				'title'    => $place['title'],
+				'edit_url' => $place['edit_url'],
+				'hidden'   => $place['hidden'],
+			];
+		};
 		return [
-			'form_id' => $form_id,
-			'title'   => $title,
-			'counts'  => $counts,
+			'form_id'    => $form['form_id'],
+			'title'      => $form['title'],
+			'counts'     => $counts,
+			'status'     => $form['status'],
+			'owner'      => null === $form['owner'] ? null : $location( $form['owner'] ),
+			'locations'  => array_map( $location, $form['locations'] ),
+			'recipients' => $form['recipients'],
+			'entries'    => $form['entries'],
+			'last_entry' => '' === $form['last_entry'] ? '' : Entry_Presenter::iso( $form['last_entry'] ),
 		];
 	}
 

@@ -27,8 +27,24 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "A promo code the hook accepts."
   value name[0] = "Ada Lovelace"
-log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E24}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
-log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E24}","notification":1,"to":["dev@power-site.example"]}
+meta:
+{
+    "entry_id": "{E24}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+meta:
+{
+    "entry_id": "{E24}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:0\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E24}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Hero contact","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
+log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E24}","notification":1,"key":"custom:0","kind":"notification","visitor":false,"to":["dev@power-site.example"],"subject":"[power] Hello from the hook: Ada Lovelace","headers":["From: Power Site <forms@power-site.example>","Reply-To: ada@example.com","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Hero contact
@@ -335,8 +351,24 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "A promo code the hook accepts."
   value name[0] = "Ada Lovelace"
-log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E33}","notification":0,"to":["dev@power-site.example","ops@power-site.example"]}
-log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E33}","notification":1,"to":["dev@power-site.example"]}
+meta:
+{
+    "entry_id": "{E33}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+meta:
+{
+    "entry_id": "{E33}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:0\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E33}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["dev@power-site.example","ops@power-site.example"],"subject":"[power] New submission: Hero contact","headers":["From: Power Site <forms@power-site.example>","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
+log mail/info 5f200001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E33}","notification":1,"key":"custom:0","kind":"notification","visitor":false,"to":["dev@power-site.example"],"subject":"[power] Hello from the hook: Ada Lovelace","headers":["From: Power Site <forms@power-site.example>","Reply-To: ada@example.com","Content-Type: text/html; charset=UTF-8","X-Power-User: 1"]}
 -- mail 1 (wp_mail arguments) --
 to: dev@power-site.example, ops@power-site.example
 subject: [power] New submission: Hero contact

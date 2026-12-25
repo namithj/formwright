@@ -10,24 +10,27 @@
  * 2. A notice in the Form block's inspector when the post is not published
  *    (previews of unpublished content cannot receive submissions).
  * 3. The field-name repair of field-name.js on the selected field block.
+ * 4. The Autoresponder, Notifications and redirect address controls of the Form
+ *    block, with a merge-tag picker (merge-tags.js).
  */
 import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { useSelect, useDispatch } from '@wordpress/data';
-import { useEffect } from '@wordpress/element';
+import { useEffect, useMemo } from '@wordpress/element';
 import { BlockControls, InspectorControls } from '@wordpress/block-editor';
 import {
 	Notice,
 	PanelBody,
 	SelectControl,
-	TextControl,
-	TextareaControl,
 	ToggleControl,
 	ToolbarButton,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { STORE_NAME, registerEditorStore } from './store';
 import { repairName } from './field-name';
+import { formFields } from './merge-tags';
+import { MergeTagField } from './merge-tag-field';
+import { NotificationPanels } from './notifications';
 
 const FORM_BLOCK = 'formwright/form';
 const FIELD_PREFIX = 'formwright/field-';
@@ -107,34 +110,37 @@ function UnpublishedNotice() {
 }
 
 /**
+ * The fields of a form block, live.
+ *
+ * @param {string} clientId Form block client ID.
+ * @return {Array} Fields, from formFields().
+ */
+function useFormFields( clientId ) {
+	// The block object changes whenever anything inside it does.
+	const block = useSelect(
+		( select ) => select( 'core/block-editor' ).getBlock( clientId ),
+		[ clientId ]
+	);
+	return useMemo( () => formFields( block?.innerBlocks ), [ block ] );
+}
+
+/**
  * The autoresponder inspector for the current form.
  *
  * @param {Object}                  props               Form block props.
- * @param {string}                  props.clientId      Form block client ID.
  * @param {Object}                  props.attributes    Form attributes.
  * @param {(attrs: Object) => void} props.setAttributes Attribute setter.
+ * @param {Array}                   props.fields        Fields of the form.
  * @return {Element} Autoresponder controls.
  */
-function AutoresponderPanel( { clientId, attributes, setAttributes } ) {
+function AutoresponderPanel( { attributes, setAttributes, fields } ) {
 	const reply = attributes.autoresponder || {};
-	const emailFields = useSelect(
-		( select ) => {
-			const editor = select( 'core/block-editor' );
-			return editor
-				.getClientIdsOfDescendants( [ clientId ] )
-				.filter(
-					( id ) =>
-						'formwright/field-email' === editor.getBlockName( id )
-				)
-				.map( ( id ) => editor.getBlockAttributes( id ) )
-				.filter( ( field ) => field?.name )
-				.map( ( { name, label } ) => ( {
-					value: name,
-					label: label ? `${ label } (${ name })` : name,
-				} ) );
-		},
-		[ clientId ]
-	);
+	const emailFields = fields
+		.filter( ( field ) => 'email' === field.type )
+		.map( ( { name, label } ) => ( {
+			value: name,
+			label: label ? `${ label } (${ name })` : name,
+		} ) );
 	const set = ( key ) => ( value ) =>
 		setAttributes( { autoresponder: { ...reply, [ key ]: value } } );
 
@@ -170,18 +176,17 @@ function AutoresponderPanel( { clientId, attributes, setAttributes } ) {
 							] }
 							onChange={ set( 'toField' ) }
 						/>
-						<TextControl
+						<MergeTagField
 							label={ __( 'Subject', 'formwright' ) }
-							value={ reply.subject || '' }
+							fields={ fields }
+							value={ reply.subject }
 							onChange={ set( 'subject' ) }
 						/>
-						<TextareaControl
+						<MergeTagField
 							label={ __( 'Message', 'formwright' ) }
-							help={ __(
-								'Use merge tags such as {form:title} and {field:name}.',
-								'formwright'
-							) }
-							value={ reply.body || '' }
+							multiline
+							fields={ fields }
+							value={ reply.body }
 							onChange={ set( 'body' ) }
 						/>
 						<SelectControl
@@ -203,6 +208,22 @@ function AutoresponderPanel( { clientId, attributes, setAttributes } ) {
 				) }
 			</PanelBody>
 		</InspectorControls>
+	);
+}
+
+/**
+ * Formwright's inspector panels of the selected Form block.
+ *
+ * @param {Object} props Form block props.
+ * @return {Element} Panels.
+ */
+function FormPanels( props ) {
+	const fields = useFormFields( props.clientId );
+	return (
+		<>
+			<NotificationPanels { ...props } fields={ fields } />
+			<AutoresponderPanel { ...props } fields={ fields } />
+		</>
 	);
 }
 
@@ -243,10 +264,8 @@ addFilter(
 				return (
 					<>
 						{ props.isSelected && <UnpublishedNotice /> }
-						{ props.isSelected && (
-							<AutoresponderPanel { ...props } />
-						) }
 						<BlockEdit { ...props } />
+						{ props.isSelected && <FormPanels { ...props } /> }
 						{ props.isSelected && (
 							<PreviewConfirmationToggle
 								clientId={ props.clientId }

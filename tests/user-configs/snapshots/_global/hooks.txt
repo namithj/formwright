@@ -4,10 +4,17 @@ add_option_sidebars_widgets 10 Formwright\Form_Index::reindex_widgets
 add_option_widget_block 10 Formwright\Form_Index::reindex_widgets
 added_option 10 Formwright\Settings::on_option_change
 admin_enqueue_scripts 10 Formwright\Admin_Menu::enqueue
+admin_enqueue_scripts 10 Formwright\Mail_Test::enqueue
 admin_init 10 Formwright\Privacy::add_policy_text
 admin_menu 10 Formwright\Admin_Menu::add_menu
+admin_notices 10 Formwright\Mail_Failure_Notice::render
 admin_notices 10 Formwright\Mail_Notice::render
+admin_notices 10 Formwright\Mail_Test::notice
+admin_post_formwright_add_note 10 Formwright\Entry_Notes::handle
+admin_post_formwright_dismiss_mail_failure 10 Formwright\Mail_Failure_Notice::dismiss
 admin_post_formwright_dismiss_mail_notice 10 Formwright\Mail_Notice::dismiss
+admin_post_formwright_resend 10 Formwright\Mail_Resend::handle
+admin_post_formwright_test_email 10 Formwright\Mail_Test::handle
 before_delete_post 10 Formwright\Form_Index::on_before_delete_post
 cassette_cmf_before_save_field 10 Formwright\Settings_Page::skip_unchanged
 cassette_cmf_settings_app_build_url 10 Formwright\Settings_Page::app_url
@@ -28,10 +35,12 @@ map_meta_cap 10 Formwright\Access::map_meta_cap
 option_formwright_advanced_debug_log 10 Formwright\Settings::guard_stored_value
 option_formwright_advanced_delete_on_uninstall 10 Formwright\Settings::guard_stored_value
 option_formwright_email_accent_color 10 Formwright\Settings::guard_stored_value
+option_formwright_email_failure_banner 10 Formwright\Settings::guard_stored_value
 option_formwright_email_footer_text 10 Formwright\Settings::guard_stored_value
 option_formwright_email_from_email 10 Formwright\Settings::guard_stored_value
 option_formwright_email_from_name 10 Formwright\Settings::guard_stored_value
 option_formwright_email_html_template 10 Formwright\Settings::guard_stored_value
+option_formwright_email_log_bodies 10 Formwright\Settings::guard_stored_value
 option_formwright_email_logo_id 10 Formwright\Settings::guard_stored_value
 option_formwright_email_notification_to 10 Formwright\Settings::guard_stored_value
 option_formwright_email_visitor_mail_daily_cap 10 Formwright\Settings::guard_stored_value
@@ -57,6 +66,7 @@ pre_render_block PHP_INT_MAX Formwright\Form_Renderer::on_pre_render_block_end
 pre_render_block PHP_INT_MAX Formwright\Source_Stack::on_pre_render_block_end
 print_styles_array 10 Formwright\Assets::filter_print_styles
 removable_query_args 10 Formwright\Entries_Screen::removable_query_args
+removable_query_args 10 Formwright\Mail_Test::removable_query_args
 render_block PHP_INT_MAX Formwright\Form_Renderer::on_render_block
 render_block PHP_INT_MAX Formwright\Source_Stack::on_render_block
 rest_api_init 10 Formwright\Rest_Entries::register
@@ -66,6 +76,8 @@ rest_pre_dispatch 10 Formwright\Form_Library::guard_rest_read
 rest_pre_dispatch 10 Formwright\Rest_Public::pre_dispatch
 screen_options_show_screen 10 Formwright\Admin_Menu::hide_settings_screen_options
 set_screen_option_formwright_entries_per_page 10 Formwright\Entries_Screen::save_per_page
+set_screen_option_formwright_forms_per_page 10 Formwright\Forms_Screen::save_per_page
+submenu_file 10 Formwright\Admin_Menu::library_submenu
 switch_theme 10 Formwright\Form_Index::reindex_templates
 template_redirect 1 Formwright\Nojs_Handler::maybe_handle
 the_content 1 Formwright\Source_Stack::on_content_start

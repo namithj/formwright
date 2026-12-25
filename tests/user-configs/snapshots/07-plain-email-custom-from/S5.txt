@@ -26,8 +26,24 @@ entry:
   value email[0] = "ada@example.com"
   value message[0] = "Do you stock vinyl?\nI am after a first pressing."
   value name[0] = "Ada Lovelace"
-log mail/info 5f070001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E4}","notification":0,"to":["owner@oldschool.example"]}
-log mail/info 5f070001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E4}","notification":1,"to":["shop@oldschool.example"]}
+meta:
+{
+    "entry_id": "{E4}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+meta:
+{
+    "entry_id": "{E4}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"custom:0\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f070001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E4}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["owner@oldschool.example"],"subject":"New submission: Shop enquiry","headers":["From: Old School Shop <shop@oldschool.example>","Content-Type: text/html; charset=UTF-8"]}
+log mail/info 5f070001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E4}","notification":1,"key":"custom:0","kind":"notification","visitor":false,"to":["shop@oldschool.example"],"subject":"Enquiry from Ada Lovelace","headers":["From: Old School Shop <shop@oldschool.example>","Reply-To: ada@example.com","Content-Type: text/plain; charset=UTF-8"]}
 -- mail 1 (phpmailer_init) --
 from: Old School Shop (relay) <relay@smtp-sim.example>
 sender: bounces@smtp-sim.example

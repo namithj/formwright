@@ -72,7 +72,7 @@ class Settings {
 	 */
 	const KEYS = [
 		'general'  => [ 'store_entries', 'store_ip', 'store_user_agent', 'retention_days', 'load_styles', 'default_success_message' ],
-		'email'    => [ 'from_name', 'from_email', 'notification_to', 'html_template', 'logo_id', 'accent_color', 'footer_text', 'visitor_mail_daily_cap', 'visitor_mail_hourly_cap' ],
+		'email'    => [ 'from_name', 'from_email', 'notification_to', 'html_template', 'logo_id', 'accent_color', 'footer_text', 'visitor_mail_daily_cap', 'visitor_mail_hourly_cap', 'log_bodies', 'failure_banner' ],
 		'spam'     => [ 'honeypot', 'min_seconds', 'js_token', 'rate_limit_per_minute', 'blocked_words', 'spam_action' ],
 		'privacy'  => [ 'exporter', 'eraser' ],
 		'advanced' => [ 'delete_on_uninstall', 'debug_log' ],
@@ -191,6 +191,8 @@ class Settings {
 				'footer_text'             => '',
 				'visitor_mail_daily_cap'  => 100,
 				'visitor_mail_hourly_cap' => 200,
+				'log_bodies'              => false,
+				'failure_banner'          => true,
 			],
 			'spam'     => [
 				'honeypot'              => true,

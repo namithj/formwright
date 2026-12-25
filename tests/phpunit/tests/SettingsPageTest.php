@@ -148,6 +148,8 @@ class SettingsPageTest extends FW_Storage_Test_Case {
 			'email_footer_text'               => 'textarea',
 			'email_visitor_mail_daily_cap'    => 'number',
 			'email_visitor_mail_hourly_cap'   => 'number',
+			'email_failure_banner'            => 'checkbox',
+			'email_log_bodies'                => 'checkbox',
 			'spam_honeypot'                   => 'checkbox',
 			'spam_min_seconds'                => 'number',
 			'spam_js_token'                   => 'checkbox',
@@ -258,7 +260,7 @@ class SettingsPageTest extends FW_Storage_Test_Case {
 		$this->assertSame( 100, $values['email_visitor_mail_daily_cap'] );
 		$this->assertSame( 'store', $values['spam_spam_action'] );
 		$this->assertFalse( $values['advanced_delete_on_uninstall'] );
-		$this->assertCount( 25, $values );
+		$this->assertCount( 27, $values );
 		$this->assertSame( [ 0, 0 ], [ $writes['update'], $writes['add'] ] );
 		$this->assertSame( [], Settings::stored_options() );
 	}

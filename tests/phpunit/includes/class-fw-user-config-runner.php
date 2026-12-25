@@ -288,7 +288,8 @@ class FW_User_Config_Runner {
 				$this->begin_scenario();
 				$this->submit_cached( $state['html'] );
 			}
-			if ( '02-minimal-contact' === $this->slug && 'upgraded' === $phase ) {
+			// Only a release without the forms library (before 1.1.0) shows the placement as text.
+			if ( '02-minimal-contact' === $this->slug && 'upgraded' === $phase && version_compare( (string) getenv( 'FW_PREVIOUS_VERSION' ), '1.1.0', '<' ) ) {
 				$library          = wp_insert_post(
 					[
 						'post_type'    => Formwright\Form_Library::POST_TYPE,
@@ -843,6 +844,13 @@ class FW_User_Config_Runner {
 		}
 
 		$meta = $wpdb->get_results( $wpdb->prepare( 'SELECT meta_id, entry_id, meta_key, meta_value, user_id, created_gmt FROM ' . Formwright\Database::table( 'entry_meta' ) . ' WHERE meta_id > %d ORDER BY meta_id', $this->cursor['meta'] ), ARRAY_A );
+		// A mail_ref names a log row by its auto-increment ID, which depends on the history of the database: label it when the row exists.
+		foreach ( is_array( $meta ) ? $meta : [] as $i => $row ) {
+			$ref = 'mail_ref' === $row['meta_key'] ? json_decode( $row['meta_value'], true ) : null;
+			if ( is_array( $ref ) && null !== $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE id = %d', Formwright\Database::table( 'log' ), $ref['log'] ) ) ) {
+				$meta[ $i ]['meta_value'] = str_replace( '"log":' . $ref['log'] . ',', '"log":"{LOG}",', $row['meta_value'] );
+			}
+		}
 		foreach ( is_array( $meta ) ? $meta : [] as $row ) {
 			$this->cursor['meta'] = max( $this->cursor['meta'], (int) $row['meta_id'] );
 			$this->assert_row_shape( 'entry_meta', $row );
@@ -2285,7 +2293,8 @@ class FW_User_Config_Runner {
 		$none  = $run( $erasers['formwright-entries']['callback'], 'nobody@example.com' );
 		$out  .= $this->block( 'S9 erase an address with no entries', $this->json( $none ) );
 
-		$this->output( 'S9.txt', $out );
+		// The exporter names a mail log row by its auto-increment ID, which depends on the history of the database.
+		$this->output( 'S9.txt', preg_replace( '/"formwright-mail-\d+"/', '"formwright-mail-{LOG}"', $out ) );
 	}
 
 	/**

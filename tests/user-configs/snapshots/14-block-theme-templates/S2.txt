@@ -40,7 +40,15 @@ entry:
 }
   value email[0] = "ada@example.com"
   value question[0] = "Do you cater for twenty people?"
-log mail/info 5f140003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E1}","notification":0,"to":["editor@fse-site.example"]}
+meta:
+{
+    "entry_id": "{E1}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f140003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E1}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["editor@fse-site.example"],"subject":"New submission: Ask us","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: editor@fse-site.example
 subject: New submission: Ask us
@@ -91,7 +99,15 @@ entry:
     "updated_gmt": "2026-11-19 10:00:00"
 }
   value email[0] = "ada@example.com"
-log mail/info 5f140001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E2}","notification":0,"to":["editor@fse-site.example"]}
+meta:
+{
+    "entry_id": "{E2}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f140001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E2}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["editor@fse-site.example"],"subject":"New submission: Footer newsletter","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: editor@fse-site.example
 subject: New submission: Footer newsletter
@@ -144,7 +160,15 @@ entry:
 }
   value feedback[0] = "Loved the article on analytical engines."
   value name[0] = "Ada Lovelace"
-log mail/info 5f140002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E3}","notification":0,"to":["editor@fse-site.example"]}
+meta:
+{
+    "entry_id": "{E3}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f140002-0000-4000-8000-000000000002: Notification sent. {"entry":"{E3}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["editor@fse-site.example"],"subject":"New submission: Reader feedback","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: editor@fse-site.example
 subject: New submission: Reader feedback
@@ -197,7 +221,15 @@ entry:
 }
   value guests[0] = "4"
   value name[0] = "Ada Lovelace"
-log mail/info 5f140004-0000-4000-8000-000000000004: Notification sent. {"entry":"{E4}","notification":0,"to":["editor@fse-site.example"]}
+meta:
+{
+    "entry_id": "{E4}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f140004-0000-4000-8000-000000000004: Notification sent. {"entry":"{E4}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["editor@fse-site.example"],"subject":"New submission: Table reservation","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: editor@fse-site.example
 subject: New submission: Table reservation
@@ -237,7 +269,15 @@ entry:
 }
   value email[0] = "ada@example.com"
   value question[0] = "Do you cater for twenty people?"
-log mail/info 5f140003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E5}","notification":0,"to":["editor@fse-site.example"]}
+meta:
+{
+    "entry_id": "{E5}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f140003-0000-4000-8000-000000000003: Notification sent. {"entry":"{E5}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["editor@fse-site.example"],"subject":"New submission: Ask us","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: editor@fse-site.example
 subject: New submission: Ask us

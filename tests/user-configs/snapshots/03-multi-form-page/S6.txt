@@ -98,7 +98,31 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Landing",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Landing",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "admin@example.org",
+                "visitor": false,
+                "external": false
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f030001-0000-4000-8000-000000000001",
@@ -108,7 +132,43 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 0,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Newsletter signup",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900001&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Landing",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+                "hidden": false
+            },
+            {
+                "type": "post",
+                "title": "News A",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900003&action=edit",
+                "hidden": false
+            },
+            {
+                "type": "post",
+                "title": "News B",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900004&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "admin@example.org",
+                "visitor": false,
+                "external": false
+            }
+        ],
+        "entries": 2,
+        "last_entry": "2026-11-19T10:00:00Z"
     },
     {
         "form_id": "5f030002-0000-4000-8000-000000000002",
@@ -118,7 +178,31 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
             "read": 0,
             "spam": 11,
             "trash": 0
-        }
+        },
+        "status": "live",
+        "owner": {
+            "type": "post",
+            "title": "Landing",
+            "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+            "hidden": false
+        },
+        "locations": [
+            {
+                "type": "post",
+                "title": "Landing",
+                "edit_url": "http://example.org/wp-admin/post.php?post=900002&action=edit",
+                "hidden": false
+            }
+        ],
+        "recipients": [
+            {
+                "address": "admin@example.org",
+                "visitor": false,
+                "external": false
+            }
+        ],
+        "entries": 4,
+        "last_entry": "2026-11-19T10:00:00Z"
     }
 ]
 
@@ -499,7 +583,23 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Landing",
         "link": "http://example.org/landing/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "admin@example.org"
+            ],
+            "subject": "New submission: Request a callback",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E8} {"status":"read"} ==
@@ -555,7 +655,23 @@ cache-control: no-store, no-cache, must-revalidate, max-age=0
         "title": "Landing",
         "link": "http://example.org/landing/"
     },
-    "user": null
+    "user": null,
+    "mails": [
+        {
+            "date_gmt": "2026-11-19T10:00:00Z",
+            "key": "default",
+            "kind": "notification",
+            "sent": true,
+            "expired": false,
+            "to": [
+                "admin@example.org"
+            ],
+            "subject": "New submission: Request a callback",
+            "error": "",
+            "date_display": "November 19, 2026 10:00 am"
+        }
+    ],
+    "notes": []
 }
 
 == S6 PATCH /entries/{E8} {"starred":true} ==

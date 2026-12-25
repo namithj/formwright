@@ -25,7 +25,15 @@ entry:
 }
   value email[0] = "ada@example.com"
   value name[0] = "Ada Lovelace"
-log mail/info 5f190001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E4}","notification":0,"to":["network-admin@network.example"]}
+meta:
+{
+    "entry_id": "{E4}",
+    "meta_key": "mail_ref",
+    "meta_value": "{\"log\":\"{LOG}\",\"key\":\"default\",\"kind\":\"notification\",\"sent\":true}",
+    "user_id": 0,
+    "created_gmt": "2026-11-19 10:00:00"
+}
+log mail/info 5f190001-0000-4000-8000-000000000001: Notification sent. {"entry":"{E4}","notification":0,"key":"default","kind":"notification","visitor":false,"to":["network-admin@network.example"],"subject":"New submission: Main site contact","headers":["From: Formwright Test Suite <wordpress@example.org>","Content-Type: text/html; charset=UTF-8"]}
 -- mail 1 (wp_mail arguments) --
 to: network-admin@network.example
 subject: New submission: Main site contact
