@@ -17,7 +17,7 @@ An action lets you run code at a particular point in a submission. A filter rece
 
 ## Step by step
 
-1. Use a disposable WordPress site with Formwright and WP-CLI. Publish a page with a single Form block in ordinary page content. Give the block the **Form title** `Developer practice`. Under **Notifications**, turn off **Email the site default recipient** and leave **More notifications** empty. Under **Submission**, set **Store entries** to **Always**. Use synthetic names, addresses at `example.com` and messages.
+1. Use a disposable WordPress site with Formwright and WP-CLI. Publish a page with a single Form block in ordinary page content. Give the block the **Form title** `Developer practice`. Under **Notifications**, turn off **Email the site default recipient** and add no other notification. Under **Submission**, set **Store entries** to **Always**. Use synthetic names, addresses at `example.com` and messages.
 2. Open the published form and inspect the `<form>` element in your browser developer tools. Copy the `formId` value from its `data-wp-context` attribute. This is the effective form ID Formwright passes as `$context->form->form_id`.
 3. Create `wp-content/mu-plugins` if needed. From your test site's WordPress directory, save the following as `wp-content/mu-plugins/fw-practice-saved.php`. Replace the sample UUID with the ID you copied. WordPress loads PHP files in this directory automatically.
 

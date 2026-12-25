@@ -21,7 +21,7 @@ You can network-activate Formwright or activate it on individual sites. Network 
 
    In a local SQLite test with Formwright 1.0.2, the database logged a missing-table warning during site creation. The site and its Formwright tables were available afterward. If you see this warning in your test, verify that the site appears in **Sites** and can save an entry.
 
-3. Open the dashboard of **Practice East** from **My Sites**. Publish a page with a Form block, set **Form title** to `Practice East`, disable **Email the site default recipient** and set **Store entries** to **Always**. Leave **More notifications** empty. Submit the form with the name `East Example`.
+3. Open the dashboard of **Practice East** from **My Sites**. Publish a page with a Form block, set **Form title** to `Practice East`, disable **Email the site default recipient** and set **Store entries** to **Always**. Add no other notification. Submit the form with the name `East Example`.
 4. Repeat on **Practice West**, using `Practice West` as the form title and `West Example` as the name. On each site's own dashboard, go to **Forms → Entries** and check that it lists its own form and test submission.
 5. If you use the REST API, start from the **Entries** screen for the site you want to read. For a subdirectory network the site path is part of the URL. For a subdomain network use the site's host. The site's current user and capability check govern the request.
 

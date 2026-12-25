@@ -25,6 +25,12 @@ A saved entry includes the answers visitors submit and details such as the date 
   <figcaption>Set visitor metadata and entry retention on the Privacy tab.</figcaption>
 </figure>
 
+## The mail log
+
+From 1.2.0, Formwright also records each email it tries to send: the time, recipients, subject, headers, result and any error. Headers can include a visitor’s address, for example as **Reply to**. For a resend or a test email it records which user asked. Subjects can contain what visitors typed if you put field tags in them.
+
+The message text is not stored unless you turn on **Keep the message text in the mail log** under **Forms → Settings → Email**. Log rows are deleted after 30 days. **Delete entries after (days)** does not change that period.
+
 ## Remove data when uninstalling
 
 Formwright keeps its data when you deactivate or delete the plugin by default. To remove the site’s entries, library forms and plugin settings when you delete Formwright, turn on **Delete Formwright data on uninstall** under **Forms → Settings → Advanced** and choose **Save Changes** before deactivating and deleting the plugin under **Plugins → Installed Plugins**. The setting applies separately to each site on a multisite network.

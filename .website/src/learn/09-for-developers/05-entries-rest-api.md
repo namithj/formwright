@@ -64,7 +64,7 @@ The Entries REST routes support authorised tools that need to read or manage sto
 
    Deletion here is permanent. An editor with edit permission alone receives just the changed entry's ID, status and star state from `PATCH`.
 
-The `/formwright/v1/forms` route returns effective form IDs and entry counts. WordPress exposes library posts at `/wp/v2/formwright_form` to users with `edit_posts`.
+The `/formwright/v1/forms` route returns each form’s effective `form_id`, `title` and `counts` by status. From 1.2.0 it also returns `status`, `owner`, `locations`, `recipients`, `entries` and `last_entry`, the data behind **Forms → All forms**. A single entry also includes `mails` and `notes`. WordPress exposes library posts at `/wp/v2/formwright_form` to users with `edit_posts`.
 
 ## Download an export
 

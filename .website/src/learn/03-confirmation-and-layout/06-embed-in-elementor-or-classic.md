@@ -11,9 +11,9 @@ since: 1.1.0
 
 ## Copy your shortcode
 
-Go to **Forms → All forms** and copy the text in the **Shortcode** column for **Library Contact**. Your copy will look like `[formwright id="123"]`, with the ID of your form in place of `123`.
+Go to **Forms → All forms** and find **Library Contact**. Click in its box in the **Shortcode** column, select all the text and copy it. Your copy will look like `[formwright id="123"]`, with the ID of your form in place of `123`.
 
-<img src="/assets/img/screenshots/learn/forms-library.webp" width="1078" height="365" alt="The Forms library lists Library Contact and Workshop enquiries, each with a selectable shortcode." loading="lazy">
+<img src="/assets/img/screenshots/learn/forms-library.webp" width="1262" height="464" alt="The All forms table. Library Contact and Workshop enquiries each have a box in the Shortcode column." loading="lazy">
 
 ## Classic Editor example
 
