@@ -9,7 +9,7 @@
         "pedalcms/cassette-cmf-block-builder": "0.2.0"
     },
     "require-dev": {
-        "brianhenryie/strauss": "^0.31",
+        "brianhenryie/strauss": "^0.32",
         "phpcompatibility/php-compatibility": "^10.0@alpha",
         "phpcompatibility/phpcompatibility-paragonie": "^2.0@alpha",
         "phpcompatibility/phpcompatibility-wp": "^3.0@alpha",
